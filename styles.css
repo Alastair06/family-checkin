@@ -711,6 +711,10 @@ body {
   .exercise-grid {
     grid-template-columns: repeat(3, 1fr);
   }
+
+  .exercise-grid.exercise-grid-2col {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
 .exercise-btn {

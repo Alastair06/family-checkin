@@ -10,6 +10,7 @@ import {
   createEmptyRecord,
   normalizeRecord,
   cloneRecord,
+  isRopeValid,
   isLSportDone,
   isKSportDone,
   isDadAllDone,
@@ -263,49 +264,58 @@ document.getElementById("nextDayBtn").addEventListener("click", () => {
 });
 
 // ==================== 爸爸与 Kimi 交互控制 ====================
-document.getElementById("btnLRope").addEventListener("click", () => {
-  formState.l_rope_done = !formState.l_rope_done;
-  if (formState.l_rope_done && (!formState.l_rope_rate || formState.l_rope_rate <= 0)) {
-    formState.l_rope_rate = DEFAULT_ROPE_RATE;
-  }
-  syncFormFromState();
-});
+const ROPE_CONTROLS = [
+  { btnId: "btnLRope", inputId: "lRopeRate", stepAttr: "data-rope-step", doneKey: "l_rope_done", rateKey: "l_rope_rate" },
+  { btnId: "btnKRope", inputId: "kRopeRate", stepAttr: "data-k-rope-step", doneKey: "k_rope_done", rateKey: "k_rope_rate" }
+];
 
-document.querySelectorAll("[data-rope-step]").forEach(btn => {
-  btn.addEventListener("click", () => {
-    const step = parseInt(btn.dataset.ropeStep, 10) || 0;
-    const base = Number(formState.l_rope_rate) || 0;
-    const nextVal = Math.max(0, base + step);
-    formState.l_rope_rate = nextVal;
-    formState.l_rope_done = nextVal > 0;
+function setupRopeControl({ btnId, inputId, stepAttr, doneKey, rateKey }) {
+  document.getElementById(btnId).addEventListener("click", () => {
+    formState[doneKey] = !formState[doneKey];
+    if (formState[doneKey] && (!formState[rateKey] || formState[rateKey] <= 0)) {
+      formState[rateKey] = DEFAULT_ROPE_RATE;
+    }
     syncFormFromState();
   });
-});
 
-const ropeInputEl = document.getElementById("lRopeRate");
-ropeInputEl.addEventListener("input", (e) => {
-  const raw = e.target.value.trim();
-  if (raw === "") {
-    formState.l_rope_rate = 0;
-    formState.l_rope_done = false;
-    updateRopeVisual();
+  document.querySelectorAll(`[${stepAttr}]`).forEach(btn => {
+    btn.addEventListener("click", () => {
+      const step = parseInt(btn.getAttribute(stepAttr), 10) || 0;
+      const base = Number(formState[rateKey]) || 0;
+      const nextVal = Math.max(0, base + step);
+      formState[rateKey] = nextVal;
+      formState[doneKey] = nextVal > 0;
+      syncFormFromState();
+    });
+  });
+
+  const inputEl = document.getElementById(inputId);
+  inputEl.addEventListener("input", (e) => {
+    const raw = e.target.value.trim();
+    if (raw === "") {
+      formState[rateKey] = 0;
+      formState[doneKey] = false;
+      updateRopeVisual(btnId, doneKey, rateKey);
+      updateDerivedBadges();
+      updateDirtyUI();
+      return;
+    }
+    const val = Math.max(0, parseInt(raw, 10) || 0);
+    formState[rateKey] = val;
+    formState[doneKey] = val > 0;
+    updateRopeVisual(btnId, doneKey, rateKey);
     updateDerivedBadges();
     updateDirtyUI();
-    return;
-  }
-  const val = Math.max(0, parseInt(raw, 10) || 0);
-  formState.l_rope_rate = val;
-  formState.l_rope_done = val > 0;
-  updateRopeVisual();
-  updateDerivedBadges();
-  updateDirtyUI();
-});
+  });
 
-ropeInputEl.addEventListener("blur", (e) => {
-  if (e.target.value.trim() === "") {
-    e.target.value = "0";
-  }
-});
+  inputEl.addEventListener("blur", (e) => {
+    if (e.target.value.trim() === "") {
+      e.target.value = "0";
+    }
+  });
+}
+
+ROPE_CONTROLS.forEach(setupRopeControl);
 
 document.getElementById("btnCoreSelectAll").addEventListener("click", () => {
   const allDone = L_CORE_SIX.every(item => Boolean(formState[item.key]));
@@ -346,13 +356,13 @@ function bindToggle(btnId, key) {
 
 bindToggle("btnLEnglish", "l_eng");
 bindToggle("btnKEnglish", "k_eng");
-bindToggle("btnKStudy", "k_study");
+bindToggle("btnKMath", "k_math");
 
 const inputMap = [
   ["lEngMin", "l_eng_min", "number", "l_eng"],
   ["lEngTopic", "l_eng_topic", "text", "l_eng"],
   ["kEngTopic", "k_eng_topic", "text", "k_eng"],
-  ["kStudyTopic", "k_study_topic", "text", "k_study"]
+  ["kMathTopic", "k_math_topic", "text", "k_math"]
 ];
 
 inputMap.forEach(([id, key, type, toggleKey]) => {
@@ -377,7 +387,7 @@ inputMap.forEach(([id, key, type, toggleKey]) => {
           updateToggleVisual("btnLEnglish", true);
         }
         if (toggleKey === "k_eng") updateToggleVisual("btnKEnglish", true);
-        if (toggleKey === "k_study") updateToggleVisual("btnKStudy", true);
+        if (toggleKey === "k_math") updateToggleVisual("btnKMath", true);
       }
     }
     updateDerivedBadges();
@@ -385,9 +395,9 @@ inputMap.forEach(([id, key, type, toggleKey]) => {
   });
 });
 
-function updateRopeVisual() {
-  const btn = document.getElementById("btnLRope");
-  const active = Boolean(formState.l_rope_done) && (Number(formState.l_rope_rate) || 0) > 0;
+function updateRopeVisual(btnId, doneKey, rateKey) {
+  const btn = document.getElementById(btnId);
+  const active = isRopeValid(formState, doneKey, rateKey);
   btn.classList.toggle("checked", active);
   btn.innerHTML = active ? CHECK_SVG + "<span>跳绳已打卡</span>" : "<span>跳绳</span>";
 }
@@ -419,15 +429,17 @@ function updateDerivedBadges() {
   lPill.textContent = `已完成 ${lCount} / 2 项`;
   lPill.classList.toggle("all-done", lCount === 2);
 
-  const kCount = (kSportDone ? 1 : 0) + (formState.k_eng ? 1 : 0) + (formState.k_study ? 1 : 0);
+  const kCount = (kSportDone ? 1 : 0) + (formState.k_eng ? 1 : 0) + (formState.k_math ? 1 : 0);
   const kPill = document.getElementById("kProgressPill");
   kPill.textContent = `已完成 ${kCount} / 3 项`;
   kPill.classList.toggle("all-done", kCount === 3);
 }
 
 function syncFormFromState() {
-  updateRopeVisual();
-  ropeInputEl.value = formState.l_rope_rate ?? DEFAULT_ROPE_RATE;
+  ROPE_CONTROLS.forEach(({ btnId, inputId, doneKey, rateKey }) => {
+    updateRopeVisual(btnId, doneKey, rateKey);
+    document.getElementById(inputId).value = formState[rateKey] ?? DEFAULT_ROPE_RATE;
+  });
 
   document.querySelectorAll("#lExerciseGrid .exercise-btn").forEach(btn => {
     const key = btn.dataset.lEx;
@@ -446,7 +458,7 @@ function syncFormFromState() {
 
   updateToggleVisual("btnLEnglish", Boolean(formState.l_eng));
   updateToggleVisual("btnKEnglish", Boolean(formState.k_eng));
-  updateToggleVisual("btnKStudy", Boolean(formState.k_study));
+  updateToggleVisual("btnKMath", Boolean(formState.k_math));
 
   inputMap.forEach(([id, key]) => {
     document.getElementById(id).value = formState[key] ?? "";
@@ -645,14 +657,14 @@ function renderStatsOverview(list, allRecords) {
   document.getElementById("kimiStreakPill").textContent = `连续打卡 ${kimi.streak} 天`;
   document.getElementById("kimiKpiStrip").innerHTML = `
     <div class="kpi-cell">
-      <div class="kpi-label">三项全勤天数</div>
-      <div class="kpi-val">${kimi.fullDays} 天</div>
-      <div class="kpi-sub">占已记录天 ${kimi.totalDays ? Math.round((kimi.fullDays / kimi.totalDays) * 100) : 0}%</div>
-    </div>
-    <div class="kpi-cell">
       <div class="kpi-label">运动打卡天数</div>
       <div class="kpi-val">${kimi.sportDays} 天</div>
-      <div class="kpi-sub">占已记录天 ${kimi.totalDays ? Math.round((kimi.sportDays / kimi.totalDays) * 100) : 0}%</div>
+      <div class="kpi-sub">三项全勤 ${kimi.fullDays} 天（占 ${kimi.totalDays ? Math.round((kimi.fullDays / kimi.totalDays) * 100) : 0}%）</div>
+    </div>
+    <div class="kpi-cell">
+      <div class="kpi-label">1分钟跳绳均速</div>
+      <div class="kpi-val">${kimi.avgRopeRate} 次/分</div>
+      <div class="kpi-sub">最高 ${kimi.maxRopeRate} 次/分（${kimi.ropeCount} 次）</div>
     </div>
     <div class="kpi-cell">
       <div class="kpi-label">每日英语天数</div>
@@ -660,9 +672,9 @@ function renderStatsOverview(list, allRecords) {
       <div class="kpi-sub">占已记录天 ${kimi.totalDays ? Math.round((kimi.engDays / kimi.totalDays) * 100) : 0}%</div>
     </div>
     <div class="kpi-cell">
-      <div class="kpi-label">每日学习天数</div>
-      <div class="kpi-val">${kimi.studyDays} 天</div>
-      <div class="kpi-sub">占已记录天 ${kimi.totalDays ? Math.round((kimi.studyDays / kimi.totalDays) * 100) : 0}%</div>
+      <div class="kpi-label">每日数学天数</div>
+      <div class="kpi-val">${kimi.mathDays} 天</div>
+      <div class="kpi-sub">占已记录天 ${kimi.totalDays ? Math.round((kimi.mathDays / kimi.totalDays) * 100) : 0}%</div>
     </div>
   `;
 
@@ -702,9 +714,10 @@ function renderStatsDetail(list) {
       ]
     : [
         { key: "ALL", label: "全部记录" },
+        { key: "k_rope", label: "跳绳" },
         ...K_SPORTS.map(sp => ({ key: `sport:${sp}`, label: sp })),
         { key: "k_eng", label: "每日英语" },
-        { key: "k_study", label: "每日学习" }
+        { key: "k_math", label: "每日数学" }
       ];
 
   const chipBox = document.getElementById("detailFilterChips");
@@ -730,12 +743,12 @@ function renderStatsDetail(list) {
 
   thead.innerHTML = isDad
     ? `<tr><th>日期</th><th>跳绳（1分钟）</th><th>力量训练及跑步</th><th>英语打卡</th></tr>`
-    : `<tr><th>日期</th><th>运动项目</th><th>每日英语</th><th>每日学习</th></tr>`;
+    : `<tr><th>日期</th><th>跳绳（1分钟）</th><th>运动项目</th><th>每日英语</th><th>每日数学</th></tr>`;
 
   if (filtered.length === 0) {
     tbody.innerHTML = `
       <tr>
-        <td colspan="4">
+        <td colspan="${isDad ? 4 : 5}">
           <div class="empty-state">
             <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
             <div class="empty-title">当前条件下暂无打卡记录</div>
@@ -781,21 +794,26 @@ function renderStatsDetail(list) {
         </tr>
       `;
     }
-    const sportHtml = isKSportDone(r)
+    const kRopeValid = isRopeValid(r, "k_rope_done", "k_rope_rate");
+    const kRopeHtml = kRopeValid
+      ? `<span class="tag-blue">${escapeHtml(r.k_rope_rate)} 次/分</span>`
+      : `<span class="tag-miss">未跳绳</span>`;
+    const sportHtml = Array.isArray(r.k_sports) && r.k_sports.length > 0
       ? r.k_sports.map(sp => `<span class="tag-done">${escapeHtml(sp)}</span>`).join("")
       : `<span class="tag-miss">未打卡</span>`;
     const engHtml = r.k_eng
       ? `<span class="tag-done">已打卡</span>${r.k_eng_topic ? `<span class="cell-subtext">${escapeHtml(r.k_eng_topic)}</span>` : ""}`
       : `<span class="tag-miss">未打卡</span>`;
-    const studyHtml = r.k_study
-      ? `<span class="tag-done">已打卡</span>${r.k_study_topic ? `<span class="cell-subtext">${escapeHtml(r.k_study_topic)}</span>` : ""}`
+    const mathHtml = r.k_math
+      ? `<span class="tag-done">已打卡</span>${r.k_math_topic ? `<span class="cell-subtext">${escapeHtml(r.k_math_topic)}</span>` : ""}`
       : `<span class="tag-miss">未打卡</span>`;
     return `
       <tr class="clickable-row" data-date="${escapeHtml(r.date)}">
         <td style="font-weight:700; color:var(--slate-12); white-space:nowrap;">${escapeHtml(r.date)}</td>
+        <td style="white-space:nowrap;">${kRopeHtml}</td>
         <td>${sportHtml}</td>
         <td>${engHtml}</td>
-        <td>${studyHtml}</td>
+        <td>${mathHtml}</td>
       </tr>
     `;
   }).join("");

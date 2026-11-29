@@ -5,11 +5,31 @@ import { shiftDateStr } from "./utils.js";
 import {
   L_EXERCISES,
   K_SPORTS,
+  isRopeValid,
   isLSportDone,
   isKSportDone,
   isDadAllDone,
   isKimiAllDone
 } from "./schema.js";
+
+/**
+ * 计算成员跳绳有效次数、均速与最高速。
+ * @param {object[]} list
+ * @param {string} doneKey
+ * @param {string} rateKey
+ * @returns {{ropeCount: number, avgRopeRate: number, maxRopeRate: number}}
+ */
+function calcRopeMetrics(list, doneKey, rateKey) {
+  const ropeRecords = list.filter(r => isRopeValid(r, doneKey, rateKey));
+  const ropeCount = ropeRecords.length;
+  const avgRopeRate = ropeCount > 0
+    ? Math.round(ropeRecords.reduce((acc, r) => acc + Number(r[rateKey]), 0) / ropeCount)
+    : 0;
+  const maxRopeRate = ropeCount > 0
+    ? Math.max(...ropeRecords.map(r => Number(r[rateKey])))
+    : 0;
+  return { ropeCount, avgRopeRate, maxRopeRate };
+}
 
 /**
  * 按最新有效打卡日向前回溯自然日，计算连续打卡天数（Streak）。
@@ -44,20 +64,14 @@ export function calcStreak(recordsObj, activeFn) {
 export function computeDadStats(list, allRecords) {
   const totalDays = list.length;
   const sportDays = list.filter(isLSportDone).length;
-  const ropeRecords = list.filter(r => r.l_rope_done && (Number(r.l_rope_rate) || 0) > 0);
-  const avgRopeRate = ropeRecords.length > 0
-    ? Math.round(ropeRecords.reduce((acc, r) => acc + Number(r.l_rope_rate), 0) / ropeRecords.length)
-    : 0;
-  const maxRopeRate = ropeRecords.length > 0
-    ? Math.max(...ropeRecords.map(r => Number(r.l_rope_rate)))
-    : 0;
+  const { ropeCount, avgRopeRate, maxRopeRate } = calcRopeMetrics(list, "l_rope_done", "l_rope_rate");
   const runDays = list.filter(r => Boolean(r.l_run)).length;
   const engDays = list.filter(r => Boolean(r.l_eng)).length;
   const engMins = list.reduce((acc, r) => acc + (r.l_eng ? (Number(r.l_eng_min) || 0) : 0), 0);
   const streak = calcStreak(allRecords, r => isLSportDone(r) || Boolean(r.l_eng));
 
   const freqItems = [
-    { filterKey: "l_rope", label: "跳绳", count: ropeRecords.length },
+    { filterKey: "l_rope", label: "跳绳", count: ropeCount },
     ...L_EXERCISES.map(ex => ({
       filterKey: ex.key,
       label: ex.label,
@@ -68,7 +82,7 @@ export function computeDadStats(list, allRecords) {
   return {
     totalDays,
     sportDays,
-    ropeCount: ropeRecords.length,
+    ropeCount,
     avgRopeRate,
     maxRopeRate,
     runDays,
@@ -88,26 +102,31 @@ export function computeDadStats(list, allRecords) {
 export function computeKimiStats(list, allRecords) {
   const totalDays = list.length;
   const sportDays = list.filter(isKSportDone).length;
+  const { ropeCount, avgRopeRate, maxRopeRate } = calcRopeMetrics(list, "k_rope_done", "k_rope_rate");
   const engDays = list.filter(r => Boolean(r.k_eng)).length;
-  const studyDays = list.filter(r => Boolean(r.k_study)).length;
+  const mathDays = list.filter(r => Boolean(r.k_math)).length;
   const fullDays = list.filter(isKimiAllDone).length;
-  const streak = calcStreak(allRecords, r => isKSportDone(r) || Boolean(r.k_eng) || Boolean(r.k_study));
+  const streak = calcStreak(allRecords, r => isKSportDone(r) || Boolean(r.k_eng) || Boolean(r.k_math));
 
   const freqItems = [
+    { filterKey: "k_rope", label: "跳绳", count: ropeCount },
     ...K_SPORTS.map(sp => ({
       filterKey: `sport:${sp}`,
       label: sp,
       count: list.filter(r => Array.isArray(r.k_sports) && r.k_sports.includes(sp)).length
     })),
     { filterKey: "k_eng", label: "每日英语", count: engDays },
-    { filterKey: "k_study", label: "每日学习", count: studyDays }
+    { filterKey: "k_math", label: "每日数学", count: mathDays }
   ];
 
   return {
     totalDays,
     sportDays,
+    ropeCount,
+    avgRopeRate,
+    maxRopeRate,
     engDays,
-    studyDays,
+    mathDays,
     fullDays,
     streak,
     freqItems
@@ -126,16 +145,17 @@ export function filterDetailList(list, member, itemFilter) {
 
   return list.filter(r => {
     if (member === "dad") {
-      if (itemFilter === "l_rope") return Boolean(r.l_rope_done) && (Number(r.l_rope_rate) || 0) > 0;
+      if (itemFilter === "l_rope") return isRopeValid(r, "l_rope_done", "l_rope_rate");
       if (itemFilter === "l_eng") return Boolean(r.l_eng);
       return Boolean(r[itemFilter]);
     }
+    if (itemFilter === "k_rope") return isRopeValid(r, "k_rope_done", "k_rope_rate");
     if (itemFilter.startsWith("sport:")) {
       const sp = itemFilter.slice(6);
       return Array.isArray(r.k_sports) && r.k_sports.includes(sp);
     }
     if (itemFilter === "k_eng") return Boolean(r.k_eng);
-    if (itemFilter === "k_study") return Boolean(r.k_study);
+    if (itemFilter === "k_math" || itemFilter === "k_study") return Boolean(r.k_math);
     return true;
   });
 }
