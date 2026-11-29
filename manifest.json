@@ -1,0 +1,21 @@
+{
+  "name": "家庭每日打卡",
+  "short_name": "每日打卡",
+  "description": "家庭双人日常运动及学习打卡应用",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#F8FAFC",
+  "theme_color": "#1177E4",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
