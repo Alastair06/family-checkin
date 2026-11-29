@@ -16,7 +16,7 @@ export const L_EXERCISES = [
   { key: "l_run", label: "跑步" }
 ];
 
-export const K_SPORTS = ["打羽毛球", "打篮球", "跑步", "骑车", "跳绳"];
+export const K_SPORTS = ["打羽毛球", "打篮球", "跑步", "骑车"];
 export const DEFAULT_ROPE_RATE = 150;
 
 /**
@@ -39,16 +39,19 @@ export function createEmptyRecord(dateStr) {
     l_eng: false,
     l_eng_min: 0,
     l_eng_topic: "",
+    k_rope_done: false,
+    k_rope_rate: DEFAULT_ROPE_RATE,
     k_sports: [],
     k_eng: false,
     k_eng_topic: "",
-    k_study: false,
-    k_study_topic: ""
+    k_math: false,
+    k_math_topic: ""
   };
 }
 
 /**
  * 规范化并校验单日记录，确保缺省字段补齐及衍生边界一致。
+ * 向下兼容历史字段：旧 k_sports 中的 "跳绳" 自动迁移至 k_rope_done，旧 k_study* 自动迁移至 k_math*。
  * @param {object} raw
  * @param {string} dateStr
  * @returns {object}
@@ -60,10 +63,13 @@ export function normalizeRecord(raw, dateStr) {
   const ropeRate = Math.max(0, Number(src.l_rope_rate ?? DEFAULT_ROPE_RATE) || 0);
   const ropeDone = Boolean(src.l_rope_done) && ropeRate > 0;
 
+  const rawKSports = Array.isArray(src.k_sports) ? src.k_sports : [];
+  const hasLegacyKRope = rawKSports.includes("跳绳");
+  const kRopeRate = Math.max(0, Number(src.k_rope_rate ?? DEFAULT_ROPE_RATE) || 0);
+  const kRopeDone = (Boolean(src.k_rope_done) || hasLegacyKRope) && kRopeRate > 0;
+
   const validSports = new Set(K_SPORTS);
-  const kSports = Array.isArray(src.k_sports)
-    ? Array.from(new Set(src.k_sports.filter(item => validSports.has(item))))
-    : [];
+  const kSports = Array.from(new Set(rawKSports.filter(item => validSports.has(item))));
 
   const result = {
     ...base,
@@ -73,11 +79,13 @@ export function normalizeRecord(raw, dateStr) {
     l_eng: Boolean(src.l_eng),
     l_eng_min: Math.max(0, Number(src.l_eng_min) || 0),
     l_eng_topic: String(src.l_eng_topic || ""),
+    k_rope_done: kRopeDone,
+    k_rope_rate: kRopeRate,
     k_sports: kSports,
     k_eng: Boolean(src.k_eng),
     k_eng_topic: String(src.k_eng_topic || ""),
-    k_study: Boolean(src.k_study),
-    k_study_topic: String(src.k_study_topic || "")
+    k_math: Boolean(src.k_math ?? src.k_study),
+    k_math_topic: String(src.k_math_topic ?? src.k_study_topic ?? "")
   };
 
   for (const ex of L_EXERCISES) {
@@ -96,22 +104,32 @@ export function cloneRecord(rec) {
 }
 
 /**
+ * 判定指定成员的跳绳是否有效打卡（勾选且 1 分钟次数 > 0）。
+ * @param {object} rec
+ * @param {string} doneKey
+ * @param {string} rateKey
+ * @returns {boolean}
+ */
+export function isRopeValid(rec, doneKey, rateKey) {
+  return Boolean(rec[doneKey]) && (Number(rec[rateKey]) || 0) > 0;
+}
+
+/**
  * 判定爸爸当日运动是否达标（跳绳有效或 7 项训练勾选任一项）。
  * @param {object} rec
  * @returns {boolean}
  */
 export function isLSportDone(rec) {
-  const ropeValid = Boolean(rec.l_rope_done) && (Number(rec.l_rope_rate) || 0) > 0;
-  return ropeValid || L_EXERCISES.some(ex => Boolean(rec[ex.key]));
+  return isRopeValid(rec, "l_rope_done", "l_rope_rate") || L_EXERCISES.some(ex => Boolean(rec[ex.key]));
 }
 
 /**
- * 判定 Kimi 当日运动是否达标。
+ * 判定 Kimi 当日运动是否达标（跳绳有效或 4 项运动任选一项）。
  * @param {object} rec
  * @returns {boolean}
  */
 export function isKSportDone(rec) {
-  return Array.isArray(rec.k_sports) && rec.k_sports.length > 0;
+  return isRopeValid(rec, "k_rope_done", "k_rope_rate") || (Array.isArray(rec.k_sports) && rec.k_sports.length > 0);
 }
 
 /**
@@ -124,12 +142,12 @@ export function isDadAllDone(rec) {
 }
 
 /**
- * 判定 Kimi 当日是否三项全勤（运动 + 每日英语 + 每日学习）。
+ * 判定 Kimi 当日是否三项全勤（运动 + 每日英语 + 每日数学）。
  * @param {object} rec
  * @returns {boolean}
  */
 export function isKimiAllDone(rec) {
-  return isKSportDone(rec) && Boolean(rec.k_eng) && Boolean(rec.k_study);
+  return isKSportDone(rec) && Boolean(rec.k_eng) && Boolean(rec.k_math);
 }
 
 /**
