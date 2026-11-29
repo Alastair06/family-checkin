@@ -1,0 +1,259 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+
+import {
+  formatLocalDate,
+  getTodayLocalDate,
+  shiftDateStr,
+  escapeHtml,
+  utf8ToBase64,
+  base64ToUtf8
+} from "../js/utils.js";
+
+import {
+  L_CORE_SIX,
+  L_EXERCISES,
+  K_SPORTS,
+  DEFAULT_ROPE_RATE,
+  createEmptyRecord,
+  normalizeRecord,
+  cloneRecord,
+  isLSportDone,
+  isKSportDone,
+  isDadAllDone,
+  isKimiAllDone,
+  buildYearPayload
+} from "../js/schema.js";
+
+import {
+  calcStreak,
+  computeDadStats,
+  computeKimiStats,
+  filterDetailList
+} from "../js/stats.js";
+
+import {
+  GitHubApiError,
+  GitHubDataClient
+} from "../js/github-api.js";
+
+test("utils: local timezone date formatting and shifting without UTC drift", () => {
+  const localMidnight = new Date(2026, 10, 29, 0, 15, 0);
+  assert.equal(formatLocalDate(localMidnight), "2026-11-29");
+  assert.match(getTodayLocalDate(), /^\d{4}-\d{2}-\d{2}$/);
+  assert.equal(shiftDateStr("2026-03-01", -1), "2026-02-28");
+  assert.equal(shiftDateStr("2026-11-29", 2), "2026-12-01");
+  assert.equal(shiftDateStr("2024-02-29", 1), "2024-03-01");
+});
+
+test("utils: escapeHtml sanitizes dangerous markup", () => {
+  assert.equal(
+    escapeHtml(`<script>alert("x&y'z")</script>`),
+    "&lt;script&gt;alert(&quot;x&amp;y&#39;z&quot;)&lt;/script&gt;"
+  );
+  assert.equal(escapeHtml(null), "");
+});
+
+test("utils: utf8ToBase64 and base64ToUtf8 roundtrip Chinese and newlines", () => {
+  const sample = JSON.stringify({
+    note: "爸爸跳绳 165 个/分，Kimi 打羽毛球 + 数学拓展题",
+    symbols: "A&B <test>"
+  }, null, 2);
+  const b64 = utf8ToBase64(sample);
+  const withLineBreaks = b64.slice(0, 12) + "\n" + b64.slice(12, 24) + "\n" + b64.slice(24);
+  assert.equal(base64ToUtf8(withLineBreaks), sample);
+});
+
+test("schema: defaults, normalizeRecord edge rules, and cloneRecord", () => {
+  assert.equal(L_CORE_SIX.length, 6);
+  assert.equal(L_EXERCISES.length, 7);
+  assert.equal(K_SPORTS.length, 5);
+  assert.equal(DEFAULT_ROPE_RATE, 150);
+
+  const empty = createEmptyRecord("2026-11-29");
+  assert.equal(empty.date, "2026-11-29");
+  assert.equal(empty.l_rope_rate, 150);
+  assert.deepEqual(empty.k_sports, []);
+
+  // l_rope_rate === 0 forces l_rope_done = false
+  const zeroRope = normalizeRecord({
+    l_rope_done: true,
+    l_rope_rate: 0,
+    l_eng: true,
+    l_eng_min: -5,
+    k_sports: ["打篮球", "非法项目", "打篮球"]
+  }, "2026-11-29");
+  assert.equal(zeroRope.l_rope_done, false);
+  assert.equal(zeroRope.l_rope_rate, 0);
+  assert.equal(zeroRope.l_eng_min, 0);
+  assert.deepEqual(zeroRope.k_sports, ["打篮球"]);
+
+  const cloned = cloneRecord(zeroRope);
+  cloned.k_sports.push("跳绳");
+  assert.deepEqual(zeroRope.k_sports, ["打篮球"]);
+});
+
+test("schema: derived completion flags and buildYearPayload sorting", () => {
+  const recDadRopeZero = normalizeRecord({ l_rope_done: true, l_rope_rate: 0, l_eng: true }, "2026-11-28");
+  assert.equal(isLSportDone(recDadRopeZero), false);
+  assert.equal(isDadAllDone(recDadRopeZero), false);
+
+  const recDadCore = normalizeRecord({ l_plank: true, l_eng: true }, "2026-11-29");
+  assert.equal(isLSportDone(recDadCore), true);
+  assert.equal(isDadAllDone(recDadCore), true);
+
+  const recKimiPartial = normalizeRecord({ k_sports: ["跑步"], k_eng: true, k_study: false }, "2026-11-29");
+  assert.equal(isKSportDone(recKimiPartial), true);
+  assert.equal(isKimiAllDone(recKimiPartial), false);
+
+  const recKimiFull = normalizeRecord({ k_sports: ["跳绳"], k_eng: true, k_study: true }, "2026-11-29");
+  assert.equal(isKimiAllDone(recKimiFull), true);
+
+  const payload = buildYearPayload(2026, {
+    "2026-11-29": recKimiFull,
+    "2026-11-27": createEmptyRecord("2026-11-27")
+  });
+  assert.equal(payload.schema_version, 1);
+  assert.equal(payload.year, 2026);
+  assert.deepEqual(Object.keys(payload.records), ["2026-11-27", "2026-11-29"]);
+});
+
+test("stats: calcStreak, computeDadStats, computeKimiStats, and filterDetailList", () => {
+  const r27 = normalizeRecord({ l_rope_done: true, l_rope_rate: 150, l_run: true, l_eng: true, l_eng_min: 20, k_sports: ["跑步"], k_eng: true, k_study: true }, "2026-11-27");
+  const r28 = normalizeRecord({ l_situp: true, l_eng: false, k_sports: ["打羽毛球"], k_eng: true, k_study: false }, "2026-11-28");
+  const r29 = normalizeRecord({ l_rope_done: true, l_rope_rate: 170, l_eng: true, l_eng_min: 30, k_sports: [], k_eng: true, k_study: true }, "2026-11-29");
+  const r25 = normalizeRecord({ l_plank: true }, "2026-11-25");
+
+  const allRecords = {
+    "2026-11-25": r25,
+    "2026-11-27": r27,
+    "2026-11-28": r28,
+    "2026-11-29": r29
+  };
+  const list = [r29, r28, r27];
+
+  assert.equal(calcStreak(allRecords, r => isLSportDone(r) || r.l_eng), 3);
+  assert.equal(calcStreak({}, () => true), 0);
+
+  const dadStats = computeDadStats(list, allRecords);
+  assert.equal(dadStats.totalDays, 3);
+  assert.equal(dadStats.sportDays, 3);
+  assert.equal(dadStats.ropeCount, 2);
+  assert.equal(dadStats.avgRopeRate, 160);
+  assert.equal(dadStats.maxRopeRate, 170);
+  assert.equal(dadStats.runDays, 1);
+  assert.equal(dadStats.engDays, 2);
+  assert.equal(dadStats.engMins, 50);
+  assert.equal(dadStats.streak, 3);
+  assert.equal(dadStats.freqItems.length, 8);
+
+  const kimiStats = computeKimiStats(list, allRecords);
+  assert.equal(kimiStats.sportDays, 2);
+  assert.equal(kimiStats.engDays, 3);
+  assert.equal(kimiStats.studyDays, 2);
+  assert.equal(kimiStats.fullDays, 1);
+  assert.equal(kimiStats.streak, 3);
+  assert.equal(kimiStats.freqItems.length, 7);
+
+  assert.equal(filterDetailList(list, "dad", "l_rope").length, 2);
+  assert.equal(filterDetailList(list, "dad", "l_run").length, 1);
+  assert.equal(filterDetailList(list, "dad", "l_eng").length, 2);
+  assert.equal(filterDetailList(list, "kimi", "sport:打羽毛球").length, 1);
+  assert.equal(filterDetailList(list, "kimi", "k_study").length, 2);
+  assert.equal(filterDetailList(list, "kimi", "ALL").length, 3);
+});
+
+test("github-api: testConnection, loadYear (200 & 404), saveYear, 401 AUTH and 409 CONFLICT", async () => {
+  const mockJsonResp = (status, body) => ({
+    status,
+    ok: status >= 200 && status < 300,
+    async json() {
+      return body;
+    }
+  });
+
+  // 1. Missing token throws AUTH immediately
+  const noTokenClient = new GitHubDataClient({ owner: "Alastair06", repo: "family-checkin-data", branch: "main", folder: "data", token: "" });
+  await assert.rejects(
+    () => noTokenClient.testConnection(),
+    err => err instanceof GitHubApiError && err.code === "AUTH" && err.status === 401
+  );
+
+  // 2. testConnection + loadYear 200 + loadYear 404 + saveYear PUT sha
+  let lastPutBody = null;
+  const mockFetch = async (url, opts) => {
+    if (url.endsWith("/repos/Alastair06/family-checkin-data")) {
+      return mockJsonResp(200, { full_name: "Alastair06/family-checkin-data", private: true });
+    }
+    if (url.includes("/contents/data/2025.json")) {
+      return mockJsonResp(404, { message: "Not Found" });
+    }
+    if (url.includes("/contents/data/2026.json") && (!opts.method || opts.method === "GET")) {
+      const jsonStr = JSON.stringify({
+        schema_version: 1,
+        year: 2026,
+        records: {
+          "2026-11-29": { l_rope_done: true, l_rope_rate: 165, k_sports: ["打篮球"] }
+        }
+      });
+      return mockJsonResp(200, {
+        sha: "sha_abc_123",
+        content: utf8ToBase64(jsonStr)
+      });
+    }
+    if (url.includes("/contents/data/2026.json") && opts.method === "PUT") {
+      lastPutBody = JSON.parse(opts.body);
+      return mockJsonResp(200, { content: { sha: "sha_def_456" } });
+    }
+    return mockJsonResp(500, { message: "Unexpected URL" });
+  };
+
+  const client = new GitHubDataClient({
+    owner: "Alastair06",
+    repo: "family-checkin-data",
+    branch: "main",
+    folder: "data",
+    token: "github_pat_mock"
+  }, mockFetch);
+
+  const conn = await client.testConnection();
+  assert.deepEqual(conn, { fullName: "Alastair06/family-checkin-data", isPrivate: true });
+
+  const missingYear = await client.loadYear(2025);
+  assert.equal(missingYear.missing, true);
+  assert.equal(missingYear.sha, null);
+  assert.deepEqual(missingYear.records, {});
+
+  const loaded2026 = await client.loadYear(2026);
+  assert.equal(loaded2026.missing, false);
+  assert.equal(loaded2026.sha, "sha_abc_123");
+  assert.equal(loaded2026.records["2026-11-29"].l_rope_rate, 165);
+  assert.deepEqual(loaded2026.records["2026-11-29"].k_sports, ["打篮球"]);
+
+  const saved = await client.saveYear(2026, loaded2026.records, loaded2026.sha, "checkin: 2026-11-29");
+  assert.equal(saved.sha, "sha_def_456");
+  assert.equal(lastPutBody.sha, "sha_abc_123");
+  assert.equal(lastPutBody.branch, "main");
+  const decodedWritten = JSON.parse(base64ToUtf8(lastPutBody.content));
+  assert.equal(decodedWritten.records["2026-11-29"].l_rope_rate, 165);
+
+  // 3. 409 CONFLICT
+  const conflictClient = new GitHubDataClient(
+    { token: "mock" },
+    async () => mockJsonResp(409, { message: "is at sha X but expected sha Y" })
+  );
+  await assert.rejects(
+    () => conflictClient.saveYear(2026, {}, "old_sha", "msg"),
+    err => err instanceof GitHubApiError && err.code === "CONFLICT" && err.status === 409
+  );
+
+  // 4. 403 AUTH
+  const forbiddenClient = new GitHubDataClient(
+    { token: "mock" },
+    async () => mockJsonResp(403, { message: "Resource not accessible by personal access token" })
+  );
+  await assert.rejects(
+    () => forbiddenClient.testConnection(),
+    err => err instanceof GitHubApiError && err.code === "AUTH" && err.status === 403
+  );
+});

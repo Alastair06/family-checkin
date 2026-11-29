@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#1177E4" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="家庭打卡" />
+  <title>家庭每日打卡</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+
+  <!-- Notch Toast 变形提示条 -->
+  <div id="notchToast" class="notch-toast" role="status" aria-live="polite">
+    <span id="notchText">处理中</span>
+  </div>
+
+  <!-- 顶部导航 -->
+  <header class="navbar">
+    <div class="brand">
+      <div class="brand-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      </div>
+      <span class="brand-title">家庭每日打卡</span>
+    </div>
+
+    <nav class="nav-tabs" aria-label="主导航">
+      <button type="button" class="nav-tab active" data-tab="checkin">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        <span>今日打卡</span>
+      </button>
+      <button type="button" class="nav-tab" data-tab="stats">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        <span>统计看板</span>
+      </button>
+      <button type="button" class="nav-tab" data-tab="settings">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        <span>授权设置</span>
+      </button>
+    </nav>
+
+    <div class="nav-status locked" id="connBadge">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      <span id="connBadgeText">待解锁授权</span>
+    </div>
+  </header>
+
+  <!-- 主工作区 -->
+  <main class="workspace">
+
+    <!-- 全局异常/冲突恢复条 -->
+    <div id="globalAlertBar" class="alert-bar" role="alert">
+      <span id="globalAlertText">加载发生异常</span>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button type="button" class="btn-secondary" id="btnRetrySync" style="height:38px;">重新拉取同步</button>
+      </div>
+    </div>
+
+    <!-- ==================== 视图 1：今日打卡 ==================== -->
+    <section id="view-checkin" class="view-section active">
+
+      <!-- 未授权锁定引导 -->
+      <div id="checkinLockPane" class="lock-card" style="display:none;">
+        <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        <div class="lock-title">设备尚未解锁私有数据仓库</div>
+        <p class="lock-desc">为保障家庭数据隐私，本网页不内置任何密钥或记录。首次使用请先在授权设置中填写私有仓库 Fine-grained Token，即可随时读写打卡记录。</p>
+        <button type="button" class="btn-primary" id="btnLockToSettings">前往授权解锁</button>
+      </div>
+
+      <!-- 加载骨架 -->
+      <div id="checkinSkeleton" class="skeleton-wrap">
+        <div class="skeleton-card"></div>
+        <div class="skeleton-card"></div>
+      </div>
+
+      <!-- 主打卡工作区 -->
+      <div id="checkinMainPane" style="display:none;">
+        <div class="page-header">
+          <div class="page-title-group">
+            <h1 id="checkinDateTitle">家庭打卡</h1>
+            <p class="page-subtitle">爸爸（运动、英语），Kimi（运动、每日英语、每日学习）</p>
+          </div>
+
+          <div class="date-bar">
+            <button type="button" class="btn-icon" id="prevDayBtn" title="前一天" aria-label="前一天">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+            </button>
+            <input type="date" id="datePicker" class="date-input" aria-label="选择打卡日期" />
+            <button type="button" class="btn-icon" id="nextDayBtn" title="后一天" aria-label="后一天">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+            <button type="button" class="btn-today" id="todayBtn">回到今天</button>
+          </div>
+        </div>
+
+        <div class="dual-grid">
+          <!-- 爸爸卡片 -->
+          <article class="card card-dad-top">
+            <div class="card-header">
+              <div class="member-badge">
+                <div class="member-avatar avatar-dad">爸</div>
+                <div>
+                  <div class="member-name">爸爸</div>
+                  <div class="member-desc">跳绳、力量训练、跑步及每日英语</div>
+                </div>
+              </div>
+              <span class="progress-pill" id="lProgressPill">已完成 0 / 2 项</span>
+            </div>
+
+            <div class="habit-block">
+              <div class="habit-head">
+                <div class="habit-title">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                  <span>运动打卡</span>
+                </div>
+                <span class="status-badge" id="lSportBadge">未打卡</span>
+              </div>
+
+              <div class="rope-box">
+                <button type="button" class="toggle-btn" id="btnLRope">跳绳</button>
+                <div class="rope-controls">
+                  <label for="lRopeRate" class="rope-label">1分钟次数</label>
+                  <div class="rope-stepper">
+                    <button type="button" class="step-btn" data-rope-step="-10">-10</button>
+                    <input id="lRopeRate" type="number" min="0" step="5" class="rope-input" value="150" />
+                    <button type="button" class="step-btn" data-rope-step="10">+10</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="ex-subbar">
+                <span class="ex-subbar-label">核心力量及跑步（勾选即达标）</span>
+                <button type="button" class="btn-quick-core" id="btnCoreSelectAll">核心6项全选</button>
+              </div>
+
+              <div class="exercise-grid" id="lExerciseGrid">
+                <button type="button" class="exercise-btn" data-l-ex="l_situp">仰卧起坐</button>
+                <button type="button" class="exercise-btn" data-l-ex="l_leg_raise">仰卧举腿</button>
+                <button type="button" class="exercise-btn" data-l-ex="l_elbow_touch">仰卧触肘</button>
+                <button type="button" class="exercise-btn" data-l-ex="l_side_plank">侧平板支撑</button>
+                <button type="button" class="exercise-btn" data-l-ex="l_plank">平板支撑</button>
+                <button type="button" class="exercise-btn" data-l-ex="l_bulgarian">保加利亚分腿蹲</button>
+                <button type="button" class="exercise-btn" data-l-ex="l_run">跑步</button>
+              </div>
+              <p class="section-hint">跳绳默认 150 次/分钟，次数归 0 自动取消跳绳打卡</p>
+            </div>
+
+            <div class="habit-block">
+              <div class="habit-head">
+                <div class="habit-title">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                  <span>英语开口练习</span>
+                </div>
+                <button type="button" class="toggle-btn" id="btnLEnglish">点击打卡</button>
+              </div>
+
+              <div class="form-grid form-grid-eng">
+                <div class="field">
+                  <label for="lEngMin">时长（分钟）</label>
+                  <input id="lEngMin" type="number" min="0" class="input-ctrl" value="0" />
+                </div>
+                <div class="field">
+                  <label for="lEngTopic">今日场景话题（填写自动打钩）</label>
+                  <input id="lEngTopic" type="text" class="input-ctrl" placeholder="例如：语音模拟日常对话" />
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Kimi 卡片 -->
+          <article class="card card-kimi-top">
+            <div class="card-header">
+              <div class="member-badge">
+                <div class="member-avatar avatar-kimi">K</div>
+                <div>
+                  <div class="member-name">Kimi</div>
+                  <div class="member-desc">运动、每日英语、每日学习</div>
+                </div>
+              </div>
+              <span class="progress-pill" id="kProgressPill">已完成 0 / 3 项</span>
+            </div>
+
+            <div class="habit-block">
+              <div class="habit-head">
+                <div class="habit-title">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+                  <span>运动打卡</span>
+                </div>
+                <span class="status-badge" id="kSportBadge">未打卡</span>
+              </div>
+
+              <div class="exercise-grid" id="kSportGrid">
+                <button type="button" class="exercise-btn" data-k-sport="打羽毛球">打羽毛球</button>
+                <button type="button" class="exercise-btn" data-k-sport="打篮球">打篮球</button>
+                <button type="button" class="exercise-btn" data-k-sport="跑步">跑步</button>
+                <button type="button" class="exercise-btn" data-k-sport="骑车">骑车</button>
+                <button type="button" class="exercise-btn" data-k-sport="跳绳">跳绳</button>
+              </div>
+              <p class="section-hint">支持多选，点选今日完成的运动项目即可</p>
+            </div>
+
+            <div class="habit-block">
+              <div class="habit-head">
+                <div class="habit-title">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                  <span>每日英语</span>
+                </div>
+                <button type="button" class="toggle-btn" id="btnKEnglish">点击打卡</button>
+              </div>
+
+              <div class="field">
+                <label for="kEngTopic">学习内容（选填，输入自动打钩）</label>
+                <input id="kEngTopic" type="text" class="input-ctrl" placeholder="例如：家听本单词听写、绘本跟读" />
+              </div>
+            </div>
+
+            <div class="habit-block">
+              <div class="habit-head">
+                <div class="habit-title">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                  <span>每日学习</span>
+                </div>
+                <button type="button" class="toggle-btn" id="btnKStudy">点击打卡</button>
+              </div>
+
+              <div class="field">
+                <label for="kStudyTopic">学习内容（选填，输入自动打钩）</label>
+                <input id="kStudyTopic" type="text" class="input-ctrl" placeholder="例如：10分钟口算、三位数加减竖式" />
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="bottom-bar">
+          <div class="bottom-hint-wrap">
+            <span class="dirty-badge" id="dirtyBadge">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              <span>有未保存更改</span>
+            </span>
+            <span class="bottom-hint-long" id="saveHintText">
+              保存后单次提交更新私有仓库纯 JSON 数据文件
+            </span>
+          </div>
+          <button type="button" class="btn-primary" id="saveCheckinBtn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+            <span id="saveBtnLabel">保存当日打卡</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 视图 2：统计看板 ==================== -->
+    <section id="view-stats" class="view-section">
+      <div id="statsLockPane" class="lock-card" style="display:none;">
+        <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        <div class="lock-title">请先解锁后查看家庭统计看板</div>
+        <p class="lock-desc">统计数据实时拉取自您的私有仓库纯 JSON 文件，未授权状态下不加载任何家庭成员打卡趋势。</p>
+        <button type="button" class="btn-primary" id="btnStatsToSettings">前往授权解锁</button>
+      </div>
+
+      <div id="statsMainPane" style="display:none;">
+        <!-- 第一层：左右分屏双人统计总览 -->
+        <div id="statsOverviewPane">
+          <div class="page-header">
+            <div class="page-title-group">
+              <h1>成长统计总览</h1>
+              <p class="page-subtitle">爸爸、Kimi 左右并排对照，点击「查看明细」或任一训练频次条即可钻取明细</p>
+            </div>
+
+            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:10px;">
+              <span class="family-sync-line" id="familySyncSummary">周期记录 0 天 · 双人全勤 0 天</span>
+              <div class="date-bar">
+                <label for="monthFilter" style="font-size:14px; font-weight:600; color:var(--slate-9); padding-left:6px;">月份</label>
+                <select id="monthFilter" class="date-input" style="font-size:15px;"></select>
+              </div>
+            </div>
+          </div>
+
+          <div class="dual-grid">
+            <!-- 左栏：爸爸统计总览 -->
+            <section class="card card-dad-top">
+              <div class="card-header">
+                <div class="member-badge">
+                  <div class="member-avatar avatar-dad">爸</div>
+                  <div>
+                    <div class="member-name">爸爸</div>
+                    <div class="member-desc">跳绳速度、核心训练及英语统计</div>
+                  </div>
+                </div>
+                <div class="zone-actions">
+                  <span class="streak-pill" id="dadStreakPill">连续 0 天</span>
+                  <button type="button" class="btn-detail-jump" id="btnOpenDadDetail">
+                    <span>查看明细</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                  </button>
+                </div>
+              </div>
+
+              <div class="kpi-grid-2x2" id="dadKpiStrip"></div>
+
+              <div class="freq-section-head">
+                <span class="freq-section-title">训练项目频次分布（8项）</span>
+                <span class="freq-section-tip">点击单项直查对应记录</span>
+              </div>
+              <div class="freq-grid-2col" id="dadFreqGrid"></div>
+            </section>
+
+            <!-- 右栏：Kimi 统计总览 -->
+            <section class="card card-kimi-top">
+              <div class="card-header">
+                <div class="member-badge">
+                  <div class="member-avatar avatar-kimi">K</div>
+                  <div>
+                    <div class="member-name">Kimi</div>
+                    <div class="member-desc">运动偏好、每日英语及每日学习统计</div>
+                  </div>
+                </div>
+                <div class="zone-actions">
+                  <span class="streak-pill" id="kimiStreakPill">连续 0 天</span>
+                  <button type="button" class="btn-detail-jump btn-detail-jump-kimi" id="btnOpenKimiDetail">
+                    <span>查看明细</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                  </button>
+                </div>
+              </div>
+
+              <div class="kpi-grid-2x2" id="kimiKpiStrip"></div>
+
+              <div class="freq-section-head">
+                <span class="freq-section-title">运动及学习频次分布</span>
+                <span class="freq-section-tip">点击单项直查对应记录</span>
+              </div>
+              <div class="freq-grid-2col" id="kimiFreqGrid"></div>
+            </section>
+          </div>
+        </div>
+
+        <!-- 第二层：成员专属明细钻取子视图 -->
+        <div id="statsDetailPane" class="detail-subview">
+          <div class="detail-topbar">
+            <div class="detail-left">
+              <button type="button" class="btn-secondary" id="btnBackToOverview">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+                <span>返回统计总览</span>
+              </button>
+              <div>
+                <h1 id="detailPageTitle" style="font-size:22px; color:var(--slate-12); line-height:1.2;">爸爸每日明细</h1>
+                <p class="page-subtitle" id="detailPageSub">点击任意日期行即可快速跳转编辑或补卡</p>
+              </div>
+            </div>
+
+            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:10px;">
+              <button type="button" class="btn-secondary" id="btnSwitchMemberDetail">切换看 Kimi 明细</button>
+              <div class="date-bar">
+                <label for="detailMonthFilter" style="font-size:14px; font-weight:600; color:var(--slate-9); padding-left:6px;">月份</label>
+                <select id="detailMonthFilter" class="date-input" style="font-size:15px;"></select>
+              </div>
+            </div>
+          </div>
+
+          <div class="filter-chips" id="detailFilterChips"></div>
+
+          <div class="table-wrap">
+            <table>
+              <thead id="detailTableHead"></thead>
+              <tbody id="detailTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 视图 3：授权设置 ==================== -->
+    <section id="view-settings" class="view-section">
+      <div class="page-header">
+        <div class="page-title-group">
+          <h1>私有仓库安全授权设置</h1>
+          <p class="page-subtitle">Token 仅保存在当前浏览器本地缓存，绝不上传至公开前端仓库</p>
+        </div>
+      </div>
+
+      <div class="callout">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <div>
+          <strong>如何快速生成最小权限 Token（仅 30 秒）</strong>
+          <ol class="guide-list">
+            <li>打开 <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">GitHub Fine-grained Token 创建页</a>，名称随意填（如 <code>family-checkin</code>）；</li>
+            <li><strong>Repository access</strong> 勾选 <code>Only select repositories</code>，仅选中 <code>Alastair06/family-checkin-data</code>；</li>
+            <li>展开 <strong>Permissions ➔ Repository permissions</strong>，将 <code>Contents</code> 设为 <code>Read and write</code>，其余保持 No access；</li>
+            <li>生成后粘贴到下方输入框点击「保存并测试连接」，一次配置长期有效。</li>
+          </ol>
+        </div>
+      </div>
+
+      <section class="card" style="max-width:760px;">
+        <div class="form-grid settings-grid">
+          <div class="field">
+            <label for="cfgOwner">GitHub 账号名</label>
+            <input id="cfgOwner" type="text" class="input-ctrl" value="Alastair06" />
+          </div>
+          <div class="field">
+            <label for="cfgRepo">私有数据仓库名称</label>
+            <input id="cfgRepo" type="text" class="input-ctrl" value="family-checkin-data" />
+          </div>
+          <div class="field">
+            <label for="cfgBranch">数据分支名称</label>
+            <input id="cfgBranch" type="text" class="input-ctrl" value="main" />
+          </div>
+          <div class="field">
+            <label for="cfgFolder">JSON 数据存放目录</label>
+            <input id="cfgFolder" type="text" class="input-ctrl" value="data" />
+          </div>
+        </div>
+
+        <div class="field" style="margin: 16px 0 20px;">
+          <label for="cfgToken">Fine-grained Token（仅保存在本机浏览器）</label>
+          <input id="cfgToken" type="password" class="input-ctrl" placeholder="github_pat_..." autocomplete="off" />
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:12px; align-items:center;">
+          <button type="button" class="btn-primary" id="testConnBtn">保存并测试连接</button>
+          <button type="button" class="btn-secondary" id="exportJsonBtn" style="height:44px;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span>导出 JSON 备份</span>
+          </button>
+          <button type="button" class="btn-danger-hold" id="clearTokenBtn">
+            <span class="hold-fill" id="holdFill"></span>
+            <span style="position:relative; z-index:2;" id="clearBtnLabel">长按 1 秒清空本机凭证</span>
+          </button>
+        </div>
+      </section>
+    </section>
+
+  </main>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
