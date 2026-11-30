@@ -5,9 +5,11 @@ import { shiftDateStr } from "./utils.js";
 import {
   L_EXERCISES,
   K_SPORTS,
+  K_ENG_ITEMS,
   isRopeValid,
   isLSportDone,
   isKSportDone,
+  isKEngDone,
   isDadAllDone,
   isKimiAllDone
 } from "./schema.js";
@@ -67,7 +69,6 @@ export function computeDadStats(list, allRecords) {
   const { ropeCount, avgRopeRate, maxRopeRate } = calcRopeMetrics(list, "l_rope_done", "l_rope_rate");
   const runDays = list.filter(r => Boolean(r.l_run)).length;
   const engDays = list.filter(r => Boolean(r.l_eng)).length;
-  const engMins = list.reduce((acc, r) => acc + (r.l_eng ? (Number(r.l_eng_min) || 0) : 0), 0);
   const streak = calcStreak(allRecords, r => isLSportDone(r) || Boolean(r.l_eng));
 
   const freqItems = [
@@ -87,14 +88,13 @@ export function computeDadStats(list, allRecords) {
     maxRopeRate,
     runDays,
     engDays,
-    engMins,
     streak,
     freqItems
   };
 }
 
 /**
- * 计算 Kimi 周期统计指标及 7 项分布。
+ * 计算 Kimi 周期统计指标及 10 项分布。
  * @param {object[]} list 当前筛选周期内的记录数组
  * @param {Record<string, object>} allRecords 全量记录字典（用于连续天数）
  * @returns {object}
@@ -103,10 +103,10 @@ export function computeKimiStats(list, allRecords) {
   const totalDays = list.length;
   const sportDays = list.filter(isKSportDone).length;
   const { ropeCount, avgRopeRate, maxRopeRate } = calcRopeMetrics(list, "k_rope_done", "k_rope_rate");
-  const engDays = list.filter(r => Boolean(r.k_eng)).length;
+  const engDays = list.filter(isKEngDone).length;
   const mathDays = list.filter(r => Boolean(r.k_math)).length;
   const fullDays = list.filter(isKimiAllDone).length;
-  const streak = calcStreak(allRecords, r => isKSportDone(r) || Boolean(r.k_eng) || Boolean(r.k_math));
+  const streak = calcStreak(allRecords, r => isKSportDone(r) || isKEngDone(r) || Boolean(r.k_math));
 
   const freqItems = [
     { filterKey: "k_rope", label: "跳绳", count: ropeCount },
@@ -116,6 +116,11 @@ export function computeKimiStats(list, allRecords) {
       count: list.filter(r => Array.isArray(r.k_sports) && r.k_sports.includes(sp)).length
     })),
     { filterKey: "k_eng", label: "每日英语", count: engDays },
+    ...K_ENG_ITEMS.map(item => ({
+      filterKey: `k_eng_item:${item}`,
+      label: item,
+      count: list.filter(r => Array.isArray(r.k_eng_items) && r.k_eng_items.includes(item)).length
+    })),
     { filterKey: "k_math", label: "每日数学", count: mathDays }
   ];
 
@@ -154,7 +159,11 @@ export function filterDetailList(list, member, itemFilter) {
       const sp = itemFilter.slice(6);
       return Array.isArray(r.k_sports) && r.k_sports.includes(sp);
     }
-    if (itemFilter === "k_eng") return Boolean(r.k_eng);
+    if (itemFilter === "k_eng") return isKEngDone(r);
+    if (itemFilter.startsWith("k_eng_item:")) {
+      const engItem = itemFilter.slice(11);
+      return Array.isArray(r.k_eng_items) && r.k_eng_items.includes(engItem);
+    }
     if (itemFilter === "k_math" || itemFilter === "k_study") return Boolean(r.k_math);
     return true;
   });

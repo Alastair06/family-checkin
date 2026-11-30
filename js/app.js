@@ -6,6 +6,7 @@ import {
   L_CORE_SIX,
   L_EXERCISES,
   K_SPORTS,
+  K_ENG_ITEMS,
   DEFAULT_ROPE_RATE,
   createEmptyRecord,
   normalizeRecord,
@@ -13,6 +14,7 @@ import {
   isRopeValid,
   isLSportDone,
   isKSportDone,
+  isKEngDone,
   isDadAllDone,
   isKimiAllDone
 } from "./schema.js";
@@ -333,62 +335,46 @@ document.querySelectorAll("#lExerciseGrid .exercise-btn").forEach(btn => {
   });
 });
 
-document.querySelectorAll("#kSportGrid .exercise-btn").forEach(btn => {
-  btn.addEventListener("click", () => {
-    const sport = btn.dataset.kSport;
-    const idx = formState.k_sports.indexOf(sport);
-    if (idx >= 0) formState.k_sports.splice(idx, 1);
-    else formState.k_sports.push(sport);
-    syncFormFromState();
+const MULTI_SELECT_GRIDS = [
+  { selector: "#kSportGrid .exercise-btn", attr: "data-k-sport", stateKey: "k_sports" },
+  { selector: "#kEngGrid .exercise-btn", attr: "data-k-eng", stateKey: "k_eng_items" }
+];
+
+MULTI_SELECT_GRIDS.forEach(({ selector, attr, stateKey }) => {
+  document.querySelectorAll(selector).forEach(btn => {
+    btn.addEventListener("click", () => {
+      const item = btn.getAttribute(attr);
+      const list = formState[stateKey];
+      const idx = list.indexOf(item);
+      if (idx >= 0) list.splice(idx, 1);
+      else list.push(item);
+      syncFormFromState();
+    });
   });
 });
 
 function bindToggle(btnId, key) {
   document.getElementById(btnId).addEventListener("click", () => {
     formState[key] = !formState[key];
-    if (key === "l_eng") {
-      if (formState.l_eng && formState.l_eng_min === 0) formState.l_eng_min = 15;
-      if (!formState.l_eng) formState.l_eng_min = 0;
-    }
     syncFormFromState();
   });
 }
 
 bindToggle("btnLEnglish", "l_eng");
-bindToggle("btnKEnglish", "k_eng");
 bindToggle("btnKMath", "k_math");
 
 const inputMap = [
-  ["lEngMin", "l_eng_min", "number", "l_eng"],
-  ["lEngTopic", "l_eng_topic", "text", "l_eng"],
-  ["kEngTopic", "k_eng_topic", "text", "k_eng"],
-  ["kMathTopic", "k_math_topic", "text", "k_math"]
+  ["lEngTopic", "l_eng_topic", "l_eng", "btnLEnglish"],
+  ["kMathTopic", "k_math_topic", "k_math", "btnKMath"]
 ];
 
-inputMap.forEach(([id, key, type, toggleKey]) => {
+inputMap.forEach(([id, key, toggleKey, toggleBtnId]) => {
   document.getElementById(id).addEventListener("input", (e) => {
     const val = e.target.value;
-    if (type === "number") {
-      const num = Math.max(0, parseInt(val || "0", 10) || 0);
-      formState[key] = num;
-      if (num > 0 && !formState[toggleKey]) {
-        formState[toggleKey] = true;
-        updateToggleVisual("btnLEnglish", true);
-      }
-    } else {
-      formState[key] = val;
-      if (val.trim().length > 0 && !formState[toggleKey]) {
-        formState[toggleKey] = true;
-        if (toggleKey === "l_eng") {
-          if (formState.l_eng_min === 0) {
-            formState.l_eng_min = 15;
-            document.getElementById("lEngMin").value = "15";
-          }
-          updateToggleVisual("btnLEnglish", true);
-        }
-        if (toggleKey === "k_eng") updateToggleVisual("btnKEnglish", true);
-        if (toggleKey === "k_math") updateToggleVisual("btnKMath", true);
-      }
+    formState[key] = val;
+    if (val.trim().length > 0 && !formState[toggleKey]) {
+      formState[toggleKey] = true;
+      updateToggleVisual(toggleBtnId, true);
     }
     updateDerivedBadges();
     updateDirtyUI();
@@ -408,11 +394,15 @@ function updateToggleVisual(btnId, active) {
   btn.innerHTML = active ? CHECK_SVG + "<span>已打卡</span>" : "<span>点击打卡</span>";
 }
 
+function updateStatusBadge(badgeId, active) {
+  const badge = document.getElementById(badgeId);
+  badge.classList.toggle("checked", active);
+  badge.innerHTML = active ? CHECK_SVG + "<span>已打卡</span>" : "<span>未打卡</span>";
+}
+
 function updateDerivedBadges() {
   const lSportDone = isLSportDone(formState);
-  const lSportBadge = document.getElementById("lSportBadge");
-  lSportBadge.classList.toggle("checked", lSportDone);
-  lSportBadge.innerHTML = lSportDone ? CHECK_SVG + "<span>已打卡</span>" : "<span>未打卡</span>";
+  updateStatusBadge("lSportBadge", lSportDone);
 
   const coreAll = L_CORE_SIX.every(item => Boolean(formState[item.key]));
   const coreBtn = document.getElementById("btnCoreSelectAll");
@@ -420,16 +410,17 @@ function updateDerivedBadges() {
   coreBtn.innerHTML = coreAll ? CHECK_SVG + "<span>已全选核心6项</span>" : "<span>核心6项全选</span>";
 
   const kSportDone = isKSportDone(formState);
-  const kSportBadge = document.getElementById("kSportBadge");
-  kSportBadge.classList.toggle("checked", kSportDone);
-  kSportBadge.innerHTML = kSportDone ? CHECK_SVG + "<span>已打卡</span>" : "<span>未打卡</span>";
+  updateStatusBadge("kSportBadge", kSportDone);
+
+  const kEngDone = isKEngDone(formState);
+  updateStatusBadge("kEngBadge", kEngDone);
 
   const lCount = (lSportDone ? 1 : 0) + (formState.l_eng ? 1 : 0);
   const lPill = document.getElementById("lProgressPill");
   lPill.textContent = `已完成 ${lCount} / 2 项`;
   lPill.classList.toggle("all-done", lCount === 2);
 
-  const kCount = (kSportDone ? 1 : 0) + (formState.k_eng ? 1 : 0) + (formState.k_math ? 1 : 0);
+  const kCount = (kSportDone ? 1 : 0) + (kEngDone ? 1 : 0) + (formState.k_math ? 1 : 0);
   const kPill = document.getElementById("kProgressPill");
   kPill.textContent = `已完成 ${kCount} / 3 项`;
   kPill.classList.toggle("all-done", kCount === 3);
@@ -449,15 +440,17 @@ function syncFormFromState() {
     btn.innerHTML = active ? `${CHECK_SVG}<span>${ex.label}</span>` : `<span>${ex.label}</span>`;
   });
 
-  document.querySelectorAll("#kSportGrid .exercise-btn").forEach(btn => {
-    const sport = btn.dataset.kSport;
-    const active = formState.k_sports.includes(sport);
-    btn.classList.toggle("checked", active);
-    btn.innerHTML = active ? `${CHECK_SVG}<span>${sport}</span>` : `<span>${sport}</span>`;
+  MULTI_SELECT_GRIDS.forEach(({ selector, attr, stateKey }) => {
+    const selected = Array.isArray(formState[stateKey]) ? formState[stateKey] : [];
+    document.querySelectorAll(selector).forEach(btn => {
+      const label = btn.getAttribute(attr);
+      const active = selected.includes(label);
+      btn.classList.toggle("checked", active);
+      btn.innerHTML = active ? `${CHECK_SVG}<span>${label}</span>` : `<span>${label}</span>`;
+    });
   });
 
   updateToggleVisual("btnLEnglish", Boolean(formState.l_eng));
-  updateToggleVisual("btnKEnglish", Boolean(formState.k_eng));
   updateToggleVisual("btnKMath", Boolean(formState.k_math));
 
   inputMap.forEach(([id, key]) => {
@@ -634,7 +627,7 @@ function renderStatsOverview(list, allRecords) {
     <div class="kpi-cell">
       <div class="kpi-label">英语开口打卡</div>
       <div class="kpi-val">${dad.engDays} 天</div>
-      <div class="kpi-sub">累计 ${dad.engMins} 分钟</div>
+      <div class="kpi-sub">占已记录天 ${dad.totalDays ? Math.round((dad.engDays / dad.totalDays) * 100) : 0}%</div>
     </div>
   `;
 
@@ -717,6 +710,7 @@ function renderStatsDetail(list) {
         { key: "k_rope", label: "跳绳" },
         ...K_SPORTS.map(sp => ({ key: `sport:${sp}`, label: sp })),
         { key: "k_eng", label: "每日英语" },
+        ...K_ENG_ITEMS.map(item => ({ key: `k_eng_item:${item}`, label: item })),
         { key: "k_math", label: "每日数学" }
       ];
 
@@ -783,7 +777,7 @@ function renderStatsDetail(list) {
         ? doneEx.map(lbl => `<span class="tag-done">${escapeHtml(lbl)}</span>`).join("")
         : `<span class="tag-miss">未打卡</span>`;
       const engHtml = r.l_eng
-        ? `<span class="tag-done">${escapeHtml(r.l_eng_min)} 分钟</span>${r.l_eng_topic ? `<span class="cell-subtext">${escapeHtml(r.l_eng_topic)}</span>` : ""}`
+        ? `<span class="tag-done">已打卡</span>${r.l_eng_topic ? `<span class="cell-subtext">${escapeHtml(r.l_eng_topic)}</span>` : ""}`
         : `<span class="tag-miss">未打卡</span>`;
       return `
         <tr class="clickable-row" data-date="${escapeHtml(r.date)}">
@@ -801,8 +795,8 @@ function renderStatsDetail(list) {
     const sportHtml = Array.isArray(r.k_sports) && r.k_sports.length > 0
       ? r.k_sports.map(sp => `<span class="tag-done">${escapeHtml(sp)}</span>`).join("")
       : `<span class="tag-miss">未打卡</span>`;
-    const engHtml = r.k_eng
-      ? `<span class="tag-done">已打卡</span>${r.k_eng_topic ? `<span class="cell-subtext">${escapeHtml(r.k_eng_topic)}</span>` : ""}`
+    const engHtml = isKEngDone(r)
+      ? r.k_eng_items.map(it => `<span class="tag-done">${escapeHtml(it)}</span>`).join("")
       : `<span class="tag-miss">未打卡</span>`;
     const mathHtml = r.k_math
       ? `<span class="tag-done">已打卡</span>${r.k_math_topic ? `<span class="cell-subtext">${escapeHtml(r.k_math_topic)}</span>` : ""}`
