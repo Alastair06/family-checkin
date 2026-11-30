@@ -73,7 +73,8 @@ export function computeDadStats(list, allRecords) {
 
   const freqItems = [
     { filterKey: "l_rope", label: "跳绳", count: ropeCount },
-    ...L_EXERCISES.map(ex => ({
+    { filterKey: "l_situp", label: "仰卧起坐", count: list.filter(r => isRopeValid(r, "l_situp", "l_situp_count")).length },
+    ...L_EXERCISES.filter(ex => ex.key !== "l_situp").map(ex => ({
       filterKey: ex.key,
       label: ex.label,
       count: list.filter(r => Boolean(r[ex.key])).length
@@ -94,7 +95,7 @@ export function computeDadStats(list, allRecords) {
 }
 
 /**
- * 计算 Kimi 周期统计指标及 10 项分布。
+ * 计算 Kimi 周期统计指标及 12 项分布。
  * @param {object[]} list 当前筛选周期内的记录数组
  * @param {Record<string, object>} allRecords 全量记录字典（用于连续天数）
  * @returns {object}
@@ -103,6 +104,7 @@ export function computeKimiStats(list, allRecords) {
   const totalDays = list.length;
   const sportDays = list.filter(isKSportDone).length;
   const { ropeCount, avgRopeRate, maxRopeRate } = calcRopeMetrics(list, "k_rope_done", "k_rope_rate");
+  const situpDays = list.filter(r => isRopeValid(r, "k_situp", "k_situp_count")).length;
   const engDays = list.filter(isKEngDone).length;
   const mathDays = list.filter(r => Boolean(r.k_math)).length;
   const fullDays = list.filter(isKimiAllDone).length;
@@ -110,6 +112,7 @@ export function computeKimiStats(list, allRecords) {
 
   const freqItems = [
     { filterKey: "k_rope", label: "跳绳", count: ropeCount },
+    { filterKey: "k_situp", label: "仰卧起坐", count: situpDays },
     ...K_SPORTS.map(sp => ({
       filterKey: `sport:${sp}`,
       label: sp,
@@ -130,6 +133,7 @@ export function computeKimiStats(list, allRecords) {
     ropeCount,
     avgRopeRate,
     maxRopeRate,
+    situpDays,
     engDays,
     mathDays,
     fullDays,
@@ -151,10 +155,12 @@ export function filterDetailList(list, member, itemFilter) {
   return list.filter(r => {
     if (member === "dad") {
       if (itemFilter === "l_rope") return isRopeValid(r, "l_rope_done", "l_rope_rate");
+      if (itemFilter === "l_situp") return isRopeValid(r, "l_situp", "l_situp_count");
       if (itemFilter === "l_eng") return Boolean(r.l_eng);
       return Boolean(r[itemFilter]);
     }
     if (itemFilter === "k_rope") return isRopeValid(r, "k_rope_done", "k_rope_rate");
+    if (itemFilter === "k_situp") return isRopeValid(r, "k_situp", "k_situp_count");
     if (itemFilter.startsWith("sport:")) {
       const sp = itemFilter.slice(6);
       return Array.isArray(r.k_sports) && r.k_sports.includes(sp);

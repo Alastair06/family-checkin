@@ -3,11 +3,13 @@
  */
 import { getTodayLocalDate, shiftDateStr, escapeHtml } from "./utils.js";
 import {
-  L_CORE_SIX,
+  L_TOGGLE_EXERCISES,
   L_EXERCISES,
   K_SPORTS,
   K_ENG_ITEMS,
   DEFAULT_ROPE_RATE,
+  DEFAULT_L_SITUP_COUNT,
+  DEFAULT_K_SITUP_COUNT,
   createEmptyRecord,
   normalizeRecord,
   cloneRecord,
@@ -266,16 +268,19 @@ document.getElementById("nextDayBtn").addEventListener("click", () => {
 });
 
 // ==================== 爸爸与 Kimi 交互控制 ====================
-const ROPE_CONTROLS = [
-  { btnId: "btnLRope", inputId: "lRopeRate", stepAttr: "data-rope-step", doneKey: "l_rope_done", rateKey: "l_rope_rate" },
-  { btnId: "btnKRope", inputId: "kRopeRate", stepAttr: "data-k-rope-step", doneKey: "k_rope_done", rateKey: "k_rope_rate" }
+const COUNT_CONTROLS = [
+  { btnId: "btnLRope", inputId: "lRopeRate", stepAttr: "data-rope-step", doneKey: "l_rope_done", countKey: "l_rope_rate", label: "跳绳", defaultVal: DEFAULT_ROPE_RATE },
+  { btnId: "btnLSitup", inputId: "lSitupCount", stepAttr: "data-l-situp-step", doneKey: "l_situp", countKey: "l_situp_count", label: "仰卧起坐", defaultVal: DEFAULT_L_SITUP_COUNT },
+  { btnId: "btnKRope", inputId: "kRopeRate", stepAttr: "data-k-rope-step", doneKey: "k_rope_done", countKey: "k_rope_rate", label: "跳绳", defaultVal: DEFAULT_ROPE_RATE },
+  { btnId: "btnKSitup", inputId: "kSitupCount", stepAttr: "data-k-situp-step", doneKey: "k_situp", countKey: "k_situp_count", label: "仰卧起坐", defaultVal: DEFAULT_K_SITUP_COUNT }
 ];
 
-function setupRopeControl({ btnId, inputId, stepAttr, doneKey, rateKey }) {
+function setupCountControl(ctrl) {
+  const { btnId, inputId, stepAttr, doneKey, countKey, defaultVal } = ctrl;
   document.getElementById(btnId).addEventListener("click", () => {
     formState[doneKey] = !formState[doneKey];
-    if (formState[doneKey] && (!formState[rateKey] || formState[rateKey] <= 0)) {
-      formState[rateKey] = DEFAULT_ROPE_RATE;
+    if (formState[doneKey] && (!formState[countKey] || formState[countKey] <= 0)) {
+      formState[countKey] = defaultVal;
     }
     syncFormFromState();
   });
@@ -283,9 +288,9 @@ function setupRopeControl({ btnId, inputId, stepAttr, doneKey, rateKey }) {
   document.querySelectorAll(`[${stepAttr}]`).forEach(btn => {
     btn.addEventListener("click", () => {
       const step = parseInt(btn.getAttribute(stepAttr), 10) || 0;
-      const base = Number(formState[rateKey]) || 0;
+      const base = Number(formState[countKey]) || 0;
       const nextVal = Math.max(0, base + step);
-      formState[rateKey] = nextVal;
+      formState[countKey] = nextVal;
       formState[doneKey] = nextVal > 0;
       syncFormFromState();
     });
@@ -295,17 +300,17 @@ function setupRopeControl({ btnId, inputId, stepAttr, doneKey, rateKey }) {
   inputEl.addEventListener("input", (e) => {
     const raw = e.target.value.trim();
     if (raw === "") {
-      formState[rateKey] = 0;
+      formState[countKey] = 0;
       formState[doneKey] = false;
-      updateRopeVisual(btnId, doneKey, rateKey);
+      updateCountVisual(ctrl);
       updateDerivedBadges();
       updateDirtyUI();
       return;
     }
     const val = Math.max(0, parseInt(raw, 10) || 0);
-    formState[rateKey] = val;
+    formState[countKey] = val;
     formState[doneKey] = val > 0;
-    updateRopeVisual(btnId, doneKey, rateKey);
+    updateCountVisual(ctrl);
     updateDerivedBadges();
     updateDirtyUI();
   });
@@ -317,15 +322,7 @@ function setupRopeControl({ btnId, inputId, stepAttr, doneKey, rateKey }) {
   });
 }
 
-ROPE_CONTROLS.forEach(setupRopeControl);
-
-document.getElementById("btnCoreSelectAll").addEventListener("click", () => {
-  const allDone = L_CORE_SIX.every(item => Boolean(formState[item.key]));
-  L_CORE_SIX.forEach(item => {
-    formState[item.key] = !allDone;
-  });
-  syncFormFromState();
-});
+COUNT_CONTROLS.forEach(setupCountControl);
 
 document.querySelectorAll("#lExerciseGrid .exercise-btn").forEach(btn => {
   btn.addEventListener("click", () => {
@@ -381,11 +378,11 @@ inputMap.forEach(([id, key, toggleKey, toggleBtnId]) => {
   });
 });
 
-function updateRopeVisual(btnId, doneKey, rateKey) {
+function updateCountVisual({ btnId, doneKey, countKey, label }) {
   const btn = document.getElementById(btnId);
-  const active = isRopeValid(formState, doneKey, rateKey);
+  const active = isRopeValid(formState, doneKey, countKey);
   btn.classList.toggle("checked", active);
-  btn.innerHTML = active ? CHECK_SVG + "<span>跳绳已打卡</span>" : "<span>跳绳</span>";
+  btn.innerHTML = active ? `${CHECK_SVG}<span>${label}已打卡</span>` : `<span>${label}</span>`;
 }
 
 function updateToggleVisual(btnId, active) {
@@ -403,11 +400,6 @@ function updateStatusBadge(badgeId, active) {
 function updateDerivedBadges() {
   const lSportDone = isLSportDone(formState);
   updateStatusBadge("lSportBadge", lSportDone);
-
-  const coreAll = L_CORE_SIX.every(item => Boolean(formState[item.key]));
-  const coreBtn = document.getElementById("btnCoreSelectAll");
-  coreBtn.classList.toggle("all-selected", coreAll);
-  coreBtn.innerHTML = coreAll ? CHECK_SVG + "<span>已全选核心6项</span>" : "<span>核心6项全选</span>";
 
   const kSportDone = isKSportDone(formState);
   updateStatusBadge("kSportBadge", kSportDone);
@@ -427,14 +419,15 @@ function updateDerivedBadges() {
 }
 
 function syncFormFromState() {
-  ROPE_CONTROLS.forEach(({ btnId, inputId, doneKey, rateKey }) => {
-    updateRopeVisual(btnId, doneKey, rateKey);
-    document.getElementById(inputId).value = formState[rateKey] ?? DEFAULT_ROPE_RATE;
+  COUNT_CONTROLS.forEach((ctrl) => {
+    updateCountVisual(ctrl);
+    document.getElementById(ctrl.inputId).value = formState[ctrl.countKey] ?? ctrl.defaultVal;
   });
 
   document.querySelectorAll("#lExerciseGrid .exercise-btn").forEach(btn => {
     const key = btn.dataset.lEx;
-    const ex = L_EXERCISES.find(item => item.key === key);
+    const ex = L_TOGGLE_EXERCISES.find(item => item.key === key);
+    if (!ex) return;
     const active = Boolean(formState[key]);
     btn.classList.toggle("checked", active);
     btn.innerHTML = active ? `${CHECK_SVG}<span>${ex.label}</span>` : `<span>${ex.label}</span>`;
@@ -708,6 +701,7 @@ function renderStatsDetail(list) {
     : [
         { key: "ALL", label: "全部记录" },
         { key: "k_rope", label: "跳绳" },
+        { key: "k_situp", label: "仰卧起坐" },
         ...K_SPORTS.map(sp => ({ key: `sport:${sp}`, label: sp })),
         { key: "k_eng", label: "每日英语" },
         ...K_ENG_ITEMS.map(item => ({ key: `k_eng_item:${item}`, label: item })),
@@ -772,7 +766,11 @@ function renderStatsDetail(list) {
       const ropeHtml = ropeValid
         ? `<span class="tag-blue">${escapeHtml(r.l_rope_rate)} 次/分</span>`
         : `<span class="tag-miss">未跳绳</span>`;
-      const doneEx = L_EXERCISES.filter(ex => r[ex.key]).map(ex => ex.label);
+      const doneEx = [];
+      if (isRopeValid(r, "l_situp", "l_situp_count")) {
+        doneEx.push(`仰卧起坐 ${r.l_situp_count} 个`);
+      }
+      L_TOGGLE_EXERCISES.filter(ex => r[ex.key]).forEach(ex => doneEx.push(ex.label));
       const exHtml = doneEx.length > 0
         ? doneEx.map(lbl => `<span class="tag-done">${escapeHtml(lbl)}</span>`).join("")
         : `<span class="tag-miss">未打卡</span>`;
@@ -792,8 +790,15 @@ function renderStatsDetail(list) {
     const kRopeHtml = kRopeValid
       ? `<span class="tag-blue">${escapeHtml(r.k_rope_rate)} 次/分</span>`
       : `<span class="tag-miss">未跳绳</span>`;
-    const sportHtml = Array.isArray(r.k_sports) && r.k_sports.length > 0
-      ? r.k_sports.map(sp => `<span class="tag-done">${escapeHtml(sp)}</span>`).join("")
+    const kSportTags = [];
+    if (isRopeValid(r, "k_situp", "k_situp_count")) {
+      kSportTags.push(`仰卧起坐 ${r.k_situp_count} 个`);
+    }
+    if (Array.isArray(r.k_sports)) {
+      r.k_sports.forEach(sp => kSportTags.push(sp));
+    }
+    const sportHtml = kSportTags.length > 0
+      ? kSportTags.map(sp => `<span class="tag-done">${escapeHtml(sp)}</span>`).join("")
       : `<span class="tag-miss">未打卡</span>`;
     const engHtml = isKEngDone(r)
       ? r.k_eng_items.map(it => `<span class="tag-done">${escapeHtml(it)}</span>`).join("")
