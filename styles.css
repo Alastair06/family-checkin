@@ -717,6 +717,14 @@ body {
   }
 }
 
+.exercise-grid.exercise-grid-3col {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.exercise-grid.exercise-grid-3col .exercise-btn {
+  padding: 8px 6px;
+}
+
 .exercise-btn {
   display: inline-flex;
   align-items: center;
@@ -756,9 +764,6 @@ body {
 }
 
 @media (min-width: 520px) {
-  .form-grid-eng {
-    grid-template-columns: 130px 1fr;
-  }
   .settings-grid {
     grid-template-columns: 1fr 1fr;
   }

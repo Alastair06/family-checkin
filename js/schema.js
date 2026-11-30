@@ -17,6 +17,7 @@ export const L_EXERCISES = [
 ];
 
 export const K_SPORTS = ["打羽毛球", "打篮球", "跑步", "骑车"];
+export const K_ENG_ITEMS = ["背单词", "做练习", "背课文"];
 export const DEFAULT_ROPE_RATE = 150;
 
 /**
@@ -37,13 +38,11 @@ export function createEmptyRecord(dateStr) {
     l_bulgarian: false,
     l_run: false,
     l_eng: false,
-    l_eng_min: 0,
     l_eng_topic: "",
     k_rope_done: false,
     k_rope_rate: DEFAULT_ROPE_RATE,
     k_sports: [],
-    k_eng: false,
-    k_eng_topic: "",
+    k_eng_items: [],
     k_math: false,
     k_math_topic: ""
   };
@@ -51,7 +50,7 @@ export function createEmptyRecord(dateStr) {
 
 /**
  * 规范化并校验单日记录，确保缺省字段补齐及衍生边界一致。
- * 向下兼容历史字段：旧 k_sports 中的 "跳绳" 自动迁移至 k_rope_done，旧 k_study* 自动迁移至 k_math*。
+ * 向下兼容历史字段：旧 k_sports 中的 "跳绳" 迁移至 k_rope_done，旧 k_eng 迁移至 k_eng_items，旧 k_study* 迁移至 k_math*。
  * @param {object} raw
  * @param {string} dateStr
  * @returns {object}
@@ -71,19 +70,27 @@ export function normalizeRecord(raw, dateStr) {
   const validSports = new Set(K_SPORTS);
   const kSports = Array.from(new Set(rawKSports.filter(item => validSports.has(item))));
 
+  const validEngItems = new Set(K_ENG_ITEMS);
+  let kEngItems = [];
+  if (Array.isArray(src.k_eng_items)) {
+    kEngItems = Array.from(new Set(src.k_eng_items.filter(item => validEngItems.has(item))));
+  } else if (Boolean(src.k_eng)) {
+    const legacyTopic = String(src.k_eng_topic || "");
+    const matched = K_ENG_ITEMS.filter(item => legacyTopic.includes(item.slice(1)));
+    kEngItems = matched.length > 0 ? matched : ["背单词"];
+  }
+
   const result = {
     ...base,
     date: String(src.date || dateStr),
     l_rope_done: ropeDone,
     l_rope_rate: ropeRate,
     l_eng: Boolean(src.l_eng),
-    l_eng_min: Math.max(0, Number(src.l_eng_min) || 0),
     l_eng_topic: String(src.l_eng_topic || ""),
     k_rope_done: kRopeDone,
     k_rope_rate: kRopeRate,
     k_sports: kSports,
-    k_eng: Boolean(src.k_eng),
-    k_eng_topic: String(src.k_eng_topic || ""),
+    k_eng_items: kEngItems,
     k_math: Boolean(src.k_math ?? src.k_study),
     k_math_topic: String(src.k_math_topic ?? src.k_study_topic ?? "")
   };
@@ -133,6 +140,15 @@ export function isKSportDone(rec) {
 }
 
 /**
+ * 判定 Kimi 当日每日英语是否达标（三项中任选其一）。
+ * @param {object} rec
+ * @returns {boolean}
+ */
+export function isKEngDone(rec) {
+  return Array.isArray(rec.k_eng_items) && rec.k_eng_items.length > 0;
+}
+
+/**
  * 判定爸爸当日是否全达标（运动 + 英语）。
  * @param {object} rec
  * @returns {boolean}
@@ -147,7 +163,7 @@ export function isDadAllDone(rec) {
  * @returns {boolean}
  */
 export function isKimiAllDone(rec) {
-  return isKSportDone(rec) && Boolean(rec.k_eng) && Boolean(rec.k_math);
+  return isKSportDone(rec) && isKEngDone(rec) && Boolean(rec.k_math);
 }
 
 /**

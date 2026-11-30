@@ -14,6 +14,7 @@ import {
   L_CORE_SIX,
   L_EXERCISES,
   K_SPORTS,
+  K_ENG_ITEMS,
   DEFAULT_ROPE_RATE,
   createEmptyRecord,
   normalizeRecord,
@@ -21,6 +22,7 @@ import {
   isRopeValid,
   isLSportDone,
   isKSportDone,
+  isKEngDone,
   isDadAllDone,
   isKimiAllDone,
   buildYearPayload
@@ -69,6 +71,7 @@ test("schema: defaults, normalizeRecord edge rules, legacy migration, and cloneR
   assert.equal(L_CORE_SIX.length, 6);
   assert.equal(L_EXERCISES.length, 7);
   assert.deepEqual(K_SPORTS, ["打羽毛球", "打篮球", "跑步", "骑车"]);
+  assert.deepEqual(K_ENG_ITEMS, ["背单词", "做练习", "背课文"]);
   assert.equal(DEFAULT_ROPE_RATE, 150);
 
   const empty = createEmptyRecord("2026-11-29");
@@ -78,6 +81,7 @@ test("schema: defaults, normalizeRecord edge rules, legacy migration, and cloneR
   assert.equal(empty.k_rope_done, false);
   assert.equal(empty.k_math, false);
   assert.deepEqual(empty.k_sports, []);
+  assert.deepEqual(empty.k_eng_items, []);
 
   // l_rope_rate === 0 & k_rope_rate === 0 force rope_done = false
   const zeroRope = normalizeRecord({
@@ -86,31 +90,37 @@ test("schema: defaults, normalizeRecord edge rules, legacy migration, and cloneR
     k_rope_done: true,
     k_rope_rate: 0,
     l_eng: true,
-    l_eng_min: -5,
-    k_sports: ["打篮球", "非法项目", "打篮球"]
+    k_sports: ["打篮球", "非法项目", "打篮球"],
+    k_eng_items: ["背单词", "无效项", "背单词"]
   }, "2026-11-29");
   assert.equal(zeroRope.l_rope_done, false);
   assert.equal(zeroRope.l_rope_rate, 0);
   assert.equal(zeroRope.k_rope_done, false);
   assert.equal(zeroRope.k_rope_rate, 0);
-  assert.equal(zeroRope.l_eng_min, 0);
+  assert.equal(zeroRope.l_eng_min, undefined);
   assert.deepEqual(zeroRope.k_sports, ["打篮球"]);
+  assert.deepEqual(zeroRope.k_eng_items, ["背单词"]);
 
-  // Legacy migration: k_sports containing "跳绳" and k_study*
+  // Legacy migration: k_sports "跳绳", k_eng*, and k_study*
   const migrated = normalizeRecord({
     k_sports: ["跳绳", "打羽毛球"],
+    k_eng: true,
+    k_eng_topic: "背课文加练习",
     k_study: true,
     k_study_topic: "口算练习"
   }, "2026-11-28");
   assert.equal(migrated.k_rope_done, true);
   assert.equal(migrated.k_rope_rate, 150);
   assert.deepEqual(migrated.k_sports, ["打羽毛球"]);
+  assert.deepEqual(migrated.k_eng_items, ["做练习", "背课文"]);
   assert.equal(migrated.k_math, true);
   assert.equal(migrated.k_math_topic, "口算练习");
 
   const cloned = cloneRecord(zeroRope);
   cloned.k_sports.push("骑车");
+  cloned.k_eng_items.push("背课文");
   assert.deepEqual(zeroRope.k_sports, ["打篮球"]);
+  assert.deepEqual(zeroRope.k_eng_items, ["背单词"]);
 });
 
 test("schema: derived completion flags and buildYearPayload sorting", () => {
@@ -122,17 +132,20 @@ test("schema: derived completion flags and buildYearPayload sorting", () => {
   assert.equal(isLSportDone(recDadCore), true);
   assert.equal(isDadAllDone(recDadCore), true);
 
-  const recKimiRopeZero = normalizeRecord({ k_rope_done: true, k_rope_rate: 0, k_eng: true, k_math: true }, "2026-11-28");
+  const recKimiRopeZero = normalizeRecord({ k_rope_done: true, k_rope_rate: 0, k_eng_items: ["背单词"], k_math: true }, "2026-11-28");
   assert.equal(isRopeValid(recKimiRopeZero, "k_rope_done", "k_rope_rate"), false);
   assert.equal(isKSportDone(recKimiRopeZero), false);
+  assert.equal(isKEngDone(recKimiRopeZero), true);
   assert.equal(isKimiAllDone(recKimiRopeZero), false);
 
-  const recKimiPartial = normalizeRecord({ k_sports: ["跑步"], k_eng: true, k_math: false }, "2026-11-29");
+  const recKimiPartial = normalizeRecord({ k_sports: ["跑步"], k_eng_items: [], k_math: true }, "2026-11-29");
   assert.equal(isKSportDone(recKimiPartial), true);
+  assert.equal(isKEngDone(recKimiPartial), false);
   assert.equal(isKimiAllDone(recKimiPartial), false);
 
-  const recKimiFull = normalizeRecord({ k_rope_done: true, k_rope_rate: 155, k_eng: true, k_math: true }, "2026-11-29");
+  const recKimiFull = normalizeRecord({ k_rope_done: true, k_rope_rate: 155, k_eng_items: ["做练习"], k_math: true }, "2026-11-29");
   assert.equal(isKSportDone(recKimiFull), true);
+  assert.equal(isKEngDone(recKimiFull), true);
   assert.equal(isKimiAllDone(recKimiFull), true);
 
   const payload = buildYearPayload(2026, {
@@ -146,16 +159,16 @@ test("schema: derived completion flags and buildYearPayload sorting", () => {
 
 test("stats: calcStreak, computeDadStats, computeKimiStats, and filterDetailList", () => {
   const r27 = normalizeRecord({
-    l_rope_done: true, l_rope_rate: 150, l_run: true, l_eng: true, l_eng_min: 20,
-    k_rope_done: true, k_rope_rate: 140, k_sports: ["跑步"], k_eng: true, k_math: true
+    l_rope_done: true, l_rope_rate: 150, l_run: true, l_eng: true,
+    k_rope_done: true, k_rope_rate: 140, k_sports: ["跑步"], k_eng_items: ["背单词", "做练习"], k_math: true
   }, "2026-11-27");
   const r28 = normalizeRecord({
     l_situp: true, l_eng: false,
-    k_rope_done: false, k_sports: ["打羽毛球"], k_eng: true, k_math: false
+    k_rope_done: false, k_sports: ["打羽毛球"], k_eng_items: ["背课文"], k_math: false
   }, "2026-11-28");
   const r29 = normalizeRecord({
-    l_rope_done: true, l_rope_rate: 170, l_eng: true, l_eng_min: 30,
-    k_rope_done: true, k_rope_rate: 160, k_sports: [], k_eng: true, k_math: true
+    l_rope_done: true, l_rope_rate: 170, l_eng: true,
+    k_rope_done: true, k_rope_rate: 160, k_sports: [], k_eng_items: ["背单词"], k_math: true
   }, "2026-11-29");
   const r25 = normalizeRecord({ l_plank: true }, "2026-11-25");
 
@@ -178,7 +191,6 @@ test("stats: calcStreak, computeDadStats, computeKimiStats, and filterDetailList
   assert.equal(dadStats.maxRopeRate, 170);
   assert.equal(dadStats.runDays, 1);
   assert.equal(dadStats.engDays, 2);
-  assert.equal(dadStats.engMins, 50);
   assert.equal(dadStats.streak, 3);
   assert.equal(dadStats.freqItems.length, 8);
 
@@ -191,15 +203,21 @@ test("stats: calcStreak, computeDadStats, computeKimiStats, and filterDetailList
   assert.equal(kimiStats.mathDays, 2);
   assert.equal(kimiStats.fullDays, 2);
   assert.equal(kimiStats.streak, 3);
-  assert.equal(kimiStats.freqItems.length, 7);
+  assert.equal(kimiStats.freqItems.length, 10);
   assert.equal(kimiStats.freqItems[0].filterKey, "k_rope");
-  assert.equal(kimiStats.freqItems[6].label, "每日数学");
+  assert.equal(kimiStats.freqItems[6].label, "背单词");
+  assert.equal(kimiStats.freqItems[6].count, 2);
+  assert.equal(kimiStats.freqItems[9].label, "每日数学");
 
   assert.equal(filterDetailList(list, "dad", "l_rope").length, 2);
   assert.equal(filterDetailList(list, "dad", "l_run").length, 1);
   assert.equal(filterDetailList(list, "dad", "l_eng").length, 2);
   assert.equal(filterDetailList(list, "kimi", "k_rope").length, 2);
   assert.equal(filterDetailList(list, "kimi", "sport:打羽毛球").length, 1);
+  assert.equal(filterDetailList(list, "kimi", "k_eng").length, 3);
+  assert.equal(filterDetailList(list, "kimi", "k_eng_item:背单词").length, 2);
+  assert.equal(filterDetailList(list, "kimi", "k_eng_item:做练习").length, 1);
+  assert.equal(filterDetailList(list, "kimi", "k_eng_item:背课文").length, 1);
   assert.equal(filterDetailList(list, "kimi", "k_math").length, 2);
   assert.equal(filterDetailList(list, "kimi", "ALL").length, 3);
 });

@@ -147,7 +147,6 @@
                 <button type="button" class="exercise-btn" data-l-ex="l_bulgarian">保加利亚分腿蹲</button>
                 <button type="button" class="exercise-btn" data-l-ex="l_run">跑步</button>
               </div>
-              <p class="section-hint">跳绳默认 150 次/分钟，次数归 0 自动取消跳绳打卡</p>
             </div>
 
             <div class="habit-block">
@@ -159,15 +158,9 @@
                 <button type="button" class="toggle-btn" id="btnLEnglish">点击打卡</button>
               </div>
 
-              <div class="form-grid form-grid-eng">
-                <div class="field">
-                  <label for="lEngMin">时长（分钟）</label>
-                  <input id="lEngMin" type="number" min="0" class="input-ctrl" value="0" />
-                </div>
-                <div class="field">
-                  <label for="lEngTopic">今日场景话题（填写自动打钩）</label>
-                  <input id="lEngTopic" type="text" class="input-ctrl" placeholder="例如：语音模拟日常对话" />
-                </div>
+              <div class="field">
+                <label for="lEngTopic">今日场景话题（选填，输入自动打钩）</label>
+                <input id="lEngTopic" type="text" class="input-ctrl" placeholder="例如：语音模拟日常对话" />
               </div>
             </div>
           </article>
@@ -216,7 +209,6 @@
                 <button type="button" class="exercise-btn" data-k-sport="跑步">跑步</button>
                 <button type="button" class="exercise-btn" data-k-sport="骑车">骑车</button>
               </div>
-              <p class="section-hint">跳绳默认 150 次/分钟，次数归 0 自动取消跳绳打卡</p>
             </div>
 
             <div class="habit-block">
@@ -225,12 +217,13 @@
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
                   <span>每日英语</span>
                 </div>
-                <button type="button" class="toggle-btn" id="btnKEnglish">点击打卡</button>
+                <span class="status-badge" id="kEngBadge">未打卡</span>
               </div>
 
-              <div class="field">
-                <label for="kEngTopic">学习内容（选填，输入自动打钩）</label>
-                <input id="kEngTopic" type="text" class="input-ctrl" placeholder="例如：家听本单词听写、绘本跟读" />
+              <div class="exercise-grid exercise-grid-3col" id="kEngGrid">
+                <button type="button" class="exercise-btn" data-k-eng="背单词">背单词</button>
+                <button type="button" class="exercise-btn" data-k-eng="做练习">做练习</button>
+                <button type="button" class="exercise-btn" data-k-eng="背课文">背课文</button>
               </div>
             </div>
 
@@ -347,7 +340,7 @@
               <div class="kpi-grid-2x2" id="kimiKpiStrip"></div>
 
               <div class="freq-section-head">
-                <span class="freq-section-title">运动、英语、数学频次分布（7项）</span>
+                <span class="freq-section-title">运动、英语、数学频次分布（10项）</span>
                 <span class="freq-section-tip">点击单项直查对应记录</span>
               </div>
               <div class="freq-grid-2col" id="kimiFreqGrid"></div>
