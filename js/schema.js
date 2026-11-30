@@ -2,23 +2,40 @@
  * 纯 JSON 数据契约及衍生状态判定（对齐 docs/facts/database-schema.md）。
  */
 
-export const L_CORE_SIX = [
-  { key: "l_situp", label: "仰卧起坐" },
+export const L_TOGGLE_EXERCISES = [
   { key: "l_leg_raise", label: "仰卧举腿" },
   { key: "l_elbow_touch", label: "仰卧触肘" },
   { key: "l_side_plank", label: "侧平板支撑" },
   { key: "l_plank", label: "平板支撑" },
-  { key: "l_bulgarian", label: "保加利亚分腿蹲" }
-];
-
-export const L_EXERCISES = [
-  ...L_CORE_SIX,
+  { key: "l_bulgarian", label: "保加利亚分腿蹲" },
   { key: "l_run", label: "跑步" }
 ];
 
-export const K_SPORTS = ["打羽毛球", "打篮球", "跑步", "骑车"];
+export const L_EXERCISES = [
+  { key: "l_situp", label: "仰卧起坐" },
+  ...L_TOGGLE_EXERCISES
+];
+
+export const K_SPORTS = ["打羽毛球", "打篮球", "跑步", "骑车", "仰卧触肘"];
 export const K_ENG_ITEMS = ["背单词", "做练习", "背课文"];
 export const DEFAULT_ROPE_RATE = 150;
+export const DEFAULT_L_SITUP_COUNT = 46;
+export const DEFAULT_K_SITUP_COUNT = 50;
+
+/**
+ * 统一解析开关+数值配对字段（次数归 0 时自动取消勾选）。
+ * @param {unknown} rawDone
+ * @param {unknown} rawCount
+ * @param {number} defaultCount
+ * @returns {{done: boolean, count: number}}
+ */
+function normalizeCountPair(rawDone, rawCount, defaultCount) {
+  const count = Math.max(0, Number(rawCount ?? defaultCount) || 0);
+  return {
+    done: Boolean(rawDone) && count > 0,
+    count
+  };
+}
 
 /**
  * 生成指定日期的默认空白打卡对象。
@@ -31,6 +48,7 @@ export function createEmptyRecord(dateStr) {
     l_rope_done: false,
     l_rope_rate: DEFAULT_ROPE_RATE,
     l_situp: false,
+    l_situp_count: DEFAULT_L_SITUP_COUNT,
     l_leg_raise: false,
     l_elbow_touch: false,
     l_side_plank: false,
@@ -41,6 +59,8 @@ export function createEmptyRecord(dateStr) {
     l_eng_topic: "",
     k_rope_done: false,
     k_rope_rate: DEFAULT_ROPE_RATE,
+    k_situp: false,
+    k_situp_count: DEFAULT_K_SITUP_COUNT,
     k_sports: [],
     k_eng_items: [],
     k_math: false,
@@ -59,13 +79,13 @@ export function normalizeRecord(raw, dateStr) {
   const base = createEmptyRecord(dateStr);
   const src = raw && typeof raw === "object" ? raw : {};
 
-  const ropeRate = Math.max(0, Number(src.l_rope_rate ?? DEFAULT_ROPE_RATE) || 0);
-  const ropeDone = Boolean(src.l_rope_done) && ropeRate > 0;
+  const lRope = normalizeCountPair(src.l_rope_done, src.l_rope_rate, DEFAULT_ROPE_RATE);
+  const lSitup = normalizeCountPair(src.l_situp, src.l_situp_count, DEFAULT_L_SITUP_COUNT);
 
   const rawKSports = Array.isArray(src.k_sports) ? src.k_sports : [];
   const hasLegacyKRope = rawKSports.includes("跳绳");
-  const kRopeRate = Math.max(0, Number(src.k_rope_rate ?? DEFAULT_ROPE_RATE) || 0);
-  const kRopeDone = (Boolean(src.k_rope_done) || hasLegacyKRope) && kRopeRate > 0;
+  const kRope = normalizeCountPair(Boolean(src.k_rope_done) || hasLegacyKRope, src.k_rope_rate, DEFAULT_ROPE_RATE);
+  const kSitup = normalizeCountPair(src.k_situp, src.k_situp_count, DEFAULT_K_SITUP_COUNT);
 
   const validSports = new Set(K_SPORTS);
   const kSports = Array.from(new Set(rawKSports.filter(item => validSports.has(item))));
@@ -83,19 +103,23 @@ export function normalizeRecord(raw, dateStr) {
   const result = {
     ...base,
     date: String(src.date || dateStr),
-    l_rope_done: ropeDone,
-    l_rope_rate: ropeRate,
+    l_rope_done: lRope.done,
+    l_rope_rate: lRope.count,
+    l_situp: lSitup.done,
+    l_situp_count: lSitup.count,
     l_eng: Boolean(src.l_eng),
     l_eng_topic: String(src.l_eng_topic || ""),
-    k_rope_done: kRopeDone,
-    k_rope_rate: kRopeRate,
+    k_rope_done: kRope.done,
+    k_rope_rate: kRope.count,
+    k_situp: kSitup.done,
+    k_situp_count: kSitup.count,
     k_sports: kSports,
     k_eng_items: kEngItems,
     k_math: Boolean(src.k_math ?? src.k_study),
     k_math_topic: String(src.k_math_topic ?? src.k_study_topic ?? "")
   };
 
-  for (const ex of L_EXERCISES) {
+  for (const ex of L_TOGGLE_EXERCISES) {
     result[ex.key] = Boolean(src[ex.key]);
   }
   return result;
@@ -122,21 +146,29 @@ export function isRopeValid(rec, doneKey, rateKey) {
 }
 
 /**
- * 判定爸爸当日运动是否达标（跳绳有效或 7 项训练勾选任一项）。
+ * 判定爸爸当日运动是否达标（跳绳有效、仰卧起坐有效或其余 6 项训练勾选任一项）。
  * @param {object} rec
  * @returns {boolean}
  */
 export function isLSportDone(rec) {
-  return isRopeValid(rec, "l_rope_done", "l_rope_rate") || L_EXERCISES.some(ex => Boolean(rec[ex.key]));
+  return (
+    isRopeValid(rec, "l_rope_done", "l_rope_rate") ||
+    isRopeValid(rec, "l_situp", "l_situp_count") ||
+    L_TOGGLE_EXERCISES.some(ex => Boolean(rec[ex.key]))
+  );
 }
 
 /**
- * 判定 Kimi 当日运动是否达标（跳绳有效或 4 项运动任选一项）。
+ * 判定 Kimi 当日运动是否达标（跳绳有效、仰卧起坐有效或 5 项运动任选一项）。
  * @param {object} rec
  * @returns {boolean}
  */
 export function isKSportDone(rec) {
-  return isRopeValid(rec, "k_rope_done", "k_rope_rate") || (Array.isArray(rec.k_sports) && rec.k_sports.length > 0);
+  return (
+    isRopeValid(rec, "k_rope_done", "k_rope_rate") ||
+    isRopeValid(rec, "k_situp", "k_situp_count") ||
+    (Array.isArray(rec.k_sports) && rec.k_sports.length > 0)
+  );
 }
 
 /**

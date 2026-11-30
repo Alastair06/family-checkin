@@ -604,6 +604,10 @@ body {
   background-color: var(--slate-1);
 }
 
+.rope-box + .rope-box {
+  margin-top: 10px;
+}
+
 .rope-controls {
   display: flex;
   align-items: center;
@@ -675,32 +679,6 @@ body {
   color: var(--slate-9);
 }
 
-.btn-quick-core {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  height: 36px;
-  padding: 0 12px;
-  border-radius: 8px;
-  border: 1px solid var(--blue-4);
-  background-color: var(--blue-1);
-  color: var(--blue-11);
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.15s ease;
-}
-
-.btn-quick-core:hover {
-  background-color: var(--blue-3);
-}
-
-.btn-quick-core.all-selected {
-  background-color: var(--green-bg);
-  border-color: var(--green-border);
-  color: var(--green-fg);
-}
-
 .exercise-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -710,10 +688,6 @@ body {
 @media (min-width: 640px) {
   .exercise-grid {
     grid-template-columns: repeat(3, 1fr);
-  }
-
-  .exercise-grid.exercise-grid-2col {
-    grid-template-columns: repeat(2, 1fr);
   }
 }
 

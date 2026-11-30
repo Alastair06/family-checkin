@@ -133,13 +133,23 @@
                 </div>
               </div>
 
+              <div class="rope-box">
+                <button type="button" class="toggle-btn" id="btnLSitup">仰卧起坐</button>
+                <div class="rope-controls">
+                  <label for="lSitupCount" class="rope-label">个数</label>
+                  <div class="rope-stepper">
+                    <button type="button" class="step-btn" data-l-situp-step="-5">-5</button>
+                    <input id="lSitupCount" type="number" min="0" step="5" class="rope-input" value="46" />
+                    <button type="button" class="step-btn" data-l-situp-step="5">+5</button>
+                  </div>
+                </div>
+              </div>
+
               <div class="ex-subbar">
-                <span class="ex-subbar-label">核心力量及跑步（勾选即达标）</span>
-                <button type="button" class="btn-quick-core" id="btnCoreSelectAll">核心6项全选</button>
+                <span class="ex-subbar-label">其他力量及跑步（勾选即达标）</span>
               </div>
 
               <div class="exercise-grid" id="lExerciseGrid">
-                <button type="button" class="exercise-btn" data-l-ex="l_situp">仰卧起坐</button>
                 <button type="button" class="exercise-btn" data-l-ex="l_leg_raise">仰卧举腿</button>
                 <button type="button" class="exercise-btn" data-l-ex="l_elbow_touch">仰卧触肘</button>
                 <button type="button" class="exercise-btn" data-l-ex="l_side_plank">侧平板支撑</button>
@@ -199,15 +209,28 @@
                 </div>
               </div>
 
+              <div class="rope-box">
+                <button type="button" class="toggle-btn" id="btnKSitup">仰卧起坐</button>
+                <div class="rope-controls">
+                  <label for="kSitupCount" class="rope-label">个数</label>
+                  <div class="rope-stepper">
+                    <button type="button" class="step-btn" data-k-situp-step="-5">-5</button>
+                    <input id="kSitupCount" type="number" min="0" step="5" class="rope-input" value="50" />
+                    <button type="button" class="step-btn" data-k-situp-step="5">+5</button>
+                  </div>
+                </div>
+              </div>
+
               <div class="ex-subbar">
                 <span class="ex-subbar-label">其他运动项目（支持多选）</span>
               </div>
 
-              <div class="exercise-grid exercise-grid-2col" id="kSportGrid">
+              <div class="exercise-grid" id="kSportGrid">
                 <button type="button" class="exercise-btn" data-k-sport="打羽毛球">打羽毛球</button>
                 <button type="button" class="exercise-btn" data-k-sport="打篮球">打篮球</button>
                 <button type="button" class="exercise-btn" data-k-sport="跑步">跑步</button>
                 <button type="button" class="exercise-btn" data-k-sport="骑车">骑车</button>
+                <button type="button" class="exercise-btn" data-k-sport="仰卧触肘">仰卧触肘</button>
               </div>
             </div>
 
@@ -340,7 +363,7 @@
               <div class="kpi-grid-2x2" id="kimiKpiStrip"></div>
 
               <div class="freq-section-head">
-                <span class="freq-section-title">运动、英语、数学频次分布（10项）</span>
+                <span class="freq-section-title">运动、英语、数学频次分布（12项）</span>
                 <span class="freq-section-tip">点击单项直查对应记录</span>
               </div>
               <div class="freq-grid-2col" id="kimiFreqGrid"></div>
