@@ -18,6 +18,7 @@ export const L_EXERCISES = [
 
 export const K_SPORTS = ["打羽毛球", "打篮球", "跑步", "骑车", "仰卧触肘"];
 export const K_ENG_ITEMS = ["背单词", "做练习", "背课文"];
+export const K_RECORD_ITEMS = ["看独角兽日记", "抄写金句2个"];
 export const DEFAULT_ROPE_RATE = 150;
 export const DEFAULT_L_SITUP_COUNT = 46;
 export const DEFAULT_K_SITUP_COUNT = 50;
@@ -64,7 +65,8 @@ export function createEmptyRecord(dateStr) {
     k_sports: [],
     k_eng_items: [],
     k_math: false,
-    k_math_topic: ""
+    k_math_topic: "",
+    k_record_items: []
   };
 }
 
@@ -100,6 +102,10 @@ export function normalizeRecord(raw, dateStr) {
     kEngItems = matched.length > 0 ? matched : ["背单词"];
   }
 
+  const validRecordItems = new Set(K_RECORD_ITEMS);
+  const rawRecordItems = Array.isArray(src.k_record_items) ? src.k_record_items : [];
+  const kRecordItems = Array.from(new Set(rawRecordItems.filter(item => validRecordItems.has(item))));
+
   const result = {
     ...base,
     date: String(src.date || dateStr),
@@ -116,7 +122,8 @@ export function normalizeRecord(raw, dateStr) {
     k_sports: kSports,
     k_eng_items: kEngItems,
     k_math: Boolean(src.k_math ?? src.k_study),
-    k_math_topic: String(src.k_math_topic ?? src.k_study_topic ?? "")
+    k_math_topic: String(src.k_math_topic ?? src.k_study_topic ?? ""),
+    k_record_items: kRecordItems
   };
 
   for (const ex of L_TOGGLE_EXERCISES) {
@@ -187,6 +194,15 @@ export function isKEngDone(rec) {
  */
 export function isDadAllDone(rec) {
   return isLSportDone(rec) && Boolean(rec.l_eng);
+}
+
+/**
+ * 判定 Kimi 当日每日记录是否至少完成 1 项。
+ * @param {object} rec
+ * @returns {boolean}
+ */
+export function isKRecordDone(rec) {
+  return Array.isArray(rec.k_record_items) && rec.k_record_items.length > 0;
 }
 
 /**

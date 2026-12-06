@@ -6,10 +6,12 @@ import {
   L_EXERCISES,
   K_SPORTS,
   K_ENG_ITEMS,
+  K_RECORD_ITEMS,
   isRopeValid,
   isLSportDone,
   isKSportDone,
   isKEngDone,
+  isKRecordDone,
   isDadAllDone,
   isKimiAllDone
 } from "./schema.js";
@@ -107,8 +109,9 @@ export function computeKimiStats(list, allRecords) {
   const situpDays = list.filter(r => isRopeValid(r, "k_situp", "k_situp_count")).length;
   const engDays = list.filter(isKEngDone).length;
   const mathDays = list.filter(r => Boolean(r.k_math)).length;
+  const recordDays = list.filter(isKRecordDone).length;
   const fullDays = list.filter(isKimiAllDone).length;
-  const streak = calcStreak(allRecords, r => isKSportDone(r) || isKEngDone(r) || Boolean(r.k_math));
+  const streak = calcStreak(allRecords, r => isKSportDone(r) || isKEngDone(r) || Boolean(r.k_math) || isKRecordDone(r));
 
   const freqItems = [
     { filterKey: "k_rope", label: "跳绳", count: ropeCount },
@@ -124,7 +127,13 @@ export function computeKimiStats(list, allRecords) {
       label: item,
       count: list.filter(r => Array.isArray(r.k_eng_items) && r.k_eng_items.includes(item)).length
     })),
-    { filterKey: "k_math", label: "每日数学", count: mathDays }
+    { filterKey: "k_math", label: "每日数学", count: mathDays },
+    { filterKey: "k_record", label: "每日记录", count: recordDays },
+    ...K_RECORD_ITEMS.map(item => ({
+      filterKey: `k_record_item:${item}`,
+      label: item,
+      count: list.filter(r => Array.isArray(r.k_record_items) && r.k_record_items.includes(item)).length
+    }))
   ];
 
   return {
@@ -136,6 +145,7 @@ export function computeKimiStats(list, allRecords) {
     situpDays,
     engDays,
     mathDays,
+    recordDays,
     fullDays,
     streak,
     freqItems
@@ -171,6 +181,11 @@ export function filterDetailList(list, member, itemFilter) {
       return Array.isArray(r.k_eng_items) && r.k_eng_items.includes(engItem);
     }
     if (itemFilter === "k_math" || itemFilter === "k_study") return Boolean(r.k_math);
+    if (itemFilter === "k_record") return isKRecordDone(r);
+    if (itemFilter.startsWith("k_record_item:")) {
+      const recItem = itemFilter.slice(14);
+      return Array.isArray(r.k_record_items) && r.k_record_items.includes(recItem);
+    }
     return true;
   });
 }
