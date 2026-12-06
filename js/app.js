@@ -7,6 +7,7 @@ import {
   L_EXERCISES,
   K_SPORTS,
   K_ENG_ITEMS,
+  K_RECORD_ITEMS,
   DEFAULT_ROPE_RATE,
   DEFAULT_L_SITUP_COUNT,
   DEFAULT_K_SITUP_COUNT,
@@ -17,6 +18,7 @@ import {
   isLSportDone,
   isKSportDone,
   isKEngDone,
+  isKRecordDone,
   isDadAllDone,
   isKimiAllDone
 } from "./schema.js";
@@ -334,7 +336,8 @@ document.querySelectorAll("#lExerciseGrid .exercise-btn").forEach(btn => {
 
 const MULTI_SELECT_GRIDS = [
   { selector: "#kSportGrid .exercise-btn", attr: "data-k-sport", stateKey: "k_sports" },
-  { selector: "#kEngGrid .exercise-btn", attr: "data-k-eng", stateKey: "k_eng_items" }
+  { selector: "#kEngGrid .exercise-btn", attr: "data-k-eng", stateKey: "k_eng_items" },
+  { selector: "#kRecordGrid .exercise-btn", attr: "data-k-record", stateKey: "k_record_items" }
 ];
 
 MULTI_SELECT_GRIDS.forEach(({ selector, attr, stateKey }) => {
@@ -406,6 +409,8 @@ function updateDerivedBadges() {
 
   const kEngDone = isKEngDone(formState);
   updateStatusBadge("kEngBadge", kEngDone);
+  const kRecordDone = isKRecordDone(formState);
+  updateStatusBadge("kRecordBadge", kRecordDone);
 
   const lCount = (lSportDone ? 1 : 0) + (formState.l_eng ? 1 : 0);
   const lPill = document.getElementById("lProgressPill");
@@ -705,7 +710,9 @@ function renderStatsDetail(list) {
         ...K_SPORTS.map(sp => ({ key: `sport:${sp}`, label: sp })),
         { key: "k_eng", label: "每日英语" },
         ...K_ENG_ITEMS.map(item => ({ key: `k_eng_item:${item}`, label: item })),
-        { key: "k_math", label: "每日数学" }
+        { key: "k_math", label: "每日数学" },
+        { key: "k_record", label: "每日记录" },
+        ...K_RECORD_ITEMS.map(item => ({ key: `k_record_item:${item}`, label: item }))
       ];
 
   const chipBox = document.getElementById("detailFilterChips");
@@ -731,12 +738,12 @@ function renderStatsDetail(list) {
 
   thead.innerHTML = isDad
     ? `<tr><th>日期</th><th>跳绳（1分钟）</th><th>力量训练及跑步</th><th>英语打卡</th></tr>`
-    : `<tr><th>日期</th><th>跳绳（1分钟）</th><th>运动项目</th><th>每日英语</th><th>每日数学</th></tr>`;
+    : `<tr><th>日期</th><th>跳绳（1分钟）</th><th>运动项目</th><th>每日英语</th><th>每日数学</th><th>每日记录</th></tr>`;
 
   if (filtered.length === 0) {
     tbody.innerHTML = `
       <tr>
-        <td colspan="${isDad ? 4 : 5}">
+        <td colspan="${isDad ? 4 : 6}">
           <div class="empty-state">
             <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
             <div class="empty-title">当前条件下暂无打卡记录</div>
@@ -806,6 +813,9 @@ function renderStatsDetail(list) {
     const mathHtml = r.k_math
       ? `<span class="tag-done">已打卡</span>${r.k_math_topic ? `<span class="cell-subtext">${escapeHtml(r.k_math_topic)}</span>` : ""}`
       : `<span class="tag-miss">未打卡</span>`;
+    const recordHtml = isKRecordDone(r)
+      ? r.k_record_items.map(it => `<span class="tag-done">${escapeHtml(it)}</span>`).join("")
+      : `<span class="tag-miss">未打卡</span>`;
     return `
       <tr class="clickable-row" data-date="${escapeHtml(r.date)}">
         <td style="font-weight:700; color:var(--slate-12); white-space:nowrap;">${escapeHtml(r.date)}</td>
@@ -813,6 +823,7 @@ function renderStatsDetail(list) {
         <td>${sportHtml}</td>
         <td>${engHtml}</td>
         <td>${mathHtml}</td>
+        <td>${recordHtml}</td>
       </tr>
     `;
   }).join("");

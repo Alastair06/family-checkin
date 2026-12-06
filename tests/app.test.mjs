@@ -187,7 +187,7 @@ test("stats: calcStreak, computeDadStats, computeKimiStats, and filterDetailList
   }, "2026-11-27");
   const r28 = normalizeRecord({
     l_situp: true, l_situp_count: 46, l_eng: false,
-    k_rope_done: false, k_sports: ["打羽毛球"], k_eng_items: ["背课文"], k_math: false
+    k_rope_done: false, k_sports: ["打羽毛球"], k_eng_items: ["背课文"], k_math: false, k_record_items: ["看独角兽日记", "抄写金句2个"]
   }, "2026-11-28");
   const r29 = normalizeRecord({
     l_rope_done: true, l_rope_rate: 170, l_eng: true,
@@ -229,12 +229,15 @@ test("stats: calcStreak, computeDadStats, computeKimiStats, and filterDetailList
   assert.equal(kimiStats.mathDays, 2);
   assert.equal(kimiStats.fullDays, 2);
   assert.equal(kimiStats.streak, 3);
-  assert.equal(kimiStats.freqItems.length, 12);
+  assert.equal(kimiStats.freqItems.length, 15);
   assert.equal(kimiStats.freqItems[0].filterKey, "k_rope");
   assert.equal(kimiStats.freqItems[1].filterKey, "k_situp");
   assert.equal(kimiStats.freqItems[6].label, "仰卧触肘");
   assert.equal(kimiStats.freqItems[8].label, "背单词");
   assert.equal(kimiStats.freqItems[11].label, "每日数学");
+  assert.equal(kimiStats.freqItems[12].label, "每日记录");
+  assert.equal(kimiStats.freqItems[13].label, "看独角兽日记");
+  assert.equal(kimiStats.freqItems[14].label, "抄写金句2个");
 
   assert.equal(filterDetailList(list, "dad", "l_rope").length, 2);
   assert.equal(filterDetailList(list, "dad", "l_situp").length, 1);
@@ -249,6 +252,9 @@ test("stats: calcStreak, computeDadStats, computeKimiStats, and filterDetailList
   assert.equal(filterDetailList(list, "kimi", "k_eng_item:做练习").length, 1);
   assert.equal(filterDetailList(list, "kimi", "k_eng_item:背课文").length, 1);
   assert.equal(filterDetailList(list, "kimi", "k_math").length, 2);
+  assert.equal(filterDetailList(list, "kimi", "k_record").length, 1);
+  assert.equal(filterDetailList(list, "kimi", "k_record_item:看独角兽日记").length, 1);
+  assert.equal(filterDetailList(list, "kimi", "k_record_item:抄写金句2个").length, 1);
   assert.equal(filterDetailList(list, "kimi", "ALL").length, 3);
 });
 
