@@ -18,7 +18,7 @@ export const L_EXERCISES = [
 
 export const K_SPORTS = ["打羽毛球", "打篮球", "跑步", "骑车", "仰卧触肘"];
 export const K_ENG_ITEMS = ["背单词", "做练习", "背课文"];
-export const K_RECORD_ITEMS = ["看独角兽日记", "抄写金句2个"];
+export const K_RECORD_ITEMS = ["看独角兽公众号", "抄金句"];
 export const DEFAULT_ROPE_RATE = 150;
 export const DEFAULT_L_SITUP_COUNT = 46;
 export const DEFAULT_K_SITUP_COUNT = 50;
@@ -103,8 +103,13 @@ export function normalizeRecord(raw, dateStr) {
   }
 
   const validRecordItems = new Set(K_RECORD_ITEMS);
+  const legacyRecordMap = { "看独角兽日记": "看独角兽公众号", "抄写金句2个": "抄金句" };
   const rawRecordItems = Array.isArray(src.k_record_items) ? src.k_record_items : [];
-  const kRecordItems = Array.from(new Set(rawRecordItems.filter(item => validRecordItems.has(item))));
+  const kRecordItems = Array.from(new Set(
+    rawRecordItems
+      .map(item => legacyRecordMap[item] || item)
+      .filter(item => validRecordItems.has(item))
+  ));
 
   const result = {
     ...base,
