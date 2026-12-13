@@ -182,7 +182,7 @@ test("schema: derived completion flags and buildYearPayload sorting", () => {
 
 test("stats: calcStreak, computeDadStats, computeKimiStats, and filterDetailList", () => {
   const r27 = normalizeRecord({
-    l_rope_done: true, l_rope_rate: 150, l_run: true, l_eng: true,
+    l_rope_done: true, l_rope_rate: 150, l_run: true, l_eng: true, l_wechat_study: true, l_wechat_topic: "牧之野",
     k_rope_done: true, k_rope_rate: 140, k_situp: true, k_situp_count: 50, k_sports: ["跑步", "仰卧触肘"], k_eng_items: ["背单词", "做练习"], k_math: true
   }, "2026-11-27");
   const r28 = normalizeRecord({
@@ -215,7 +215,9 @@ test("stats: calcStreak, computeDadStats, computeKimiStats, and filterDetailList
   assert.equal(dadStats.runDays, 1);
   assert.equal(dadStats.engDays, 2);
   assert.equal(dadStats.streak, 3);
-  assert.equal(dadStats.freqItems.length, 8);
+  assert.equal(dadStats.freqItems.length, 9);
+  assert.equal(dadStats.freqItems[8].label, "公众号文章研学");
+  assert.equal(dadStats.freqItems[8].count, 1);
   assert.equal(dadStats.freqItems[1].filterKey, "l_situp");
   assert.equal(dadStats.freqItems[1].count, 1);
 
@@ -243,6 +245,7 @@ test("stats: calcStreak, computeDadStats, computeKimiStats, and filterDetailList
   assert.equal(filterDetailList(list, "dad", "l_situp").length, 1);
   assert.equal(filterDetailList(list, "dad", "l_run").length, 1);
   assert.equal(filterDetailList(list, "dad", "l_eng").length, 2);
+  assert.equal(filterDetailList(list, "dad", "l_wechat_study").length, 1);
   assert.equal(filterDetailList(list, "kimi", "k_rope").length, 2);
   assert.equal(filterDetailList(list, "kimi", "k_situp").length, 1);
   assert.equal(filterDetailList(list, "kimi", "sport:仰卧触肘").length, 1);

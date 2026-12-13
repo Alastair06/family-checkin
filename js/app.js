@@ -361,10 +361,12 @@ function bindToggle(btnId, key) {
 }
 
 bindToggle("btnLEnglish", "l_eng");
+bindToggle("btnLWechatStudy", "l_wechat_study");
 bindToggle("btnKMath", "k_math");
 
 const inputMap = [
   ["lEngTopic", "l_eng_topic", "l_eng", "btnLEnglish"],
+  ["lWechatTopic", "l_wechat_topic", "l_wechat_study", "btnLWechatStudy"],
   ["kMathTopic", "k_math_topic", "k_math", "btnKMath"]
 ];
 
@@ -449,6 +451,7 @@ function syncFormFromState() {
   });
 
   updateToggleVisual("btnLEnglish", Boolean(formState.l_eng));
+  updateToggleVisual("btnLWechatStudy", Boolean(formState.l_wechat_study));
   updateToggleVisual("btnKMath", Boolean(formState.k_math));
 
   inputMap.forEach(([id, key]) => {
@@ -701,7 +704,8 @@ function renderStatsDetail(list) {
         { key: "ALL", label: "全部记录" },
         { key: "l_rope", label: "跳绳" },
         ...L_EXERCISES.map(ex => ({ key: ex.key, label: ex.label })),
-        { key: "l_eng", label: "英语打卡" }
+        { key: "l_eng", label: "英语打卡" },
+        { key: "l_wechat_study", label: "公众号文章研学" }
       ]
     : [
         { key: "ALL", label: "全部记录" },
@@ -737,13 +741,13 @@ function renderStatsDetail(list) {
   const tbody = document.getElementById("detailTableBody");
 
   thead.innerHTML = isDad
-    ? `<tr><th>日期</th><th>跳绳（1分钟）</th><th>力量训练及跑步</th><th>英语打卡</th></tr>`
+    ? `<tr><th>日期</th><th>跳绳（1分钟）</th><th>力量训练及跑步</th><th>英语打卡</th><th>公众号文章研学</th></tr>`
     : `<tr><th>日期</th><th>跳绳（1分钟）</th><th>运动项目</th><th>每日英语</th><th>每日数学</th><th>每日记录</th></tr>`;
 
   if (filtered.length === 0) {
     tbody.innerHTML = `
       <tr>
-        <td colspan="${isDad ? 4 : 6}">
+        <td colspan="${isDad ? 5 : 6}">
           <div class="empty-state">
             <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
             <div class="empty-title">当前条件下暂无打卡记录</div>
@@ -784,12 +788,16 @@ function renderStatsDetail(list) {
       const engHtml = r.l_eng
         ? `<span class="tag-done">已打卡</span>${r.l_eng_topic ? `<span class="cell-subtext">${escapeHtml(r.l_eng_topic)}</span>` : ""}`
         : `<span class="tag-miss">未打卡</span>`;
+      const wechatHtml = r.l_wechat_study
+        ? `<span class="tag-done">已打卡</span>${r.l_wechat_topic ? `<span class="cell-subtext">${escapeHtml(r.l_wechat_topic)}</span>` : ""}`
+        : `<span class="tag-miss">未打卡</span>`;
       return `
         <tr class="clickable-row" data-date="${escapeHtml(r.date)}">
           <td style="font-weight:700; color:var(--slate-12); white-space:nowrap;">${escapeHtml(r.date)}</td>
           <td style="white-space:nowrap;">${ropeHtml}</td>
           <td>${exHtml}</td>
           <td>${engHtml}</td>
+          <td>${wechatHtml}</td>
         </tr>
       `;
     }
