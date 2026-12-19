@@ -12,6 +12,7 @@ import {
   isKSportDone,
   isKEngDone,
   isKRecordDone,
+  isKWritingAllDone,
   isDadAllDone,
   isKimiAllDone
 } from "./schema.js";
@@ -113,6 +114,7 @@ export function computeKimiStats(list, allRecords) {
   const engDays = list.filter(isKEngDone).length;
   const mathDays = list.filter(r => Boolean(r.k_math)).length;
   const recordDays = list.filter(isKRecordDone).length;
+  const writingDoneDays = list.filter(isKWritingAllDone).length;
   const fullDays = list.filter(isKimiAllDone).length;
   const streak = calcStreak(allRecords, r => isKSportDone(r) || isKEngDone(r) || Boolean(r.k_math) || isKRecordDone(r));
 
@@ -131,7 +133,7 @@ export function computeKimiStats(list, allRecords) {
       count: list.filter(r => Array.isArray(r.k_eng_items) && r.k_eng_items.includes(item)).length
     })),
     { filterKey: "k_math", label: "每日数学", count: mathDays },
-    { filterKey: "k_record", label: "每日记录", count: recordDays },
+    { filterKey: "k_record", label: "独角兽写作", count: recordDays },
     ...K_RECORD_ITEMS.map(item => ({
       filterKey: `k_record_item:${item}`,
       label: item,
@@ -149,6 +151,7 @@ export function computeKimiStats(list, allRecords) {
     engDays,
     mathDays,
     recordDays,
+    writingDoneDays,
     fullDays,
     streak,
     freqItems

@@ -32,21 +32,32 @@
     <nav class="nav-tabs" aria-label="主导航">
       <button type="button" class="nav-tab active" data-tab="checkin">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-        <span>今日打卡</span>
+        <span class="tab-label-full">今日打卡</span><span class="tab-label-short">打卡</span>
+      </button>
+      <button type="button" class="nav-tab" data-tab="study">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        <span class="tab-label-full">独角兽书房</span><span class="tab-label-short">书房</span>
       </button>
       <button type="button" class="nav-tab" data-tab="stats">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
-        <span>统计看板</span>
+        <span class="tab-label-full">统计看板</span><span class="tab-label-short">统计</span>
       </button>
       <button type="button" class="nav-tab" data-tab="settings">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-        <span>授权设置</span>
+        <span class="tab-label-full">授权设置</span><span class="tab-label-short">设置</span>
       </button>
     </nav>
 
-    <div class="nav-status locked" id="connBadge">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-      <span id="connBadgeText">待解锁授权</span>
+    <div class="nav-right-actions">
+      <button type="button" class="btn-generals-nav" id="btnOpenGenerals" aria-label="打开三国杀武将册">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <span class="gen-nav-label">武将册</span>
+        <span id="generalsCountBadge">0/50</span>
+      </button>
+      <div class="nav-status locked" id="connBadge">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        <span id="connBadgeText">待解锁授权</span>
+      </div>
     </div>
   </header>
 
@@ -83,7 +94,7 @@
         <div class="page-header">
           <div class="page-title-group">
             <h1 id="checkinDateTitle">家庭打卡</h1>
-            <p class="page-subtitle">爸爸（运动、英语），Kimi（运动、每日英语、每日数学）</p>
+            <p class="page-subtitle">爸爸（运动、英语），Kimi（运动单独记录；英语、数学、独角兽写作三科全齐解锁武将）</p>
           </div>
 
           <div class="date-bar">
@@ -284,16 +295,22 @@
               <div class="habit-head">
                 <div class="habit-title">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-                  <span>每日记录</span>
+                  <span>独角兽写作（3 项）</span>
                 </div>
-                <span class="status-badge" id="kRecordBadge">未打卡</span>
+                <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                  <button type="button" class="sgs-link-btn" id="btnGoStudyFromCheckin">去书房练习</button>
+                  <span class="status-badge" id="kRecordBadge">未打卡</span>
+                </div>
               </div>
 
-              <div class="exercise-grid" id="kRecordGrid">
+              <div class="study-writing-flex" id="kRecordGrid">
                 <button type="button" class="exercise-btn" data-k-record="看独角兽公众号">看独角兽公众号</button>
+                <button type="button" class="exercise-btn" data-k-record="看心法">看心法</button>
                 <button type="button" class="exercise-btn" data-k-record="抄金句">抄金句</button>
               </div>
             </div>
+
+            <div class="sgs-reward-slot" id="checkinSgsSlot"></div>
           </article>
         </div>
 
@@ -315,7 +332,264 @@
       </div>
     </section>
 
-    <!-- ==================== 视图 2：统计看板 ==================== -->
+    <!-- ==================== 视图 2：独角兽书房 ==================== -->
+    <section id="view-study" class="view-section">
+      <div class="page-header study-page-header">
+        <div class="page-title-group">
+          <h1>独角兽书房</h1>
+          <p class="page-subtitle">与「今日打卡」双向同步：看心法、抄金句、看公众号；日记成长台随时留档点评</p>
+        </div>
+        <div class="study-toolbar">
+          <button type="button" class="btn-secondary study-tool-btn" id="btnOpenWordQuiz">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            <span>字词本</span>
+          </button>
+          <button type="button" class="btn-secondary study-tool-btn" id="btnStudySyncNow">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+            <span>本地保存</span>
+          </button>
+          <button type="button" class="btn-icon study-sound-btn" id="btnStudySoundToggle" aria-label="切换提示音"></button>
+        </div>
+      </div>
+
+      <div class="study-offline-tip" id="studyOfflineTip" style="display:none;">
+        <span>当前未授权云端 Token，书房进度已安全保存在本机浏览器，随时可照常学习。</span>
+        <button type="button" class="sgs-link-btn" id="btnStudyTipToSettings">去开启云同步</button>
+      </div>
+
+      <div class="study-seg-bar" role="tablist" aria-label="书房子视图">
+        <button type="button" class="study-seg-btn active" data-study-sub="today">今日共学</button>
+        <button type="button" class="study-seg-btn" data-study-sub="library">心法好句库</button>
+        <button type="button" class="study-seg-btn" data-study-sub="diary">日记成长台</button>
+      </div>
+
+      <!-- 子视图 A：今日共学 -->
+      <div id="studyPaneToday">
+        <div class="sgs-reward-slot sgs-slot-study" id="studySgsSlot"></div>
+
+        <div class="study-today-status-bar">
+          <span class="progress-pill" id="studyTodayProgressPill">写作进度 0 / 3 项</span>
+          <span class="study-muted-note">勾选后自动同步到「今日打卡」的独角兽写作区块</span>
+        </div>
+
+        <div class="study-today-grid">
+          <!-- 步骤 1：看心法 -->
+          <article class="card study-step-card">
+            <div class="study-step-head">
+              <div class="study-tag-row">
+                <span class="sgs-chip-meta sgs-chip-blue">第 1 步</span>
+                <span class="sgs-chip-meta" id="studyTodayMethodCat">写作心法</span>
+              </div>
+              <button type="button" class="study-text-btn" id="btnStudySwapMethod">换一招</button>
+            </div>
+            <h2 class="study-card-title" id="studyTodayMethodTitle">核心心法</h2>
+            <div class="study-mnemonic-box" id="studyTodayMethodMnem"></div>
+            <details class="study-details-box">
+              <summary>展开详细步骤及课堂范例</summary>
+              <div class="study-method-body" id="studyTodayMethodBody"></div>
+            </details>
+            <div class="study-action-row">
+              <button type="button" class="toggle-btn study-sync-toggle" id="btnStudyMethodDone"><span>标记已看心法</span></button>
+            </div>
+          </article>
+
+          <!-- 步骤 3：看独角兽公众号 + 观察灵感 -->
+          <article class="card study-step-card">
+            <div class="study-step-head">
+              <div class="study-tag-row">
+                <span class="sgs-chip-meta sgs-chip-blue">第 3 步</span>
+                <span class="sgs-chip-meta">公众号阅读</span>
+              </div>
+              <button type="button" class="study-text-btn" id="btnStudyRefreshPrompt">换一条灵感</button>
+            </div>
+            <h2 class="study-card-title">看独角兽公众号</h2>
+            <p class="study-card-desc">读完今天的公众号短文后点一下打卡，顺手聊聊下面的生活小观察：</p>
+            <div class="study-prompt-box" id="studyTodayPromptText"></div>
+            <div class="study-action-row">
+              <button type="button" class="toggle-btn study-sync-toggle" id="btnStudyWechatDone"><span>标记已看公众号</span></button>
+              <button type="button" class="btn-secondary study-sm-btn" id="btnStudyJumpDiary">去日记成长台</button>
+            </div>
+          </article>
+        </div>
+
+        <!-- 步骤 2：抄金句（2 句） -->
+        <article class="card study-step-card" style="margin-top: 20px;">
+          <div class="study-step-head">
+            <div class="study-tag-row">
+              <span class="sgs-chip-meta sgs-chip-blue">第 2 步</span>
+              <h2 class="study-card-title" style="font-size:18px; margin:0;">抄背 2 句好句</h2>
+            </div>
+            <div class="study-tag-row">
+              <button type="button" class="filter-chip" id="btnStudyToggleMask">挖空背诵</button>
+              <button type="button" class="toggle-btn study-sync-toggle" id="btnStudyCopyDone"><span>直接勾选抄金句</span></button>
+            </div>
+          </div>
+          <div class="study-sentences-duo" id="studyTodaySentences"></div>
+        </article>
+      </div>
+
+      <!-- 子视图 B：心法好句库 -->
+      <div id="studyPaneLibrary" style="display:none;">
+        <div class="study-subseg-row">
+          <button type="button" class="filter-chip active" data-lib-sub="methods">17 招心法</button>
+          <button type="button" class="filter-chip" data-lib-sub="sentences">典范好句</button>
+          <button type="button" class="filter-chip" data-lib-sub="flips">干巴句翻翻卡</button>
+        </div>
+
+        <div id="studyLibMethods">
+          <div class="filter-chips" id="studyMethodFilterRow">
+            <button type="button" class="filter-chip active" data-mcat="全部">全部</button>
+            <button type="button" class="filter-chip" data-mcat="写作魔法">写作魔法</button>
+            <button type="button" class="filter-chip" data-mcat="避坑要点">避坑要点</button>
+            <button type="button" class="filter-chip" data-mcat="学习心法">学习心法</button>
+          </div>
+          <div class="study-dir-list" id="studyMethodsGrid"></div>
+          <div id="studyMethodDetail" style="display:none;"></div>
+        </div>
+
+        <div id="studyLibSentences" style="display:none;">
+          <div class="study-filter-panel">
+            <input type="search" id="studySentenceSearch" class="input-ctrl study-search-input" placeholder="搜索好句、点拨或仿写思路" />
+            <select id="studySentenceScene" class="date-input">
+              <option value="全部">全部场景</option>
+              <option value="FAV">我的必背收藏</option>
+              <option value="CUSTOM">个人摘录好句</option>
+              <option value="写心情情绪">心情情绪</option>
+              <option value="写妈妈与亲人">妈妈亲人</option>
+              <option value="写风景四季">风景四季</option>
+              <option value="写动物植物">动物植物</option>
+              <option value="写美食与趣事">美食趣事</option>
+              <option value="写校园与学习">校园学习</option>
+              <option value="万能惊艳开头">惊艳开头</option>
+              <option value="满分哲理结尾">哲理结尾</option>
+            </select>
+            <select id="studySentenceGrade" class="date-input">
+              <option value="全部年级">全部年级</option>
+              <option value="一二年级推荐">一二年级推荐</option>
+              <option value="三四年级推荐">三四年级推荐</option>
+              <option value="通用百搭">通用百搭</option>
+            </select>
+            <button type="button" class="filter-chip" id="btnLibMaskToggle">挖空背诵</button>
+            <button type="button" class="filter-chip" id="btnLibUnmasteredToggle">仅看未背牢</button>
+            <button type="button" class="btn-primary study-sm-btn" id="btnOpenAddSentence">收录好句</button>
+          </div>
+          <div class="study-count-line" id="studySentenceCount">共 0 条好句</div>
+          <div class="study-sentences-duo" id="studySentenceGrid"></div>
+        </div>
+
+        <div id="studyLibFlips" style="display:none;">
+          <div class="card study-flip-shell">
+            <div class="study-sentence-top">
+              <span class="sgs-chip-meta">点击卡片翻转对比</span>
+              <span class="sgs-chip-meta" id="studyFlipCounter">1 / 10</span>
+            </div>
+            <button type="button" class="study-flip-card" id="studyFlipCard" aria-label="翻转查看改写后的好句">
+              <div class="study-flip-inner" id="studyFlipInner">
+                <div class="study-flip-face study-flip-front">
+                  <div class="study-flip-label">普通干巴句</div>
+                  <div class="study-flip-text" id="studyFlipFront"></div>
+                </div>
+                <div class="study-flip-face study-flip-back">
+                  <div class="study-flip-label">魔法升级句</div>
+                  <div class="study-flip-text" id="studyFlipBack"></div>
+                </div>
+              </div>
+            </button>
+            <div class="study-prompt-box" id="studyFlipTip"></div>
+            <div class="study-action-row" style="justify-content:center;">
+              <button type="button" class="btn-secondary study-sm-btn" id="btnFlipPrev">上一张</button>
+              <button type="button" class="btn-primary study-sm-btn" id="btnFlipNext">下一张</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 子视图 C：日记成长台 -->
+      <div id="studyPaneDiary" style="display:none;">
+        <details class="card study-helper-drawer">
+          <summary>展开写前提纲积木及常见考题破题思路</summary>
+          <div class="study-helper-body">
+            <div class="filter-chips" id="studyExamTopicPills"></div>
+            <div class="study-prompt-box" id="studyExamTopicDetail"></div>
+            <div class="study-subseg-row" style="margin-top:14px;">
+              <button type="button" class="filter-chip active" data-block-mode="far-near-person">远近人开头</button>
+              <button type="button" class="filter-chip" data-block-mode="three-punch">农夫三拳动作</button>
+            </div>
+            <div class="study-block-grid" id="studyBlockFarNear">
+              <div class="field"><label for="studyInputFar">远处景物</label><input id="studyInputFar" type="text" class="input-ctrl" placeholder="窗外黑漆漆的，只有星星在眨眼" /></div>
+              <div class="field"><label for="studyInputNear">近处细节</label><input id="studyInputNear" type="text" class="input-ctrl" placeholder="台灯亮着暖黄色的光" /></div>
+              <div class="field"><label for="studyInputPerson">引出自己</label><input id="studyInputPerson" type="text" class="input-ctrl" placeholder="我握着笔想起今天好玩的一幕" /></div>
+            </div>
+            <div class="study-block-grid" id="studyBlockPunch" style="display:none;">
+              <div class="field"><label for="studyInputPunch1">动作 1</label><input id="studyInputPunch1" type="text" class="input-ctrl" placeholder="他放下书包" /></div>
+              <div class="field"><label for="studyInputPunch2">动作 2</label><input id="studyInputPunch2" type="text" class="input-ctrl" placeholder="大步跨到窗前" /></div>
+              <div class="field"><label for="studyInputPunch3">动作 3</label><input id="studyInputPunch3" type="text" class="input-ctrl" placeholder="猛地推开窗户" /></div>
+            </div>
+            <div class="study-prompt-box" id="studyBlockPreview"></div>
+            <div class="study-action-row">
+              <button type="button" class="btn-secondary study-sm-btn" id="btnStudyCopyOutline">复制提纲</button>
+              <button type="button" class="btn-primary study-sm-btn" id="btnStudyApplyOutline">填入日记正文</button>
+            </div>
+          </div>
+        </details>
+
+        <div class="dual-grid" style="margin-top:20px;">
+          <article class="card">
+            <div class="study-step-head">
+              <h2 class="study-card-title" style="margin:0;">孩子日记初稿</h2>
+              <button type="button" class="study-text-btn" id="btnStudyNewDiary">新建草稿</button>
+            </div>
+            <div class="field" style="margin-top:12px;">
+              <label for="studyDiaryTitle">标题</label>
+              <input id="studyDiaryTitle" type="text" class="input-ctrl" placeholder="例如：操场上的羽毛球大战" />
+            </div>
+            <div class="field" style="margin-top:12px;">
+              <label for="studyDiaryDraft">正文内容（随时留档，不占用每日打卡项）</label>
+              <textarea id="studyDiaryDraft" class="input-ctrl study-textarea" rows="8" placeholder="在这里写下或贴入孩子今天的日记"></textarea>
+            </div>
+            <div class="study-sentence-top" style="margin-top:10px;">
+              <span class="study-muted-note" id="studyDiaryDraftStats">当前：0 字 · 0 段</span>
+              <button type="button" class="btn-secondary study-sm-btn" id="btnStudyDiaryLocalCheck">本地逐句体检</button>
+            </div>
+            <div class="study-clinic-box" id="studyDiaryClinicResult" style="display:none;"></div>
+          </article>
+
+          <article class="card">
+            <h2 class="study-card-title">木头老师点评及改稿复评</h2>
+            <p class="study-card-desc">一键复制点评提示词，粘贴到豆包或 Gemini 对话框即可拿到无代写、重启发的三步反馈。</p>
+            <div class="study-action-row" style="margin-top:12px;">
+              <button type="button" class="btn-primary study-sm-btn" id="btnStudyCopyFirstPrompt">复制首评提示词</button>
+              <button type="button" class="btn-secondary study-sm-btn" id="btnStudyCopyRevPrompt">复制改稿复评提示词</button>
+            </div>
+            <div class="field" style="margin-top:14px;">
+              <label for="studyDiaryFeedback">首轮点评存档（选填）</label>
+              <textarea id="studyDiaryFeedback" class="input-ctrl study-textarea" rows="4" placeholder="粘贴木头老师的反馈，方便对比改稿"></textarea>
+            </div>
+            <div class="field" style="margin-top:12px;">
+              <label for="studyDiaryRevised">孩子修改稿（选填）</label>
+              <textarea id="studyDiaryRevised" class="input-ctrl study-textarea" rows="4" placeholder="贴入修改后的新版本"></textarea>
+            </div>
+            <div class="field" style="margin-top:12px;">
+              <label for="studyDiaryReviewFeedback">复评存档（选填）</label>
+              <textarea id="studyDiaryReviewFeedback" class="input-ctrl study-textarea" rows="3" placeholder="粘贴二轮鼓励反馈"></textarea>
+            </div>
+            <div class="study-action-row" style="margin-top:14px;">
+              <button type="button" class="btn-primary" id="btnStudySaveDiary">存入日记成长册</button>
+            </div>
+          </article>
+        </div>
+
+        <article class="card" style="margin-top:20px;">
+          <div class="study-step-head">
+            <h2 class="study-card-title" style="margin:0;">日记成长册</h2>
+            <span class="sgs-chip-meta" id="studyDiaryArchiveCount">共 0 篇</span>
+          </div>
+          <div class="study-archive-grid" id="studyDiaryArchiveList" style="margin-top:14px;"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== 视图 3：统计看板 ==================== -->
     <section id="view-stats" class="view-section">
       <div id="statsLockPane" class="lock-card" style="display:none;">
         <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
@@ -378,7 +652,7 @@
                   <div class="member-avatar avatar-kimi">K</div>
                   <div>
                     <div class="member-name">Kimi</div>
-                    <div class="member-desc">跳绳速度、运动项目、英语及每日数学统计</div>
+                    <div class="member-desc">跳绳速度、运动单独统计；英语、数学、独角兽写作三科全齐计入全勤</div>
                   </div>
                 </div>
                 <div class="zone-actions">
@@ -393,7 +667,7 @@
               <div class="kpi-grid-2x2" id="kimiKpiStrip"></div>
 
               <div class="freq-section-head">
-                <span class="freq-section-title">运动、英语、数学频次分布（12项）</span>
+                <span class="freq-section-title">运动、英语、数学、写作频次分布（16项）</span>
                 <span class="freq-section-tip">点击单项直查对应记录</span>
               </div>
               <div class="freq-grid-2col" id="kimiFreqGrid"></div>
@@ -452,7 +726,7 @@
           <ol class="guide-list">
             <li>打开 <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">GitHub Fine-grained Token 创建页</a>，名称随意填（如 <code>family-checkin</code>）；</li>
             <li><strong>Repository access</strong> 勾选 <code>Only select repositories</code>，仅选中 <code>Alastair06/family-checkin-data</code>；</li>
-            <li>展开 <strong>Permissions ➔ Repository permissions</strong>，将 <code>Contents</code> 设为 <code>Read and write</code>，其余保持 No access；</li>
+            <li>展开 <strong>Permissions → Repository permissions</strong>，将 <code>Contents</code> 设为 <code>Read and write</code>，其余保持 No access；</li>
             <li>生成后粘贴到下方输入框点击「保存并测试连接」，一次配置长期有效。</li>
           </ol>
         </div>
@@ -499,6 +773,142 @@
 
   </main>
 
+  <!-- 三国杀 50 武将册弹窗 -->
+  <div class="modal-backdrop" id="generalsModal" role="dialog" aria-modal="true" aria-labelledby="generalsModalTitle">
+    <div class="modal-panel modal-panel-wide">
+      <div class="modal-head">
+        <div>
+          <h2 id="generalsModalTitle" class="modal-title">三国杀武将册</h2>
+          <p class="modal-subtitle" id="generalsProgressText">英语、数学、独角兽写作 3 项全齐解锁 1 位（每天上限 1 位）</p>
+        </div>
+        <button type="button" class="btn-icon" id="btnCloseGenerals" aria-label="关闭武将册">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div id="generalsListView">
+          <div class="filter-chips" id="generalsFactionFilters">
+            <button type="button" class="filter-chip active" data-faction="全部">全部</button>
+            <button type="button" class="filter-chip" data-faction="已解锁">已解锁</button>
+            <button type="button" class="filter-chip" data-faction="魏">魏</button>
+            <button type="button" class="filter-chip" data-faction="蜀">蜀</button>
+            <button type="button" class="filter-chip" data-faction="吴">吴</button>
+            <button type="button" class="filter-chip" data-faction="群">群</button>
+            <button type="button" class="filter-chip" data-faction="神">神</button>
+          </div>
+          <div class="sgs-generals-grid" id="generalsGrid"></div>
+        </div>
+        <div id="generalDetailView" style="display:none;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 字词本及随堂自测弹窗 -->
+  <div class="modal-backdrop" id="wordquizModal" role="dialog" aria-modal="true" aria-labelledby="wordquizModalTitle">
+    <div class="modal-panel modal-panel-wide">
+      <div class="modal-head">
+        <div>
+          <h2 id="wordquizModalTitle" class="modal-title">字词本</h2>
+          <p class="modal-subtitle">长期记录易错字词，搭配随堂小测反复巩固</p>
+        </div>
+        <button type="button" class="btn-icon" id="btnCloseWordQuiz" aria-label="关闭字词本">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="study-subseg-row">
+          <button type="button" class="filter-chip active" data-wq-sub="wordbook">错字本</button>
+          <button type="button" class="filter-chip" data-wq-sub="quiz">随堂小测（36题）</button>
+        </div>
+
+        <div id="studyWqWordbook">
+          <div class="study-wordbook-form">
+            <div class="study-word-form-row">
+              <input id="inputStudyWrongWord" type="text" class="input-ctrl" placeholder="误写字（如：拔涉）" />
+              <input id="inputStudyCorrectWord" type="text" class="input-ctrl" placeholder="正字（如：跋涉）" />
+            </div>
+            <div class="study-word-form-row">
+              <input id="inputStudyWordNote" type="text" class="input-ctrl" placeholder="记忆小口诀（选填）" />
+              <button type="button" class="btn-primary study-sm-btn" id="btnAddWordbook">加入错字本</button>
+            </div>
+          </div>
+          <div class="study-sentences-duo" id="studyWordbookGrid" style="margin-top:16px;"></div>
+        </div>
+
+        <div id="studyWqQuiz" style="display:none;">
+          <div class="filter-chips">
+            <button type="button" class="filter-chip active" data-quiz-cat="全部混合">全部混合</button>
+            <button type="button" class="filter-chip" data-quiz-cat="的/地/得">的/地/得</button>
+            <button type="button" class="filter-chip" data-quiz-cat="易错字">易错字</button>
+            <button type="button" class="filter-chip" data-quiz-cat="校园防身">校园防身</button>
+          </div>
+          <div id="studyQuizPlayArea" class="card" style="margin-top:12px;">
+            <div class="study-quiz-track"><div class="study-quiz-fill" id="studyQuizProgressFill"></div></div>
+            <div class="study-muted-note" id="studyQuizStepLabel" style="margin:10px 0 8px;">第 1 / 5 题</div>
+            <div class="study-card-title" id="studyQuizQuestion"></div>
+            <div class="study-quiz-options" id="studyQuizOptions"></div>
+            <div class="study-prompt-box" id="studyQuizExplain" style="display:none; margin-top:12px;"></div>
+            <div class="study-action-row" style="margin-top:14px;">
+              <button type="button" class="btn-primary study-sm-btn" id="btnQuizNext" style="display:none;">下一题</button>
+            </div>
+          </div>
+          <div id="studyQuizSummaryArea" class="study-empty-box" style="display:none; margin-top:12px;">
+            <div class="study-empty-title" id="studyQuizRoundScore">本轮完成</div>
+            <div class="study-action-row" style="justify-content:center; margin-top:10px;">
+              <button type="button" class="btn-primary study-sm-btn" id="btnQuizRestart">再来一轮</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 收录课外好句弹窗 -->
+  <div class="modal-backdrop" id="addSentenceModal" role="dialog" aria-modal="true" aria-labelledby="addSentenceTitle">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <h2 id="addSentenceTitle" class="modal-title">收录课外好句</h2>
+        <button type="button" class="btn-icon" id="btnCloseAddSentence" aria-label="关闭弹窗">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="field"><label for="custSentenceTitle">小标题</label><input id="custSentenceTitle" type="text" class="input-ctrl" placeholder="例如：落叶像金色蝴蝶" /></div>
+        <div class="field" style="margin-top:12px;"><label for="custSentenceText">好句正文</label><textarea id="custSentenceText" class="input-ctrl study-textarea" rows="3" placeholder="输入摘录的精彩句子"></textarea></div>
+        <div class="form-grid" style="margin-top:12px;">
+          <div class="field"><label for="custSentenceScene">场景</label>
+            <select id="custSentenceScene" class="input-ctrl">
+              <option value="写心情情绪">心情情绪</option>
+              <option value="写妈妈与亲人">妈妈亲人</option>
+              <option value="写风景四季">风景四季</option>
+              <option value="写动物植物">动物植物</option>
+              <option value="写美食与趣事">美食趣事</option>
+              <option value="写校园与学习">校园学习</option>
+              <option value="万能惊艳开头">惊艳开头</option>
+              <option value="满分哲理结尾">哲理结尾</option>
+            </select>
+          </div>
+          <div class="field"><label for="custSentenceGrade">年级</label>
+            <select id="custSentenceGrade" class="input-ctrl">
+              <option value="通用百搭">通用百搭</option>
+              <option value="一二年级推荐">一二年级推荐</option>
+              <option value="三四年级推荐">三四年级推荐</option>
+            </select>
+          </div>
+        </div>
+        <div class="field" style="margin-top:12px;"><label for="custSentenceMask">挖空关键词（逗号分隔，选填）</label><input id="custSentenceMask" type="text" class="input-ctrl" placeholder="如：金色,蝴蝶" /></div>
+        <div class="field" style="margin-top:12px;"><label for="custSentenceComment">点拨笔记（选填）</label><input id="custSentenceComment" type="text" class="input-ctrl" placeholder="这句话哪里写得好？" /></div>
+        <div class="study-action-row" style="margin-top:16px;">
+          <button type="button" class="btn-primary" id="btnSubmitCustomSentence">保存好句</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./data/methods.js"></script>
+  <script src="./data/golden_sentences.js"></script>
+  <script src="./data/interactive_packs.js"></script>
+  <script src="./data/sgs_generals.js"></script>
   <script type="module" src="./js/app.js"></script>
 </body>
 </html>
