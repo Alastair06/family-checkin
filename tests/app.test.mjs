@@ -56,6 +56,13 @@ import {
   runLocalDiaryCheck
 } from "../js/study.js";
 
+import {
+  PORTRAITS_DIR,
+  getPortraitMimeType,
+  matchPortraitEntries,
+  base64ToBlob
+} from "../js/portraits.js";
+
 test("utils: local timezone date formatting and shifting without UTC drift", () => {
   const localMidnight = new Date(2026, 10, 29, 0, 15, 0);
   assert.equal(formatLocalDate(localMidnight), "2026-11-29");
@@ -531,4 +538,94 @@ test("study: normalize, merge union, Sanguosha offer/milestone/daily-cap, prompt
   assert.equal(diag.ok, true);
   assert.ok(diag.praises.length >= 1);
   assert.ok(diag.magics.some(m => m.includes("绕一绕")));
+});
+
+test("github-api: listDirectory (200 & 404), loadBlobBase64, and saveBinaryFileBase64", async () => {
+  const mockJsonResp = (status, body) => ({
+    status,
+    ok: status >= 200 && status < 300,
+    async json() { return body; }
+  });
+  let lastPut = null;
+  const client = new GitHubDataClient({
+    owner: "Alastair06",
+    repo: "family-checkin-data",
+    branch: "main",
+    folder: "data",
+    token: "mock_token"
+  }, async (url, opts) => {
+    if (url.includes("/contents/unicorn-study/empty")) {
+      return mockJsonResp(404, { message: "Not Found" });
+    }
+    if (url.includes("/contents/unicorn-study/portraits") && (!opts.method || opts.method === "GET")) {
+      return mockJsonResp(200, [
+        { type: "file", name: "sgs_01.jpg", path: "unicorn-study/portraits/sgs_01.jpg", sha: "sha_1", size: 1024 },
+        { type: "dir", name: "backup", path: "unicorn-study/portraits/backup", sha: "sha_dir", size: 0 }
+      ]);
+    }
+    if (url.includes("/git/blobs/sha_1")) {
+      return mockJsonResp(200, { content: "YWJj\n", encoding: "base64", size: 3 });
+    }
+    if (url.includes("/contents/unicorn-study/portraits/sgs_01.jpg") && opts.method === "PUT") {
+      lastPut = JSON.parse(opts.body);
+      return mockJsonResp(200, { content: { sha: "sha_new" } });
+    }
+    return mockJsonResp(500, {});
+  });
+
+  const empty = await client.listDirectory("unicorn-study/empty");
+  assert.deepEqual(empty, []);
+
+  const list = await client.listDirectory(PORTRAITS_DIR);
+  assert.equal(list.length, 1);
+  assert.equal(list[0].name, "sgs_01.jpg");
+
+  const blobRes = await client.loadBlobBase64("sha_1");
+  assert.equal(blobRes.encoding, "base64");
+  assert.equal(blobRes.size, 3);
+
+  const saved = await client.saveBinaryFileBase64("unicorn-study/portraits/sgs_01.jpg", "YWJj", "sha_1", "upload");
+  assert.equal(saved.sha, "sha_new");
+  assert.equal(lastPut.sha, "sha_1");
+  assert.equal(lastPut.content, "YWJj");
+});
+
+test("portraits: getPortraitMimeType, matchPortraitEntries priority, and base64ToBlob", () => {
+  assert.equal(getPortraitMimeType("sgs_01.JPG"), "image/jpeg");
+  assert.equal(getPortraitMimeType("曹操.jpeg"), "image/jpeg");
+  assert.equal(getPortraitMimeType("神关羽.png"), "image/png");
+  assert.equal(getPortraitMimeType("zhaoyun.webp"), "image/webp");
+  assert.equal(getPortraitMimeType("notes.txt"), null);
+  assert.equal(getPortraitMimeType(".gitkeep"), null);
+
+  const generals = [
+    { id: "sgs_01", order: 1, name: "曹操" },
+    { id: "sgs_02", order: 2, name: "司马懿" },
+    { id: "sgs_03", order: 3, name: "夏侯惇" },
+    { id: "sgs_god_10", order: 101, name: "神关羽" }
+  ];
+  const files = [
+    { name: "曹操.png", path: "unicorn-study/portraits/曹操.png", sha: "sha_name" },
+    { name: "sgs_01.jpg", path: "unicorn-study/portraits/sgs_01.jpg", sha: "sha_id" },
+    { name: "02_司马懿.webp", path: "unicorn-study/portraits/02_司马懿.webp", sha: "sha_prefix" },
+    { name: "神关羽.JPG", path: "unicorn-study/portraits/神关羽.JPG", sha: "sha_god" },
+    { name: "README.md", path: "unicorn-study/portraits/README.md", sha: "sha_md" },
+    { name: "不存在武将.png", path: "unicorn-study/portraits/不存在武将.png", sha: "sha_x" }
+  ];
+
+  const matched = matchPortraitEntries(files, generals);
+  assert.equal(matched.size, 3);
+  // id match takes priority over Chinese name match
+  assert.equal(matched.get("sgs_01").sha, "sha_id");
+  assert.equal(matched.get("sgs_01").mime, "image/jpeg");
+  // prefix + name match
+  assert.equal(matched.get("sgs_02").sha, "sha_prefix");
+  assert.equal(matched.get("sgs_02").mime, "image/webp");
+  // exact Chinese name match
+  assert.equal(matched.get("sgs_god_10").sha, "sha_god");
+  assert.equal(matched.has("sgs_03"), false);
+
+  const blob = base64ToBlob("YWJj", "image/jpeg");
+  assert.equal(blob.size, 3);
+  assert.equal(blob.type, "image/jpeg");
 });
