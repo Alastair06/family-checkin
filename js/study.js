@@ -1389,7 +1389,7 @@ export function createStudyController(hooks) {
             <span class="sgs-order-tag">${orderTag} · 待解锁</span>
           </div>
           <div class="sgs-card-name">「${escapeHtml(g.title)}」</div>
-          <div class="sgs-card-sub">${g.isGod ? `累计解锁第 ${g.milestoneAt} 位时降临` : "三科全齐后有机会翻牌解锁"}</div>
+          ${g.isGod ? `<div class="sgs-card-sub">累计解锁第 ${g.milestoneAt} 位时降临</div>` : ""}
         </button>`;
     }).join("");
 
