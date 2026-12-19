@@ -232,4 +232,81 @@ export class GitHubDataClient {
       payload: payloadObj
     };
   }
+
+  /**
+   * 列出私有仓库指定目录下的文件清单（单次请求，404 返回空数组）。
+   * @param {string} dirPath
+   * @returns {Promise<Array<{name: string, path: string, sha: string, size: number}>>}
+   */
+  async listDirectory(dirPath) {
+    const { owner, repo, branch } = this.config;
+    const cleanDir = String(dirPath || "").trim().replace(/^\/+|\/+$/g, "");
+    const encodedDir = cleanDir ? cleanDir.split("/").map(encodeURIComponent).join("/") : "";
+    const url = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${encodedDir}?ref=${encodeURIComponent(branch)}`;
+
+    try {
+      const data = await this._request(url);
+      if (!Array.isArray(data)) return [];
+      return data
+        .filter(item => item && item.type === "file" && item.name && item.sha)
+        .map(item => ({
+          name: String(item.name),
+          path: String(item.path || `${cleanDir}/${item.name}`),
+          sha: String(item.sha),
+          size: Number(item.size) || 0
+        }));
+    } catch (err) {
+      if (err instanceof GitHubApiError && err.code === "NOT_FOUND") {
+        return [];
+      }
+      throw err;
+    }
+  }
+
+  /**
+   * 通过 Git Blobs API 拉取文件 base64 内容（支持大于 1 MB 的图片二进制）。
+   * @param {string} sha
+   * @returns {Promise<{content: string, encoding: string, size: number}>}
+   */
+  async loadBlobBase64(sha) {
+    const { owner, repo } = this.config;
+    const url = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/git/blobs/${encodeURIComponent(sha)}`;
+    const data = await this._request(url);
+    return {
+      content: String((data && data.content) || ""),
+      encoding: String((data && data.encoding) || "base64"),
+      size: Number(data && data.size) || 0
+    };
+  }
+
+  /**
+   * 上传或替换私有仓库中的二进制文件（传入已编码 base64 字符串）。
+   * @param {string} filePath
+   * @param {string} base64Content
+   * @param {string|null} sha
+   * @param {string} commitMsg
+   * @returns {Promise<{sha: string|null, path: string}>}
+   */
+  async saveBinaryFileBase64(filePath, base64Content, sha, commitMsg) {
+    const { owner, repo, branch } = this.config;
+    const cleanPath = String(filePath || "").trim().replace(/^\/+|\/+$/g, "");
+    const encodedPath = cleanPath.split("/").map(encodeURIComponent).join("/");
+    const url = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${encodedPath}`;
+    const body = {
+      message: commitMsg || `portraits: update ${cleanPath}`,
+      content: String(base64Content || "").replace(/\s+/g, ""),
+      branch
+    };
+    if (sha) {
+      body.sha = sha;
+    }
+    const res = await this._request(url, {
+      method: "PUT",
+      body: JSON.stringify(body)
+    });
+    return {
+      sha: res && res.content ? res.content.sha : null,
+      path: cleanPath
+    };
+  }
 }

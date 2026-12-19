@@ -3,6 +3,7 @@
  * 与家庭每日打卡（data/YYYY.json）通过 k_record_items 双向联动，云端状态存至 unicorn-study/state.json。
  */
 import { getTodayLocalDate, escapeHtml } from "./utils.js";
+import { createPortraitStore, PORTRAITS_DIR } from "./portraits.js";
 import { K_RECORD_ITEMS, isKEngDone, isKWritingAllDone, isKimiAllDone } from "./schema.js";
 
 export const STUDY_STORAGE_KEY = "UNICORN_WRITER_STUDY_DESK_V2";
@@ -17,6 +18,8 @@ const ICON_SOUND_OFF = '<svg width="18" height="18" viewBox="0 0 24 24" fill="no
 const ICON_STAR_FILLED = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>';
 const ICON_STAR_EMPTY = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>';
 const ICON_CHEVRON_RIGHT = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>';
+const ICON_CREST_SHIELD = '<svg class="sgs-crest-svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>';
+const ICON_UPLOAD = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>';
 
 const SCENE_DISPLAY_LABELS = {
   "写心情情绪": "心情情绪",
@@ -623,6 +626,7 @@ export function createStudyController(hooks) {
   const quizzes = Array.isArray(interactivePacks.quizzes) ? interactivePacks.quizzes : [];
   const sgsGenerals = Array.isArray(rawData.sgsGenerals) ? rawData.sgsGenerals : [];
   const validGeneralIds = new Set(sgsGenerals.map(g => g.id));
+  const portraitStore = createPortraitStore(hooks.getClient, sgsGenerals);
 
   let syncMeta = loadSyncMeta();
   let appState = loadLocalState();
@@ -991,6 +995,13 @@ export function createStudyController(hooks) {
       saveSyncMeta();
       syncVisualState = "synced";
       updateStudySyncBadge();
+      portraitStore.refreshIndex().then(() => {
+        renderSanguoshaSlots();
+        const gModal = document.getElementById("generalsModal");
+        if (gModal && gModal.classList.contains("active")) {
+          renderGeneralsModalContent();
+        }
+      });
       if (!silent) hooks.showToast("独角兽书房已完成云端同步", "success", 2200);
       return true;
     } catch (err) {
@@ -1036,18 +1047,21 @@ export function createStudyController(hooks) {
           </div>
           <button type="button" class="sgs-link-btn" data-sgs-open-detail="${escapeHtml(unlockedToday.id)}">查看完整档案 ${ICON_CHEVRON_RIGHT}</button>
         </div>
-        <div class="sgs-revealed-box">
-          <div class="sgs-revealed-top">
-            <div class="sgs-revealed-title-wrap">
-              ${getFactionChipHtml(unlockedToday.faction)}
-              <span class="sgs-revealed-name">${escapeHtml(unlockedToday.name)}</span>
-              <span class="sgs-chip-meta">${escapeHtml(unlockedToday.title)}</span>
-              <span class="sgs-chip-meta">${unlockedToday.hp} 体力</span>
+        <div class="sgs-revealed-box sgs-revealed-with-portrait">
+          ${buildPortraitSlotHtml(unlockedToday, "sgs-portrait-sm")}
+          <div class="sgs-revealed-main">
+            <div class="sgs-revealed-top">
+              <div class="sgs-revealed-title-wrap">
+                ${getFactionChipHtml(unlockedToday.faction)}
+                <span class="sgs-revealed-name">${escapeHtml(unlockedToday.name)}</span>
+                <span class="sgs-chip-meta">${escapeHtml(unlockedToday.title)}</span>
+                <span class="sgs-chip-meta">${unlockedToday.hp} 体力</span>
+              </div>
+              <span class="sgs-chip-meta">${escapeHtml(unlockedToday.pack)}</span>
             </div>
-            <span class="sgs-chip-meta">${escapeHtml(unlockedToday.pack)}</span>
+            <div class="sgs-revealed-skills">技能：${skillSummary}</div>
+            ${firstQuote ? `<div class="sgs-revealed-quote">${firstQuote}</div>` : ""}
           </div>
-          <div class="sgs-revealed-skills">技能：${skillSummary}</div>
-          ${firstQuote ? `<div class="sgs-revealed-quote">${firstQuote}</div>` : ""}
         </div>`;
     }
 
@@ -1153,16 +1167,54 @@ export function createStudyController(hooks) {
     });
   }
 
+  function buildPortraitSlotHtml(g, sizeClass) {
+    const factionCls = FACTION_CLASS_MAP[g.faction] || "faction-qun";
+    const stampChar = escapeHtml((g.name || "将").replace(/^神/, "").slice(0, 1) || "将");
+    const isSmall = sizeClass === "sgs-portrait-xs";
+    return `
+      <div class="sgs-portrait-frame ${sizeClass} ${factionCls}" data-portrait-gid="${escapeHtml(g.id)}" data-portrait-alt="${escapeHtml(g.name)}">
+        <div class="sgs-portrait-fallback">
+          ${isSmall ? "" : ICON_CREST_SHIELD}
+          <span class="sgs-portrait-seal">${stampChar}</span>
+          ${isSmall ? "" : `<span class="sgs-portrait-seal-sub">${escapeHtml(g.faction)} · ${escapeHtml(g.title)}</span>`}
+        </div>
+      </div>`;
+  }
+
+  function hydratePortraitSlots(rootEl, unlockedSet) {
+    if (!rootEl || !portraitStore) return;
+    rootEl.querySelectorAll("[data-portrait-gid]").forEach(slot => {
+      const gid = slot.getAttribute("data-portrait-gid");
+      if (!gid || !unlockedSet.has(gid) || !portraitStore.hasPortrait(gid)) return;
+      if (slot.querySelector("img.sgs-portrait-img")) return;
+      const altText = slot.getAttribute("data-portrait-alt") || gid;
+      portraitStore.getPortraitUrl(gid).then(url => {
+        if (!url || !slot.isConnected) return;
+        if (slot.querySelector("img.sgs-portrait-img")) return;
+        const img = document.createElement("img");
+        img.className = "sgs-portrait-img";
+        img.src = url;
+        img.alt = altText;
+        img.loading = "lazy";
+        img.onerror = () => img.remove();
+        slot.appendChild(img);
+      });
+    });
+  }
+
   function renderSanguoshaSlots() {
     const checkinSlot = document.getElementById("checkinSgsSlot");
     const studySlot = document.getElementById("studySgsSlot");
+    const unlockedSet = new Set((appState.sgsProgress && appState.sgsProgress.unlockedIds) || []);
     if (checkinSlot) {
       checkinSlot.innerHTML = buildSgsCardHtml("checkin");
       bindSgsSlotEvents(checkinSlot);
+      hydratePortraitSlots(checkinSlot, unlockedSet);
     }
     if (studySlot) {
       studySlot.innerHTML = buildSgsCardHtml("study");
       bindSgsSlotEvents(studySlot);
+      hydratePortraitSlots(studySlot, unlockedSet);
     }
     updateGeneralsHeaderBadge();
   }
@@ -1224,23 +1276,63 @@ export function createStudyController(hooks) {
             <div class="sgs-skill-desc">${escapeHtml(sk.desc)}</div>
           </div>`).join("");
         const quotesHtml = (g.quotes || []).map(q => `<div>“${escapeHtml(q)}”</div>`).join("");
+        const hasClient = Boolean(hooks.getClient());
+        const hasImg = portraitStore.hasPortrait(g.id);
         detailView.innerHTML = `
           <button type="button" class="btn-secondary" id="btnCloseGeneralDetail">返回武将册</button>
           <div class="sgs-detail-card">
-            <div class="sgs-reward-kicker-row">
-              ${getFactionChipHtml(g.faction)}
-              <span class="sgs-chip-meta">${escapeHtml(g.pack)}</span>
-              <span class="sgs-chip-meta">体力 ${g.hp}</span>
-              ${g.isGod ? `<span class="sgs-chip-meta">第 ${g.milestoneAt} 位里程碑</span>` : ""}
+            <div class="sgs-detail-layout">
+              <div class="sgs-detail-portrait-col">
+                ${buildPortraitSlotHtml(g, "sgs-portrait-lg")}
+                ${hasClient ? `
+                  <label class="btn-secondary sgs-upload-label" for="sgsPortraitFileInput">
+                    ${ICON_UPLOAD}
+                    <span id="sgsUploadBtnText">${hasImg ? "更换立绘" : "上传立绘"}</span>
+                  </label>
+                  <input type="file" id="sgsPortraitFileInput" accept="image/*" style="display:none;" />
+                  <div class="sgs-upload-tip">存至私有库 <code>${PORTRAITS_DIR}/${escapeHtml(g.id)}.jpg</code></div>
+                ` : `<div class="sgs-upload-tip">授权私有库后可上传并同步立绘</div>`}
+              </div>
+              <div class="sgs-detail-info-col">
+                <div class="sgs-reward-kicker-row">
+                  ${getFactionChipHtml(g.faction)}
+                  <span class="sgs-chip-meta">${escapeHtml(g.pack)}</span>
+                  <span class="sgs-chip-meta">体力 ${g.hp}</span>
+                  ${g.isGod ? `<span class="sgs-chip-meta">第 ${g.milestoneAt} 位里程碑</span>` : ""}
+                </div>
+                <div class="sgs-detail-title-row">
+                  <h3 class="sgs-detail-name">${escapeHtml(g.name)}</h3>
+                  <span class="sgs-detail-epithet">${escapeHtml(g.title)}</span>
+                </div>
+                <div class="sgs-skill-list">${skillsHtml}</div>
+                ${quotesHtml ? `<div class="sgs-quote-box">${quotesHtml}</div>` : ""}
+                ${g.history ? `<div class="sgs-history-box"><strong>历史典故：</strong>${escapeHtml(g.history)}</div>` : ""}
+              </div>
             </div>
-            <div class="sgs-detail-title-row">
-              <h3 class="sgs-detail-name">${escapeHtml(g.name)}</h3>
-              <span class="sgs-detail-epithet">${escapeHtml(g.title)}</span>
-            </div>
-            <div class="sgs-skill-list">${skillsHtml}</div>
-            ${quotesHtml ? `<div class="sgs-quote-box">${quotesHtml}</div>` : ""}
-            ${g.history ? `<div class="sgs-history-box"><strong>历史典故：</strong>${escapeHtml(g.history)}</div>` : ""}
           </div>`;
+        hydratePortraitSlots(detailView, unlockedSet);
+        const fileInput = document.getElementById("sgsPortraitFileInput");
+        if (fileInput) {
+          fileInput.addEventListener("change", async (e) => {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            const txtEl = document.getElementById("sgsUploadBtnText");
+            if (txtEl) txtEl.textContent = "压缩上传中...";
+            fileInput.disabled = true;
+            try {
+              await portraitStore.uploadPortrait(g.id, file);
+              hooks.showToast(`已上传「${g.name}」立绘至私有仓库`, "success", 2400);
+              renderGeneralsModalContent();
+              renderSanguoshaSlots();
+            } catch (err) {
+              hooks.showToast((err && err.message) || "上传失败，请重试", "error", 3000);
+              if (txtEl) txtEl.textContent = portraitStore.hasPortrait(g.id) ? "更换立绘" : "上传立绘";
+            } finally {
+              fileInput.disabled = false;
+              fileInput.value = "";
+            }
+          });
+        }
         const backBtn = document.getElementById("btnCloseGeneralDetail");
         if (backBtn) {
           backBtn.addEventListener("click", () => {
@@ -1278,13 +1370,16 @@ export function createStudyController(hooks) {
       if (unlocked) {
         const skillNames = (g.skills || []).map(s => s.name).join(" · ");
         return `
-          <button type="button" class="sgs-general-card" data-general-id="${escapeHtml(g.id)}">
-            <div class="sgs-card-top">
-              ${getFactionChipHtml(g.faction)}
-              <span class="sgs-order-tag">${orderTag}</span>
+          <button type="button" class="sgs-general-card sgs-general-card-unlocked" data-general-id="${escapeHtml(g.id)}">
+            ${buildPortraitSlotHtml(g, "sgs-portrait-xs")}
+            <div class="sgs-card-body">
+              <div class="sgs-card-top">
+                ${getFactionChipHtml(g.faction)}
+                <span class="sgs-order-tag">${orderTag}</span>
+              </div>
+              <div class="sgs-card-name">${escapeHtml(g.name)}</div>
+              <div class="sgs-card-sub">${escapeHtml(g.title)} · ${escapeHtml(skillNames)}</div>
             </div>
-            <div class="sgs-card-name">${escapeHtml(g.name)}</div>
-            <div class="sgs-card-sub">${escapeHtml(g.title)} · ${escapeHtml(skillNames)}</div>
           </button>`;
       }
       return `
@@ -1297,6 +1392,8 @@ export function createStudyController(hooks) {
           <div class="sgs-card-sub">${g.isGod ? `累计解锁第 ${g.milestoneAt} 位时降临` : "三科全齐后有机会翻牌解锁"}</div>
         </button>`;
     }).join("");
+
+    hydratePortraitSlots(grid, unlockedSet);
 
     grid.querySelectorAll("[data-general-id]").forEach(card => {
       card.addEventListener("click", () => {
@@ -2352,6 +2449,17 @@ export function createStudyController(hooks) {
     onAuthChanged: () => {
       syncVisualState = hooks.getClient() ? (syncMeta.dirty ? "warn" : "synced") : "idle";
       updateStudySyncBadge();
+      if (!hooks.getClient()) {
+        portraitStore.clearMemoryUrls();
+      } else {
+        portraitStore.refreshIndex().then(() => {
+          renderSanguoshaSlots();
+          const gModal = document.getElementById("generalsModal");
+          if (gModal && gModal.classList.contains("active")) {
+            renderGeneralsModalContent();
+          }
+        });
+      }
     },
     openGeneralsModal,
     refreshAllViews

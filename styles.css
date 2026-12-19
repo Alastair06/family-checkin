@@ -2700,3 +2700,198 @@ tr.clickable-row:hover {
   border-color: var(--red-fg);
   color: var(--red-fg);
 }
+
+/* ==================== SPEC-008：三国杀武将私有立绘及国风印章降级 ==================== */
+.sgs-revealed-with-portrait {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.sgs-revealed-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.sgs-general-card-unlocked {
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+}
+
+.sgs-card-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sgs-detail-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+@media (min-width: 680px) {
+  .sgs-detail-layout {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 24px;
+  }
+  .sgs-detail-portrait-col {
+    width: 220px;
+    flex-shrink: 0;
+  }
+}
+
+.sgs-detail-portrait-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.sgs-detail-info-col {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sgs-portrait-frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1px solid var(--slate-4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background-color: var(--slate-2);
+}
+
+.sgs-portrait-frame.faction-wei {
+  background-color: #E8F0FE;
+  border-color: #BDD3FB;
+  color: #1A4FA3;
+}
+
+.sgs-portrait-frame.faction-shu {
+  background-color: #FCEAEA;
+  border-color: #F5C2C2;
+  color: #9E2626;
+}
+
+.sgs-portrait-frame.faction-wu {
+  background-color: #E6F4EA;
+  border-color: #B4DEC0;
+  color: #1E6B38;
+}
+
+.sgs-portrait-frame.faction-qun {
+  background-color: #F1F5F9;
+  border-color: #CBD5E1;
+  color: #334155;
+}
+
+.sgs-portrait-frame.faction-god {
+  background-color: #FEF3C7;
+  border-color: #FCD34D;
+  color: #92400E;
+}
+
+.sgs-portrait-xs {
+  width: 48px;
+  height: 64px;
+  border-radius: 10px;
+}
+
+.sgs-portrait-sm {
+  width: 72px;
+  height: 96px;
+  border-radius: 12px;
+}
+
+.sgs-portrait-lg {
+  width: 220px;
+  aspect-ratio: 3 / 4;
+  border-radius: 14px;
+}
+
+.sgs-portrait-fallback {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px;
+  text-align: center;
+}
+
+.sgs-crest-svg {
+  opacity: 0.72;
+}
+
+.sgs-portrait-seal {
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.02em;
+}
+
+.sgs-portrait-sm .sgs-portrait-seal {
+  font-size: 28px;
+}
+
+.sgs-portrait-lg .sgs-portrait-seal {
+  font-size: 64px;
+  padding: 14px 20px;
+  border: 2px solid currentColor;
+  border-radius: 14px;
+}
+
+.sgs-portrait-seal-sub {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+  max-width: 180px;
+}
+
+.sgs-portrait-sm .sgs-portrait-seal-sub {
+  display: none;
+}
+
+.sgs-portrait-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
+
+.sgs-upload-label {
+  width: 100%;
+  max-width: 220px;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.sgs-upload-tip {
+  font-size: 13px;
+  color: var(--slate-9);
+  text-align: center;
+  line-height: 1.45;
+  max-width: 220px;
+  word-break: break-word;
+}
+
+.sgs-upload-tip code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 13px;
+  color: var(--blue-11);
+}
