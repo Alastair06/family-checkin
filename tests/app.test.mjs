@@ -15,6 +15,7 @@ import {
   L_EXERCISES,
   K_SPORTS,
   K_ENG_ITEMS,
+  K_RECORD_ITEMS,
   DEFAULT_ROPE_RATE,
   DEFAULT_L_SITUP_COUNT,
   DEFAULT_K_SITUP_COUNT,
@@ -25,6 +26,8 @@ import {
   isLSportDone,
   isKSportDone,
   isKEngDone,
+  isKRecordDone,
+  isKWritingAllDone,
   isDadAllDone,
   isKimiAllDone,
   buildYearPayload
@@ -41,6 +44,17 @@ import {
   GitHubApiError,
   GitHubDataClient
 } from "../js/github-api.js";
+
+import {
+  createDefaultStudyState,
+  normalizeStudyState,
+  mergeStudyStates,
+  getPendingMilestoneGod,
+  getNextSgsOffer,
+  claimSgsGeneral,
+  buildDiaryCoachPrompt,
+  runLocalDiaryCheck
+} from "../js/study.js";
 
 test("utils: local timezone date formatting and shifting without UTC drift", () => {
   const localMidnight = new Date(2026, 10, 29, 0, 15, 0);
@@ -74,6 +88,7 @@ test("schema: defaults, normalizeRecord edge rules, legacy migration, and cloneR
   assert.equal(L_EXERCISES.length, 7);
   assert.deepEqual(K_SPORTS, ["打羽毛球", "打篮球", "跑步", "骑车", "仰卧触肘"]);
   assert.deepEqual(K_ENG_ITEMS, ["背单词", "做练习", "背课文"]);
+  assert.deepEqual(K_RECORD_ITEMS, ["看独角兽公众号", "看心法", "抄金句"]);
   assert.equal(DEFAULT_ROPE_RATE, 150);
   assert.equal(DEFAULT_L_SITUP_COUNT, 46);
   assert.equal(DEFAULT_K_SITUP_COUNT, 50);
@@ -155,20 +170,47 @@ test("schema: derived completion flags and buildYearPayload sorting", () => {
   assert.equal(isRopeValid(recKimiRopeZero, "k_rope_done", "k_rope_rate"), false);
   assert.equal(isKSportDone(recKimiRopeZero), false);
   assert.equal(isKEngDone(recKimiRopeZero), true);
+  assert.equal(isKWritingAllDone(recKimiRopeZero), false);
   assert.equal(isKimiAllDone(recKimiRopeZero), false);
 
-  const recKimiSitup = normalizeRecord({ k_situp: true, k_situp_count: 50, k_eng_items: ["背单词"], k_math: true }, "2026-11-29");
-  assert.equal(isKSportDone(recKimiSitup), true);
-  assert.equal(isKimiAllDone(recKimiSitup), true);
+  // 新口径：运动未做但英语 + 数学 + 独角兽写作 3 项全齐，依然算三科学习全勤
+  const recKimiStudyFullNoSport = normalizeRecord({
+    k_eng_items: ["背单词"],
+    k_math: true,
+    k_record_items: ["看独角兽公众号", "看心法", "抄金句"]
+  }, "2026-11-29");
+  assert.equal(isKSportDone(recKimiStudyFullNoSport), false);
+  assert.equal(isKRecordDone(recKimiStudyFullNoSport), true);
+  assert.equal(isKWritingAllDone(recKimiStudyFullNoSport), true);
+  assert.equal(isKimiAllDone(recKimiStudyFullNoSport), true);
+
+  // 缺一项写作（只做 2/3）不算全勤
+  const recKimiWritingPartial = normalizeRecord({
+    k_rope_done: true,
+    k_rope_rate: 155,
+    k_eng_items: ["做练习"],
+    k_math: true,
+    k_record_items: ["看独角兽公众号", "抄金句"]
+  }, "2026-11-29");
+  assert.equal(isKRecordDone(recKimiWritingPartial), true);
+  assert.equal(isKWritingAllDone(recKimiWritingPartial), false);
+  assert.equal(isKimiAllDone(recKimiWritingPartial), false);
 
   const recKimiPartial = normalizeRecord({ k_sports: ["仰卧触肘"], k_eng_items: [], k_math: true }, "2026-11-29");
   assert.equal(isKSportDone(recKimiPartial), true);
   assert.equal(isKEngDone(recKimiPartial), false);
   assert.equal(isKimiAllDone(recKimiPartial), false);
 
-  const recKimiFull = normalizeRecord({ k_rope_done: true, k_rope_rate: 155, k_eng_items: ["做练习"], k_math: true }, "2026-11-29");
+  const recKimiFull = normalizeRecord({
+    k_rope_done: true,
+    k_rope_rate: 155,
+    k_eng_items: ["做练习"],
+    k_math: true,
+    k_record_items: ["看独角兽公众号", "看心法", "抄金句"]
+  }, "2026-11-29");
   assert.equal(isKSportDone(recKimiFull), true);
   assert.equal(isKEngDone(recKimiFull), true);
+  assert.equal(isKWritingAllDone(recKimiFull), true);
   assert.equal(isKimiAllDone(recKimiFull), true);
 
   const payload = buildYearPayload(2026, {
@@ -191,7 +233,8 @@ test("stats: calcStreak, computeDadStats, computeKimiStats, and filterDetailList
   }, "2026-11-28");
   const r29 = normalizeRecord({
     l_rope_done: true, l_rope_rate: 170, l_eng: true,
-    k_rope_done: true, k_rope_rate: 160, k_sports: [], k_eng_items: ["背单词"], k_math: true
+    k_rope_done: true, k_rope_rate: 160, k_sports: [], k_eng_items: ["背单词"], k_math: true,
+    k_record_items: ["看独角兽公众号", "看心法", "抄金句"]
   }, "2026-11-29");
   const r25 = normalizeRecord({ l_plank: true }, "2026-11-25");
 
@@ -229,17 +272,20 @@ test("stats: calcStreak, computeDadStats, computeKimiStats, and filterDetailList
   assert.equal(kimiStats.maxRopeRate, 160);
   assert.equal(kimiStats.engDays, 3);
   assert.equal(kimiStats.mathDays, 2);
-  assert.equal(kimiStats.fullDays, 2);
+  assert.equal(kimiStats.recordDays, 2);
+  assert.equal(kimiStats.writingDoneDays, 1);
+  assert.equal(kimiStats.fullDays, 1);
   assert.equal(kimiStats.streak, 3);
-  assert.equal(kimiStats.freqItems.length, 15);
+  assert.equal(kimiStats.freqItems.length, 16);
   assert.equal(kimiStats.freqItems[0].filterKey, "k_rope");
   assert.equal(kimiStats.freqItems[1].filterKey, "k_situp");
   assert.equal(kimiStats.freqItems[6].label, "仰卧触肘");
   assert.equal(kimiStats.freqItems[8].label, "背单词");
   assert.equal(kimiStats.freqItems[11].label, "每日数学");
-  assert.equal(kimiStats.freqItems[12].label, "每日记录");
+  assert.equal(kimiStats.freqItems[12].label, "独角兽写作");
   assert.equal(kimiStats.freqItems[13].label, "看独角兽公众号");
-  assert.equal(kimiStats.freqItems[14].label, "抄金句");
+  assert.equal(kimiStats.freqItems[14].label, "看心法");
+  assert.equal(kimiStats.freqItems[15].label, "抄金句");
 
   assert.equal(filterDetailList(list, "dad", "l_rope").length, 2);
   assert.equal(filterDetailList(list, "dad", "l_situp").length, 1);
@@ -255,9 +301,10 @@ test("stats: calcStreak, computeDadStats, computeKimiStats, and filterDetailList
   assert.equal(filterDetailList(list, "kimi", "k_eng_item:做练习").length, 1);
   assert.equal(filterDetailList(list, "kimi", "k_eng_item:背课文").length, 1);
   assert.equal(filterDetailList(list, "kimi", "k_math").length, 2);
-  assert.equal(filterDetailList(list, "kimi", "k_record").length, 1);
-  assert.equal(filterDetailList(list, "kimi", "k_record_item:看独角兽公众号").length, 1);
-  assert.equal(filterDetailList(list, "kimi", "k_record_item:抄金句").length, 1);
+  assert.equal(filterDetailList(list, "kimi", "k_record").length, 2);
+  assert.equal(filterDetailList(list, "kimi", "k_record_item:看独角兽公众号").length, 2);
+  assert.equal(filterDetailList(list, "kimi", "k_record_item:看心法").length, 1);
+  assert.equal(filterDetailList(list, "kimi", "k_record_item:抄金句").length, 2);
   assert.equal(filterDetailList(list, "kimi", "ALL").length, 3);
 });
 
@@ -354,4 +401,134 @@ test("github-api: testConnection, loadYear (200 & 404), saveYear, 401 AUTH and 4
     () => forbiddenClient.testConnection(),
     err => err instanceof GitHubApiError && err.code === "AUTH" && err.status === 403
   );
+});
+
+test("github-api: loadJsonFile and saveJsonFile support 200, 404, and 409", async () => {
+  const mockJsonResp = (status, body) => ({
+    status,
+    ok: status >= 200 && status < 300,
+    async json() { return body; }
+  });
+
+  let savedBody = null;
+  const client = new GitHubDataClient({
+    owner: "Alastair06",
+    repo: "family-checkin-data",
+    branch: "main",
+    folder: "data",
+    token: "mock_token"
+  }, async (url, opts) => {
+    if (url.includes("missing.json")) return mockJsonResp(404, { message: "Not Found" });
+    if (url.includes("unicorn-study/state.json") && (!opts.method || opts.method === "GET")) {
+      return mockJsonResp(200, {
+        sha: "sha_s1",
+        content: utf8ToBase64(JSON.stringify({ schemaVersion: 2, updatedAt: 100, state: { soundMuted: true } }))
+      });
+    }
+    if (url.includes("unicorn-study/state.json") && opts.method === "PUT") {
+      savedBody = JSON.parse(opts.body);
+      if (savedBody.sha === "stale_sha") return mockJsonResp(409, { message: "conflict" });
+      return mockJsonResp(200, { content: { sha: "sha_s2" } });
+    }
+    return mockJsonResp(500, {});
+  });
+
+  const miss = await client.loadJsonFile("unicorn-study/missing.json");
+  assert.equal(miss.missing, true);
+  assert.equal(miss.data, null);
+
+  const loaded = await client.loadJsonFile("unicorn-study/state.json");
+  assert.equal(loaded.missing, false);
+  assert.equal(loaded.sha, "sha_s1");
+  assert.equal(loaded.data.state.soundMuted, true);
+
+  const saved = await client.saveJsonFile("unicorn-study/state.json", { schemaVersion: 2, state: { ok: 1 } }, "sha_s1", "sync");
+  assert.equal(saved.sha, "sha_s2");
+  assert.equal(savedBody.sha, "sha_s1");
+
+  await assert.rejects(
+    () => client.saveJsonFile("unicorn-study/state.json", {}, "stale_sha", "sync"),
+    err => err instanceof GitHubApiError && err.code === "CONFLICT" && err.status === 409
+  );
+});
+
+test("study: normalize, merge union, Sanguosha offer/milestone/daily-cap, prompt and local check", () => {
+  const today = "2026-12-19";
+  const local = normalizeStudyState({
+    wordbook: [{ id: "w1", wrongWord: "拔涉", correctWord: "跋涉", remembered: true }],
+    diaryEntries: [{ id: "d1", date: today, title: "本地日记", originalText: "今天打球很开心", updatedAt: 200 }],
+    sgsProgress: { unlockedIds: ["g1", "g2"], lastUnlockDate: "2026-12-18" }
+  }, null, today);
+  const remote = normalizeStudyState({
+    wordbook: [
+      { id: "w1", wrongWord: "拔涉", correctWord: "跋涉", remembered: false },
+      { id: "w2", wrongWord: "以经", correctWord: "已经", remembered: false }
+    ],
+    diaryEntries: [
+      { id: "d1", date: today, title: "旧日记", originalText: "旧", updatedAt: 100 },
+      { id: "d2", date: "2026-12-18", title: "远端日记", originalText: "远端内容", updatedAt: 150 }
+    ],
+    sgsProgress: { unlockedIds: ["g2", "g3"], lastUnlockDate: "2026-12-17" }
+  }, null, today);
+
+  const merged = mergeStudyStates(local, remote, 200, 150, today);
+  assert.equal(merged.wordbook.length, 2);
+  assert.equal(merged.wordbook.find(w => w.id === "w1").remembered, true);
+  assert.equal(merged.diaryEntries.length, 2);
+  assert.equal(merged.diaryEntries.find(d => d.id === "d1").title, "本地日记");
+  assert.deepEqual(merged.sgsProgress.unlockedIds.sort(), ["g1", "g2", "g3"]);
+
+  // Build synthetic generals pool with 9 regular + 1 god at milestoneAt: 10
+  const pool = [
+    ...Array.from({ length: 12 }, (_, i) => ({
+      id: `r${i + 1}`,
+      order: i + 1,
+      name: `武将${i + 1}`,
+      title: `称号${i + 1}`,
+      faction: ["魏", "蜀", "吴", "群"][i % 4],
+      isGod: false
+    })),
+    { id: "god10", order: 101, name: "神关羽", title: "鬼神再临", faction: "神", isGod: true, milestoneAt: 10 }
+  ];
+
+  const st = createDefaultStudyState(today);
+  const firstOffer = getNextSgsOffer(st, pool, today, () => 0.4);
+  assert.equal(firstOffer.mode, "offer");
+  assert.equal(firstOffer.offerIds.length, 3);
+  assert.equal(firstOffer.changed, true);
+
+  // Repeat call on same day preserves persisted offerIds
+  const repeatOffer = getNextSgsOffer(st, pool, today, () => 0.9);
+  assert.deepEqual(repeatOffer.offerIds, firstOffer.offerIds);
+  assert.equal(repeatOffer.changed, false);
+
+  // Claim 1 general enforces daily limit
+  const claim1 = claimSgsGeneral(st, firstOffer.offerIds[0], pool, today);
+  assert.equal(claim1.ok, true);
+  const claim2 = claimSgsGeneral(st, firstOffer.offerIds[1], pool, today);
+  assert.equal(claim2.ok, false);
+  assert.equal(claim2.reason, "ALREADY_CLAIMED_TODAY");
+  const afterClaim = getNextSgsOffer(st, pool, today);
+  assert.equal(afterClaim.mode, "unlocked");
+  assert.equal(afterClaim.unlockedToday.id, firstOffer.offerIds[0]);
+
+  // 9 unlocked triggers milestone god at #10 on next day
+  st.sgsProgress.unlockedIds = ["r1", "r2", "r3", "r4", "r5", "r6", "r7", "r8", "r9"];
+  st.sgsProgress.lastUnlockDate = "2026-12-18";
+  st.sgsProgress.todayUnlockedId = "";
+  assert.equal(getPendingMilestoneGod(st, pool).id, "god10");
+  assert.equal(getNextSgsOffer(st, pool, today).mode, "god");
+
+  // Prompts & local diary check
+  const p1 = buildDiaryCoachPrompt("今天我和妈妈去买菜，我很开心。", false);
+  assert.match(p1, /绝不代写/);
+  assert.match(p1, /今天我和妈妈去买菜/);
+  const p2 = buildDiaryCoachPrompt("初稿", true, "上次点评", "修改稿");
+  assert.match(p2, /二轮复评/);
+  assert.match(p2, /修改稿/);
+
+  const diag = runLocalDiaryCheck("今天和爸爸打羽毛球，我猛地跳起来扣球，真开心！", []);
+  assert.equal(diag.ok, true);
+  assert.ok(diag.praises.length >= 1);
+  assert.ok(diag.magics.some(m => m.includes("绕一绕")));
 });

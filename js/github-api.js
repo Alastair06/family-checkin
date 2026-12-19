@@ -168,4 +168,68 @@ export class GitHubDataClient {
       payload
     };
   }
+
+  /**
+   * 通用拉取私有仓库内任意 JSON 文件及 sha（如 unicorn-study/state.json）。
+   * 若文件不存在（404），返回 { data: null, sha: null, missing: true }。
+   * @param {string} filePath
+   * @returns {Promise<{data: object|null, sha: string|null, missing: boolean}>}
+   */
+  async loadJsonFile(filePath) {
+    const { owner, repo, branch } = this.config;
+    const cleanPath = String(filePath || "").trim().replace(/^\/+|\/+$/g, "");
+    const encodedPath = cleanPath.split("/").map(encodeURIComponent).join("/");
+    const url = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${encodedPath}?ref=${encodeURIComponent(branch)}`;
+
+    try {
+      const respData = await this._request(url);
+      const rawText = base64ToUtf8(respData.content || "");
+      const parsed = rawText.trim() ? JSON.parse(rawText) : {};
+      return {
+        data: parsed,
+        sha: respData.sha || null,
+        missing: false
+      };
+    } catch (err) {
+      if (err instanceof GitHubApiError && err.code === "NOT_FOUND") {
+        return { data: null, sha: null, missing: true };
+      }
+      throw err;
+    }
+  }
+
+  /**
+   * 通用原子写入私有仓库内任意 JSON 文件（带 sha 乐观锁防并发覆盖）。
+   * @param {string} filePath
+   * @param {object} payloadObj
+   * @param {string|null} sha
+   * @param {string} commitMsg
+   * @returns {Promise<{sha: string|null, payload: object}>}
+   */
+  async saveJsonFile(filePath, payloadObj, sha, commitMsg) {
+    const { owner, repo, branch } = this.config;
+    const cleanPath = String(filePath || "").trim().replace(/^\/+|\/+$/g, "");
+    const encodedPath = cleanPath.split("/").map(encodeURIComponent).join("/");
+    const url = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${encodedPath}`;
+    const jsonText = JSON.stringify(payloadObj, null, 2) + "\n";
+
+    const body = {
+      message: commitMsg || `data: update ${cleanPath}`,
+      content: utf8ToBase64(jsonText),
+      branch
+    };
+    if (sha) {
+      body.sha = sha;
+    }
+
+    const res = await this._request(url, {
+      method: "PUT",
+      body: JSON.stringify(body)
+    });
+
+    return {
+      sha: res && res.content ? res.content.sha : null,
+      payload: payloadObj
+    };
+  }
 }

@@ -1,0 +1,2359 @@
+/**
+ * 独角兽书房核心模块（含今日共学、心法好句库、翻翻卡、日记成长台、字词本及三国杀 50 武将激励）。
+ * 与家庭每日打卡（data/YYYY.json）通过 k_record_items 双向联动，云端状态存至 unicorn-study/state.json。
+ */
+import { getTodayLocalDate, escapeHtml } from "./utils.js";
+import { K_RECORD_ITEMS, isKEngDone, isKWritingAllDone, isKimiAllDone } from "./schema.js";
+
+export const STUDY_STORAGE_KEY = "UNICORN_WRITER_STUDY_DESK_V2";
+export const STUDY_SYNC_META_KEY = "UNICORN_WRITER_SYNC_META_V1";
+export const STUDY_DIARY_DRAFT_KEY = "UNICORN_WRITER_DIARY_DRAFT_V1";
+export const LEGACY_SYNC_CONFIG_KEY = "UNICORN_WRITER_GITHUB_SYNC_V1";
+export const STUDY_REMOTE_PATH = "unicorn-study/state.json";
+
+const CHECK_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
+const ICON_SOUND_ON = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>';
+const ICON_SOUND_OFF = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>';
+const ICON_STAR_FILLED = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>';
+const ICON_STAR_EMPTY = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>';
+const ICON_CHEVRON_RIGHT = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>';
+
+const SCENE_DISPLAY_LABELS = {
+  "写心情情绪": "心情情绪",
+  "写妈妈与亲人": "妈妈亲人",
+  "写风景四季": "风景四季",
+  "写动物植物": "动物植物",
+  "写美食与趣事": "美食趣事",
+  "写校园与学习": "校园学习",
+  "万能惊艳开头": "惊艳开头",
+  "满分哲理结尾": "哲理结尾",
+  "个人摘抄": "个人摘抄"
+};
+
+const FACTION_CLASS_MAP = {
+  "魏": "faction-wei",
+  "蜀": "faction-shu",
+  "吴": "faction-wu",
+  "群": "faction-qun",
+  "神": "faction-god"
+};
+
+const DIARY_REF_POOL = [
+  { keywords: ["开心", "高兴", "乐", "笑", "好玩", "兴奋"], scene: "写开心", text: "“我爸乐坏了，眼珠子都快找不见了！”" },
+  { keywords: ["紧张", "害怕", "怕", "担心", "慌", "心"], scene: "写紧张", text: "“那短短 5 米的路，我像走了 5 个小时一样漫长。”" },
+  { keywords: ["安静", "静", "夜", "睡", "考"], scene: "写安静", text: "“周围安静到可以听见自己心脏扑通扑通的跳动声。”" },
+  { keywords: ["难过", "伤心", "哭", "眼泪", "委屈"], scene: "写伤心", text: "“我一句话也没说，躲在被子里偷偷难过了一晚上。”" },
+  { keywords: ["想", "希望", "愿望", "如果", "以后", "吃"], scene: "写愿望童趣结尾", text: "“如果有一天我是校长，我一定让大家吃鸡块吃到饱！”" },
+  { keywords: ["上课", "下课", "老师", "同学", "学校", "铃"], scene: "写上下课对比", text: "“第一声上课哨响是恶魔的坏笑，第二声下课哨响则是天使的拥抱。”" },
+  { keywords: ["走", "离开", "想念", "回家", "一个人", "门"], scene: "写思念离别", text: "“我甚至不愿意去想，惆怅地走出大门，院子里的那些作物绿得依旧，可我是一个人，身后少了一个熟悉的身影。”" },
+  { keywords: ["游乐", "公园", "风景", "去过", "地方", "玩"], scene: "写对比开头", text: "“我去过很多游乐园，去过迪士尼，也去过环球影城，但是没有一个地方像独角兽游乐园这样让我牵肠挂肚……”" }
+];
+
+function getSceneLabel(scene) {
+  return SCENE_DISPLAY_LABELS[scene] || scene || "素材";
+}
+
+function escapeRegExp(str) {
+  return String(str).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+function getDefaultWordbook(todayStr) {
+  const date = todayStr || getTodayLocalDate();
+  return [
+    { id: "w1", wrongWord: "拔涉", correctWord: "跋涉", note: "长途跋涉是用脚走，所以是足字旁。", remembered: false, date },
+    { id: "w2", wrongWord: "迫不急待", correctWord: "迫不及待", note: "及是“赶得上”的意思，不是着急的急。", remembered: false, date }
+  ];
+}
+
+function createEmptyDailyStudy(dateStr) {
+  return {
+    date: dateStr || getTodayLocalDate(),
+    methodId: "",
+    sentenceIds: [],
+    promptText: "",
+    methodDone: false,
+    sentenceDoneIds: [],
+    diaryDone: false,
+    reviewedMethodIds: []
+  };
+}
+
+function createEmptySgsProgress() {
+  return {
+    unlockedIds: [],
+    lastUnlockDate: "",
+    todayOfferDate: "",
+    todayOfferIds: [],
+    todayUnlockedId: ""
+  };
+}
+
+/**
+ * 构造独角兽书房默认状态对象（兼容 UNICORN_WRITER_STUDY_DESK_V2）。
+ * @param {string} [todayStr]
+ * @returns {object}
+ */
+export function createDefaultStudyState(todayStr) {
+  const today = todayStr || getTodayLocalDate();
+  return {
+    soundMuted: false,
+    customSentences: [],
+    sentenceStatus: {},
+    wordbook: getDefaultWordbook(today),
+    dailyStudy: createEmptyDailyStudy(today),
+    diaryEntries: [],
+    sgsProgress: createEmptySgsProgress(),
+    lastActiveDate: today,
+    checkinHistory: []
+  };
+}
+
+function normalizeDiaryEntry(entry, todayStr) {
+  if (!entry || typeof entry !== "object") return null;
+  const date = typeof entry.date === "string" && entry.date ? entry.date : (todayStr || getTodayLocalDate());
+  const id = entry.id ? String(entry.id) : `diary_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+  return {
+    id,
+    date,
+    title: String(entry.title || `${date} 晚间日记`),
+    originalText: String(entry.originalText || ""),
+    feedback: String(entry.feedback || ""),
+    revisedText: String(entry.revisedText || ""),
+    reviewFeedback: String(entry.reviewFeedback || ""),
+    updatedAt: Number(entry.updatedAt) || Date.now()
+  };
+}
+
+/**
+ * 规范化并兼容迁移书房状态。
+ * @param {object} raw
+ * @param {string[]|Set<string>} [validGeneralIds]
+ * @param {string} [todayStr]
+ * @returns {object}
+ */
+export function normalizeStudyState(raw, validGeneralIds = null, todayStr = null) {
+  const today = todayStr || getTodayLocalDate();
+  const base = createDefaultStudyState(today);
+  const src = raw && typeof raw === "object" ? raw : {};
+
+  const state = Object.assign({}, base, src);
+  state.soundMuted = Boolean(src.soundMuted);
+  state.customSentences = Array.isArray(src.customSentences) ? src.customSentences : [];
+  state.sentenceStatus = src.sentenceStatus && typeof src.sentenceStatus === "object" ? Object.assign({}, src.sentenceStatus) : {};
+  state.wordbook = Array.isArray(src.wordbook) ? src.wordbook : getDefaultWordbook(today);
+  state.checkinHistory = Array.isArray(src.checkinHistory) ? src.checkinHistory : [];
+  state.lastActiveDate = today;
+
+  state.diaryEntries = (Array.isArray(src.diaryEntries) ? src.diaryEntries : [])
+    .map(e => normalizeDiaryEntry(e, today))
+    .filter(Boolean)
+    .sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+
+  const oldDaily = src.dailyStudy && typeof src.dailyStudy === "object" ? src.dailyStudy : {};
+  const reviewedSet = new Set(Array.isArray(oldDaily.reviewedMethodIds) ? oldDaily.reviewedMethodIds : []);
+  const sameDay = oldDaily.date === today;
+  state.dailyStudy = {
+    date: today,
+    methodId: sameDay && typeof oldDaily.methodId === "string" ? oldDaily.methodId : "",
+    sentenceIds: sameDay && Array.isArray(oldDaily.sentenceIds) ? oldDaily.sentenceIds.filter(Boolean) : [],
+    promptText: sameDay && typeof oldDaily.promptText === "string" ? oldDaily.promptText : "",
+    methodDone: sameDay ? Boolean(oldDaily.methodDone) : false,
+    sentenceDoneIds: sameDay && Array.isArray(oldDaily.sentenceDoneIds) ? oldDaily.sentenceDoneIds.filter(Boolean) : [],
+    diaryDone: sameDay ? Boolean(oldDaily.diaryDone) : false,
+    reviewedMethodIds: Array.from(reviewedSet)
+  };
+
+  if (src.dailyCheckins && src.dailyCheckins.date === today && src.dailyCheckins.items) {
+    if (src.dailyCheckins.items.reviewMethod) state.dailyStudy.methodDone = true;
+    if (src.dailyCheckins.items.writingPractice && state.diaryEntries.some(e => e.date === today)) {
+      state.dailyStudy.diaryDone = true;
+    }
+  }
+
+  const validSet = validGeneralIds instanceof Set
+    ? validGeneralIds
+    : (Array.isArray(validGeneralIds) && validGeneralIds.length > 0 ? new Set(validGeneralIds) : null);
+  const oldSgs = src.sgsProgress && typeof src.sgsProgress === "object" ? src.sgsProgress : {};
+  const unlockedIds = Array.from(new Set(
+    (Array.isArray(oldSgs.unlockedIds) ? oldSgs.unlockedIds : []).filter(id => !validSet || validSet.has(id))
+  ));
+  state.sgsProgress = {
+    unlockedIds,
+    lastUnlockDate: typeof oldSgs.lastUnlockDate === "string" ? oldSgs.lastUnlockDate : "",
+    todayOfferDate: typeof oldSgs.todayOfferDate === "string" ? oldSgs.todayOfferDate : "",
+    todayOfferIds: Array.isArray(oldSgs.todayOfferIds) ? oldSgs.todayOfferIds.filter(Boolean) : [],
+    todayUnlockedId: typeof oldSgs.todayUnlockedId === "string" ? oldSgs.todayUnlockedId : ""
+  };
+
+  return state;
+}
+
+function mergeById(primaryList, secondaryList, resolveDuplicate) {
+  const map = new Map();
+  (Array.isArray(secondaryList) ? secondaryList : []).forEach(item => {
+    if (item && item.id) map.set(item.id, item);
+  });
+  (Array.isArray(primaryList) ? primaryList : []).forEach(item => {
+    if (!item || !item.id) return;
+    if (map.has(item.id) && resolveDuplicate) {
+      map.set(item.id, resolveDuplicate(item, map.get(item.id)));
+    } else {
+      map.set(item.id, item);
+    }
+  });
+  return Array.from(map.values());
+}
+
+/**
+ * 合并本地与远端书房状态（取并集防丢数据，保留最新改稿和三国杀解锁进度）。
+ * @param {object} localRaw
+ * @param {object} remoteRaw
+ * @param {number} [localTs]
+ * @param {number} [remoteTs]
+ * @param {string} [todayStr]
+ * @returns {object}
+ */
+export function mergeStudyStates(localRaw, remoteRaw, localTs = 0, remoteTs = 0, todayStr = null) {
+  const today = todayStr || getTodayLocalDate();
+  const local = normalizeStudyState(localRaw, null, today);
+  const remote = normalizeStudyState(remoteRaw, null, today);
+  const preferLocal = (localTs || 0) >= (remoteTs || 0);
+  const primary = preferLocal ? local : remote;
+  const secondary = preferLocal ? remote : local;
+
+  const mergedCustom = mergeById(primary.customSentences, secondary.customSentences);
+  const mergedSentenceStatus = Object.assign({}, secondary.sentenceStatus, primary.sentenceStatus);
+  // 对掌握与收藏做安全并集保留（若任意一端标了 memorized/favorite 不易丢失）
+  for (const [sid, st] of Object.entries(secondary.sentenceStatus || {})) {
+    const pSt = primary.sentenceStatus ? primary.sentenceStatus[sid] : null;
+    if (pSt && st) {
+      mergedSentenceStatus[sid] = Object.assign({}, st, pSt);
+    }
+  }
+  const mergedWordbook = mergeById(primary.wordbook, secondary.wordbook, (a, b) => {
+    return Object.assign({}, b, a, { remembered: Boolean(a.remembered || b.remembered) });
+  });
+
+  const mergedDiaryEntries = mergeById(local.diaryEntries, remote.diaryEntries, (a, b) => {
+    return (Number(a.updatedAt) || 0) >= (Number(b.updatedAt) || 0) ? a : b;
+  }).sort((a, b) => (Number(b.updatedAt) || 0) - (Number(a.updatedAt) || 0));
+
+  const reviewedMethodIds = Array.from(new Set([
+    ...(local.dailyStudy.reviewedMethodIds || []),
+    ...(remote.dailyStudy.reviewedMethodIds || [])
+  ]));
+
+  const sameTodayBoth = local.dailyStudy.date === today && remote.dailyStudy.date === today;
+  const mergedDailyStudy = {
+    date: today,
+    methodId: primary.dailyStudy.methodId || secondary.dailyStudy.methodId,
+    sentenceIds: (primary.dailyStudy.sentenceIds && primary.dailyStudy.sentenceIds.length >= 2)
+      ? primary.dailyStudy.sentenceIds
+      : secondary.dailyStudy.sentenceIds,
+    promptText: primary.dailyStudy.promptText || secondary.dailyStudy.promptText,
+    methodDone: sameTodayBoth ? Boolean(local.dailyStudy.methodDone || remote.dailyStudy.methodDone) : Boolean(primary.dailyStudy.methodDone),
+    sentenceDoneIds: Array.from(new Set([
+      ...(local.dailyStudy.sentenceDoneIds || []),
+      ...(remote.dailyStudy.sentenceDoneIds || [])
+    ])),
+    diaryDone: sameTodayBoth ? Boolean(local.dailyStudy.diaryDone || remote.dailyStudy.diaryDone) : Boolean(primary.dailyStudy.diaryDone),
+    reviewedMethodIds
+  };
+
+  const mergedHistory = Array.from(new Set([...local.checkinHistory, ...remote.checkinHistory])).sort();
+
+  const mergedUnlockedIds = Array.from(new Set([
+    ...(local.sgsProgress.unlockedIds || []),
+    ...(remote.sgsProgress.unlockedIds || [])
+  ]));
+  const useLocalSgs = (local.sgsProgress.lastUnlockDate || "") > (remote.sgsProgress.lastUnlockDate || "")
+    || ((local.sgsProgress.lastUnlockDate || "") === (remote.sgsProgress.lastUnlockDate || "") && preferLocal);
+  const chosenSgs = useLocalSgs ? local.sgsProgress : remote.sgsProgress;
+  const otherSgs = useLocalSgs ? remote.sgsProgress : local.sgsProgress;
+  const mergedSgsProgress = {
+    unlockedIds: mergedUnlockedIds,
+    lastUnlockDate: chosenSgs.lastUnlockDate || otherSgs.lastUnlockDate || "",
+    todayOfferDate: chosenSgs.todayOfferDate || otherSgs.todayOfferDate || "",
+    todayOfferIds: (chosenSgs.todayOfferIds && chosenSgs.todayOfferIds.length > 0)
+      ? chosenSgs.todayOfferIds
+      : (otherSgs.todayOfferIds || []),
+    todayUnlockedId: chosenSgs.todayUnlockedId || otherSgs.todayUnlockedId || ""
+  };
+
+  return normalizeStudyState({
+    soundMuted: primary.soundMuted,
+    customSentences: mergedCustom,
+    sentenceStatus: mergedSentenceStatus,
+    wordbook: mergedWordbook,
+    dailyStudy: mergedDailyStudy,
+    diaryEntries: mergedDiaryEntries,
+    sgsProgress: mergedSgsProgress,
+    checkinHistory: mergedHistory
+  }, null, today);
+}
+
+/**
+ * 查找下一个待解锁里程碑神将（第 10 / 20 / 30 / 40 / 50 位）。
+ * @param {object} state
+ * @param {object[]} generals
+ * @returns {object|null}
+ */
+export function getPendingMilestoneGod(state, generals) {
+  const list = Array.isArray(generals) ? generals : [];
+  const unlockedSet = new Set((state && state.sgsProgress && state.sgsProgress.unlockedIds) || []);
+  const nextNum = unlockedSet.size + 1;
+  return list.find(g => g.isGod && Number(g.milestoneAt) === nextNum && !unlockedSet.has(g.id)) || null;
+}
+
+/**
+ * 计算今日三国杀奖励状态：已领取 / 全集齐 / 里程碑神将 / 3 选 1 盲盒签。
+ * 当需要新生成今日 3 张候选签时，原地写入 state.sgsProgress 并返回 changed=true。
+ * @param {object} state
+ * @param {object[]} generals
+ * @param {string} [todayStr]
+ * @param {() => number} [rng]
+ * @returns {{mode: "unlocked"|"complete"|"god"|"offer", unlockedToday?: object, god?: object, offerIds?: string[], changed: boolean}}
+ */
+export function getNextSgsOffer(state, generals, todayStr = null, rng = Math.random) {
+  const today = todayStr || getTodayLocalDate();
+  const list = Array.isArray(generals) ? generals : [];
+  if (!state.sgsProgress) state.sgsProgress = createEmptySgsProgress();
+  const prog = state.sgsProgress;
+  const findById = (id) => list.find(g => g.id === id) || null;
+
+  if (prog.lastUnlockDate === today && prog.todayUnlockedId) {
+    const g = findById(prog.todayUnlockedId);
+    if (g) return { mode: "unlocked", unlockedToday: g, changed: false };
+  }
+
+  const unlockedSet = new Set(prog.unlockedIds || []);
+  if (list.length > 0 && unlockedSet.size >= list.length) {
+    return { mode: "complete", changed: false };
+  }
+
+  const god = getPendingMilestoneGod(state, list);
+  if (god) {
+    return { mode: "god", god, changed: false };
+  }
+
+  const remainingRegular = list.filter(g => !g.isGod && !unlockedSet.has(g.id));
+  if (remainingRegular.length === 0) {
+    return { mode: "complete", changed: false };
+  }
+
+  const targetCount = Math.min(3, remainingRegular.length);
+  if (prog.todayOfferDate === today && Array.isArray(prog.todayOfferIds) && prog.todayOfferIds.length > 0) {
+    const stillValid = prog.todayOfferIds
+      .map(findById)
+      .filter(g => g && !g.isGod && !unlockedSet.has(g.id));
+    if (stillValid.length >= targetCount) {
+      return { mode: "offer", offerIds: stillValid.slice(0, 3).map(g => g.id), changed: false };
+    }
+  }
+
+  const shuffled = [...remainingRegular].sort(() => rng() - 0.5);
+  const chosen = [];
+  const usedFactions = new Set();
+  for (let i = 0; i < shuffled.length && chosen.length < targetCount; i++) {
+    if (!usedFactions.has(shuffled[i].faction)) {
+      chosen.push(shuffled[i]);
+      usedFactions.add(shuffled[i].faction);
+    }
+  }
+  for (let i = 0; i < shuffled.length && chosen.length < targetCount; i++) {
+    if (!chosen.some(c => c.id === shuffled[i].id)) {
+      chosen.push(shuffled[i]);
+    }
+  }
+
+  prog.todayOfferDate = today;
+  prog.todayOfferIds = chosen.map(g => g.id);
+  return { mode: "offer", offerIds: prog.todayOfferIds, changed: true };
+}
+
+/**
+ * 领取今日 1 位三国杀武将（每天上限 1 位）。
+ * @param {object} state
+ * @param {string} generalId
+ * @param {object[]} generals
+ * @param {string} [todayStr]
+ * @returns {{ok: boolean, reason?: string, general?: object}}
+ */
+export function claimSgsGeneral(state, generalId, generals, todayStr = null) {
+  const today = todayStr || getTodayLocalDate();
+  const list = Array.isArray(generals) ? generals : [];
+  if (!state.sgsProgress) state.sgsProgress = createEmptySgsProgress();
+  const prog = state.sgsProgress;
+
+  if (prog.lastUnlockDate === today && prog.todayUnlockedId) {
+    return { ok: false, reason: "ALREADY_CLAIMED_TODAY" };
+  }
+  const g = list.find(item => item.id === generalId);
+  if (!g) {
+    return { ok: false, reason: "NOT_FOUND" };
+  }
+
+  if (!prog.unlockedIds.includes(generalId)) {
+    prog.unlockedIds.push(generalId);
+  }
+  prog.lastUnlockDate = today;
+  prog.todayUnlockedId = generalId;
+  return { ok: true, general: g };
+}
+
+/**
+ * 构建木头老师首评 / 改稿复评提示词（严格对齐 unicorn-diary-coach 规则）。
+ * @param {string} draftText
+ * @param {boolean} [isRevision]
+ * @param {string} [prevFeedback]
+ * @param {string} [revisedText]
+ * @returns {string}
+ */
+export function buildDiaryCoachPrompt(draftText, isRevision = false, prevFeedback = "", revisedText = "") {
+  const cleanDraft = String(draftText || "").trim();
+  const cleanPrev = String(prevFeedback || "").trim();
+  const cleanRevised = String(revisedText || "").trim();
+
+  if (isRevision) {
+    return [
+      "请你继续化身《独角兽写作营》的木头老师，为孩子的修改稿做二轮复评：",
+      "【复评要求】",
+      "1. 第一步先重点对比初稿和修改稿，精准夸出孩子这次改得最棒的变化（直接引用新写的原句）；",
+      "2. 如果还有余力，最多再轻轻点 1 个小亮点或小问题，绝不代写、不说教；",
+      "3. 口吻温暖平等，保护孩子改稿的成就感。",
+      "",
+      "【初稿】",
+      cleanDraft || "（未填写初稿）",
+      "",
+      "【上次老师点评】",
+      cleanPrev || "（未填写上次点评）",
+      "",
+      "【孩子修改稿】",
+      cleanRevised
+    ].join("\n");
+  }
+
+  return [
+    "请你化身《独角兽写作营》的木头老师，用温暖、平等、孩子听得懂的大白话，按以下纯写作技法点评这篇日记：",
+    "【核心技法库（只对症挑 1-2 招）】",
+    "- 远近人：先写远景环境，再写近处细节，最后引出人物；",
+    "- 农夫三拳法：把最精彩瞬间的动作拆成连续 3 个小动作；",
+    "- 五官法：点亮眼、耳、鼻、嘴、手中的 1-2 个感官细节；",
+    "- 绕一绕法则：删掉“很开心/很难过/很紧张”等干巴情绪词，改写成表情、身体反应或小动作；",
+    "- 写景三段式：天空 -> 光影 -> 周边事物；",
+    "- 分段及结尾：别写“连体裤”一段到底，结尾可补自然感受或愿望；",
+    "【铁律】",
+    "1. 绝不代写或给出“修改后范文”，把笔留给孩子；",
+    "2. 不提“四要四不要”或任何对家长的说教；",
+    "3. 若有明显的错漏字或“的/地/得”混用，只在末尾用括号轻提醒 1-2 处；",
+    "【固定输出三步】",
+    "1. 写得最真、最棒的地方：直接引用 1-2 处孩子原句精准夸奖；",
+    "2. 今天送你 1-2 个升级小魔法：用“挑 1 个试试就行”的口吻，结合原句提 2-3 个好回答的启发小问题；",
+    "3. 课上小伙伴的灵感参考：附 1 句贴近本篇场景的课上好句。",
+    "",
+    "【孩子的日记正文】",
+    cleanDraft
+  ].join("\n");
+}
+
+function splitDiarySentences(text) {
+  const paragraphs = text.split(/\n+/).map(s => s.trim()).filter(Boolean);
+  const sentences = [];
+  paragraphs.forEach((p, paraIdx) => {
+    const matches = p.match(/[^。！？!?…\n]+[。！？!?…]*/g) || [p];
+    matches.forEach(raw => {
+      const clean = raw.trim();
+      if (clean) sentences.push({ idx: sentences.length + 1, paraIdx, text: clean });
+    });
+  });
+  return { paragraphs, sentences };
+}
+
+function scoreDiarySentence(sText) {
+  let score = 0;
+  const hits = [];
+  const dialogMatch = sText.match(/[“"][^”"]{2,}[”"]/);
+  if (dialogMatch) { score += 4; hits.push(`写出了真实原话 ${dialogMatch[0]}`); }
+  const simileMatch = sText.match(/(?:像|仿佛|好像|犹如)[^，。！？]{2,14}/);
+  if (simileMatch) { score += 4; hits.push(`用了生动的比喻“${simileMatch[0]}”`); }
+  const sensoryMatch = sText.match(/(?:红彤彤|绿油油|亮晶晶|金灿灿|黑漆漆|暖洋洋|冷冰冰|香喷喷|甜丝丝|酸溜溜|扑通|沙沙|哗啦|滴答|叮铃|咕咕|吱吱|看到|看见|听到|听见|闻到|尝到|摸到)/);
+  if (sensoryMatch) { score += 3; hits.push(`抓住了“${sensoryMatch[0]}”这样的感官细节`); }
+  const actionMatch = sText.match(/(?:一把|猛地|悄悄|轻轻|大步|飞奔|转身|低头|抬起|拿起|放下|推开|钻进|跳起来|瞪大|咬着|攥着|小跑|扑)/);
+  if (actionMatch) { score += 3; hits.push(`用“${actionMatch[0]}”把动作写活了`); }
+  const anchorMatch = sText.match(/(?:\d+分钟|\d+点|\d+米|\d+小时|早晨|傍晚|夕阳|黄昏|深夜|刚才|一瞬间)/);
+  if (anchorMatch) { score += 2; hits.push(`有具体的时间锚点“${anchorMatch[0]}”`); }
+  return { score, hits };
+}
+
+function pickDiaryReferenceMatch(text, goldenSentences) {
+  const gs = Array.isArray(goldenSentences) ? goldenSentences : [];
+  const sceneRules = [
+    { test: /妈妈|爸爸|奶奶|爷爷|外婆|外公|妹妹|弟弟/, scene: "写妈妈与亲人" },
+    { test: /考试|作业|老师|上课|下课|同学|校园|教室|分数/, scene: "写校园与学习" },
+    { test: /吃|面|饭|菜|果|糖|蛋糕|冰淇淋|香|甜|辣/, scene: "写美食与趣事" },
+    { test: /猫|狗|鸟|鱼|花|树|草|蝴蝶|蚂蚁|虫/, scene: "写动物植物" },
+    { test: /太阳|夕阳|月亮|星星|雨|风|雪|云|天空|晚霞|公园|风景/, scene: "写风景四季" },
+    { test: /开心|高兴|紧张|害怕|伤心|难过|生气|激动|哭|笑/, scene: "写心情情绪" }
+  ];
+  for (let i = 0; i < sceneRules.length; i++) {
+    if (sceneRules[i].test.test(text) && gs.length > 0) {
+      const candidates = gs.filter(g => g.scene === sceneRules[i].scene);
+      if (candidates.length > 0) {
+        const picked = candidates[text.length % candidates.length];
+        return {
+          scene: getSceneLabel(sceneRules[i].scene),
+          text: `“${picked.sentence}”`,
+          tip: picked.how_to_use || picked.teacher_comment || ""
+        };
+      }
+    }
+  }
+  for (let i = 0; i < DIARY_REF_POOL.length; i++) {
+    const item = DIARY_REF_POOL[i];
+    if (item.keywords.some(kw => text.includes(kw))) {
+      return { scene: item.scene, text: item.text, tip: "留意小伙伴怎么用具体画面代替干巴形容。" };
+    }
+  }
+  return { scene: DIARY_REF_POOL[0].scene, text: DIARY_REF_POOL[0].text, tip: "用动作或神态把心情演出来。" };
+}
+
+/**
+ * 纯本地逐句锚定日记体检（引用原句编号及具体启发问题）。
+ * @param {string} rawText
+ * @param {object[]} [goldenSentences]
+ * @returns {{ok: boolean, praises: string[], magics: string[], dedideWarnings: string[], reference: {scene: string, text: string, tip: string}|null}}
+ */
+export function runLocalDiaryCheck(rawText, goldenSentences = []) {
+  const text = String(rawText || "").trim();
+  const charCount = text.replace(/\s+/g, "").length;
+  if (!text || charCount < 6) {
+    return { ok: false, praises: [], magics: [], dedideWarnings: [], reference: null };
+  }
+
+  const { paragraphs, sentences } = splitDiarySentences(text);
+  const scored = sentences.map(s => Object.assign({}, s, scoreDiarySentence(s.text)));
+  const topScored = [...scored].sort((a, b) => b.score - a.score);
+  const praises = [];
+
+  if (topScored[0] && topScored[0].score > 0) {
+    const best = topScored[0];
+    praises.push(`第 ${best.idx} 句很有画面感（${best.hits.join("，")}）：“${best.text}”`);
+    if (topScored[1] && topScored[1].score > 0) {
+      const second = topScored[1];
+      praises.push(`第 ${second.idx} 句也很真实（${second.hits.join("，")}）：“${second.text}”`);
+    }
+  } else {
+    const anchorS = sentences[Math.min(1, sentences.length - 1)] || sentences[0];
+    praises.push(`第 ${anchorS.idx} 句真实记下了发生的事：“${anchorS.text}”`);
+  }
+  if (paragraphs.length >= 2) {
+    praises.push(`全文自然分成了 ${paragraphs.length} 段，读起来很清爽。`);
+  }
+
+  const magics = [];
+  const usedIdx = new Set();
+
+  const emotionRegex = /(很开心|很高兴|很兴奋|非常开心|好开心|真开心|特别开心|开心极了|很难过|很伤心|真难过|很生气|好生气|很害怕|很紧张|很后悔|非常感动|特别难忘|真好玩|真有趣)/;
+  const emoSentence = sentences.find(s => emotionRegex.test(s.text));
+  if (emoSentence) {
+    const emWord = emoSentence.text.match(emotionRegex)[1];
+    usedIdx.add(emoSentence.idx);
+    let q = "如果不说这个词，当时你的表情或手脚做了什么小动作？";
+    if (/开心|高兴|兴奋|好玩|有趣/.test(emWord)) q = `如果不说“${emWord}”，当时嘴角翘到了哪儿？有没有拍巴掌或差点跳起来？`;
+    else if (/紧张|害怕/.test(emWord)) q = `如果不说“${emWord}”，手心有没有出汗？心跳是不是扑通扑通变快了？`;
+    else if (/难过|伤心|生气|后悔/.test(emWord)) q = `如果不说“${emWord}”，鼻头有没有酸酸的？是不是低着头攥紧了拳头？`;
+    magics.push(`绕一绕法则 · 改写第 ${emoSentence.idx} 句：“${emoSentence.text}”。试着问自己：${q}`);
+  }
+
+  if (magics.length < 2 && paragraphs.length === 1 && charCount >= 55 && sentences.length >= 3) {
+    const splitTarget = sentences[Math.floor(sentences.length / 2)];
+    magics.push(`分段小魔法 · 告别连体裤：整篇 ${charCount} 字挤在 1 段里，建议在第 ${splitTarget.idx} 句“${splitTarget.text}”前回车换行。`);
+  }
+
+  const sFirst = sentences[0];
+  if (magics.length < 2 && sFirst && !usedIdx.has(sFirst.idx) && !/天空|窗外|太阳|阳光|云|雨|雪|风|月亮|星星|教室|操场|客厅|台灯|傍晚|夕阳|院子/.test(sFirst.text)) {
+    usedIdx.add(sFirst.idx);
+    magics.push(`远近人开头 · 丰满第 1 句：“${sFirst.text}”。开头可以先加 1 句环境镜头：远处天空或声音，再到身边物件，最后引出自己。`);
+  }
+
+  const broadVerbRegex = /(玩了|吃了|去了|做了|买了|打扫|踢球|骑车|游泳|画画|写作业|收拾|帮妈妈|打针|比赛|表演|跑步|看书|玩游戏|做饭|摸摸|抓)/;
+  const verbSentence = sentences.find(s => !usedIdx.has(s.idx) && broadVerbRegex.test(s.text));
+  if (magics.length < 2 && verbSentence) {
+    const hitVerb = verbSentence.text.match(broadVerbRegex)[1];
+    usedIdx.add(verbSentence.idx);
+    magics.push(`农夫三拳法 · 放慢第 ${verbSentence.idx} 句：“${verbSentence.text}”。把“${hitVerb}”拆成连续 3 个小动作，手先怎么动，身体怎么配合，最后结果怎样？`);
+  }
+
+  if (magics.length === 0) {
+    magics.push("整体画面感自然流畅，挑你最喜欢的一句再读两遍，看看能不能换上更精准的动词。");
+  }
+
+  const dedideWarnings = [];
+  const deBeforeVerb = text.match(/[^，。！？\s]{1,2}的(?:跑|走|跳|笑|哭|说|看|喊|飞奔|大喊|点头|拍手|钻|爬|冲)/g) || [];
+  const deAfterAdj = text.match(/(?:开心|高兴|激动|紧张|飞快|轻轻|悄悄|快速|大声)的(?:跳|跑|走|笑|说|看|喊|冲)/g) || [];
+  const deAfterVerb = text.match(/(?:跑|跳|笑|写|吃|玩|说|飞)的(?:很快|很慢|很好|很开心|很香|极了|不得了)/g) || [];
+  const allDe = Array.from(new Set([...deBeforeVerb, ...deAfterAdj, ...deAfterVerb])).slice(0, 2);
+  if (allDe.length > 0) {
+    dedideWarnings.push(`轻提醒：文中的 ${allDe.map(w => `“${w}”`).join("、")} 可核对“动词前用‘地’，动词后接程度用‘得’”。`);
+  }
+
+  const reference = pickDiaryReferenceMatch(text, goldenSentences);
+  return { ok: true, praises, magics, dedideWarnings, reference };
+}
+
+/**
+ * 创建「独角兽书房」页面控制器，并与「家庭每日打卡」双向同步。
+ * @param {{
+ *   getClient: () => import("./github-api.js").GitHubDataClient|null,
+ *   getTodayRecord: () => object,
+ *   setTodayWritingItem: (itemName: string, done: boolean) => Promise<void>|void,
+ *   flushPendingCheckinIfToday: () => Promise<void>|void,
+ *   showToast: (msg: string, variant?: string, duration?: number) => void,
+ *   navigateToTab: (tabName: string) => void
+ * }} hooks
+ */
+export function createStudyController(hooks) {
+  const rawData = (typeof window !== "undefined" && window.UNICORN_DATA) ? window.UNICORN_DATA : {};
+  const goldenSentences = Array.isArray(rawData.goldenSentences) ? rawData.goldenSentences : [];
+  const methods = Array.isArray(rawData.methods) ? rawData.methods : [];
+  const interactivePacks = rawData.interactivePacks || {};
+  const magicFlips = Array.isArray(interactivePacks.magic_flips) ? interactivePacks.magic_flips : [];
+  const gachaPrompts = Array.isArray(interactivePacks.gacha_prompts) ? interactivePacks.gacha_prompts : [];
+  const examTopics = Array.isArray(interactivePacks.exam_topics) ? interactivePacks.exam_topics : [];
+  const quizzes = Array.isArray(interactivePacks.quizzes) ? interactivePacks.quizzes : [];
+  const sgsGenerals = Array.isArray(rawData.sgsGenerals) ? rawData.sgsGenerals : [];
+  const validGeneralIds = new Set(sgsGenerals.map(g => g.id));
+
+  let syncMeta = loadSyncMeta();
+  let appState = loadLocalState();
+  let syncDebounceTimer = null;
+  let isSyncInFlight = false;
+  let syncVisualState = hooks.getClient() ? (syncMeta.dirty ? "warn" : "synced") : "idle";
+
+  let activeStudySub = "today";
+  let activeLibSub = "methods";
+  let todayMaskEnabled = false;
+  let methodCategoryFilter = "全部";
+  let activeMethodDetailId = null;
+  const sentenceFilter = { scene: "全部", grade: "全部年级", search: "", maskMode: false, unmasteredOnly: false };
+  let currentFlipIndex = 0;
+
+  let currentBlockMode = "far-near-person";
+  let selectedTopicId = examTopics.length > 0 ? examTopics[0].id : null;
+  let currentMemoPrompt = "";
+  let activeDiaryEntryId = null;
+
+  let quizFilterType = "全部混合";
+  let currentQuizRound = [];
+  let currentQuizIndex = 0;
+  let currentRoundScore = 0;
+
+  let activeGeneralsFaction = "全部";
+  let activeGeneralDetailId = null;
+
+  let audioCtx = null;
+
+  function loadSyncMeta() {
+    const fallback = { dirty: false, localUpdatedAt: 0, lastSyncedAt: 0, lastRemoteUpdatedAt: 0, lastRemoteSha: null, lastError: "" };
+    try {
+      const raw = localStorage.getItem(STUDY_SYNC_META_KEY);
+      if (!raw) return fallback;
+      return Object.assign({}, fallback, JSON.parse(raw));
+    } catch (_) {
+      return fallback;
+    }
+  }
+
+  function saveSyncMeta() {
+    try { localStorage.setItem(STUDY_SYNC_META_KEY, JSON.stringify(syncMeta)); } catch (_) {}
+  }
+
+  function loadLocalState() {
+    try {
+      const saved = localStorage.getItem(STUDY_STORAGE_KEY);
+      if (!saved) return createDefaultStudyState();
+      return normalizeStudyState(JSON.parse(saved), validGeneralIds);
+    } catch (_) {
+      return createDefaultStudyState();
+    }
+  }
+
+  function saveLocalState(options = {}) {
+    const fromRemote = Boolean(options.fromRemote);
+    try {
+      localStorage.setItem(STUDY_STORAGE_KEY, JSON.stringify(appState));
+      if (!fromRemote) {
+        syncMeta.dirty = true;
+        syncMeta.localUpdatedAt = Date.now();
+        saveSyncMeta();
+        if (hooks.getClient()) {
+          syncVisualState = "warn";
+          updateStudySyncBadge();
+          scheduleCloudPush();
+        }
+      }
+    } catch (_) {}
+  }
+
+  function playTone(freq, duration = 0.14, type = "sine", volume = 0.045) {
+    if (appState.soundMuted) return;
+    try {
+      if (!audioCtx) {
+        const AudioCtor = window.AudioContext || window.webkitAudioContext;
+        if (AudioCtor) audioCtx = new AudioCtor();
+      }
+      if (!audioCtx) return;
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      gain.gain.setValueAtTime(volume, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + duration);
+    } catch (_) {}
+  }
+
+  function playGentleChime() {
+    playTone(587.33, 0.14, "sine", 0.04);
+    setTimeout(() => playTone(880, 0.22, "sine", 0.03), 90);
+  }
+
+  function copyTextWithFallback(text, successMsg) {
+    const fallbackCopy = () => {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      let ok = false;
+      try { ok = document.execCommand("copy"); } catch (_) { ok = false; }
+      ta.remove();
+      return ok;
+    };
+    const onOk = () => hooks.showToast(successMsg, "success", 2800);
+    const onFail = () => hooks.showToast("当前浏览器限制自动复制，请长按文字手动复制", "warn", 3200);
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(onOk).catch(() => (fallbackCopy() ? onOk() : onFail()));
+    } else {
+      fallbackCopy() ? onOk() : onFail();
+    }
+  }
+
+  function getTodayWritingSet() {
+    const rec = hooks.getTodayRecord() || {};
+    return new Set(Array.isArray(rec.k_record_items) ? rec.k_record_items : []);
+  }
+
+  function getAllSentences() {
+    return [...(appState.customSentences || []), ...goldenSentences];
+  }
+
+  function buildMaskedSentenceHtml(rawSentence, maskWords, maskEnabled) {
+    const safeText = escapeHtml(rawSentence || "");
+    if (!maskEnabled || !Array.isArray(maskWords) || maskWords.length === 0) return safeText;
+    const safeWords = Array.from(new Set(maskWords.filter(Boolean).map(w => escapeHtml(w))))
+      .sort((a, b) => b.length - a.length);
+    if (safeWords.length === 0) return safeText;
+    const pattern = new RegExp(safeWords.map(escapeRegExp).join("|"), "g");
+    return safeText.replace(pattern, m => `<span class="study-mask-token" data-word="${m}" title="点击揭晓词语">______</span>`);
+  }
+
+  function bindMaskRevealEvents(rootEl) {
+    if (!rootEl) return;
+    rootEl.querySelectorAll(".study-mask-token").forEach(tok => {
+      tok.addEventListener("click", () => {
+        if (tok.classList.contains("revealed")) return;
+        tok.innerHTML = tok.getAttribute("data-word") || "";
+        tok.classList.add("revealed");
+        playGentleChime();
+      });
+    });
+  }
+
+  function getFactionChipHtml(faction) {
+    const cls = FACTION_CLASS_MAP[faction] || "faction-qun";
+    return `<span class="sgs-faction-chip ${cls}">${escapeHtml(faction)}</span>`;
+  }
+
+  function pickNextMethodId(excludeIds) {
+    if (methods.length === 0) return "";
+    const excluded = new Set(excludeIds || []);
+    const reviewed = new Set(appState.dailyStudy.reviewedMethodIds || []);
+    const writingMethods = methods.filter(m => m.category === "写作魔法");
+    const pools = [
+      writingMethods.filter(m => !reviewed.has(m.id) && !excluded.has(m.id)),
+      methods.filter(m => !reviewed.has(m.id) && !excluded.has(m.id)),
+      writingMethods.filter(m => !excluded.has(m.id)),
+      methods.filter(m => !excluded.has(m.id)),
+      methods
+    ];
+    for (const p of pools) {
+      if (p.length > 0) return p[0].id;
+    }
+    return methods[0].id;
+  }
+
+  function pickSentenceCandidates(count, excludeIds) {
+    const all = getAllSentences();
+    if (all.length === 0) return [];
+    const excluded = new Set(excludeIds || []);
+    const filtered = all.filter(s => !excluded.has(s.id));
+    const pool = filtered.length >= count ? filtered : all;
+    const priority = (item) => {
+      const st = appState.sentenceStatus[item.id] || {};
+      if (st.needPractice) return 0;
+      if (!st.memorized) return 1;
+      return 2;
+    };
+    return [...pool].sort((a, b) => priority(a) - priority(b)).slice(0, count).map(s => s.id);
+  }
+
+  function ensureTodayPlan() {
+    const today = getTodayLocalDate();
+    if (!appState.dailyStudy || appState.dailyStudy.date !== today) {
+      const prevReviewed = (appState.dailyStudy && Array.isArray(appState.dailyStudy.reviewedMethodIds))
+        ? appState.dailyStudy.reviewedMethodIds
+        : [];
+      appState.dailyStudy = createEmptyDailyStudy(today);
+      appState.dailyStudy.reviewedMethodIds = prevReviewed;
+    }
+    let changed = false;
+    const validMethodIds = new Set(methods.map(m => m.id));
+    if (!appState.dailyStudy.methodId || !validMethodIds.has(appState.dailyStudy.methodId)) {
+      appState.dailyStudy.methodId = pickNextMethodId([]);
+      changed = true;
+    }
+    const sentenceMap = new Map(getAllSentences().map(s => [s.id, s]));
+    appState.dailyStudy.sentenceIds = (appState.dailyStudy.sentenceIds || []).filter(id => sentenceMap.has(id));
+    if (appState.dailyStudy.sentenceIds.length < 2) {
+      const need = 2 - appState.dailyStudy.sentenceIds.length;
+      const picked = pickSentenceCandidates(need, appState.dailyStudy.sentenceIds);
+      appState.dailyStudy.sentenceIds = [...appState.dailyStudy.sentenceIds, ...picked];
+      changed = true;
+    }
+    if (!appState.dailyStudy.promptText && gachaPrompts.length > 0) {
+      appState.dailyStudy.promptText = gachaPrompts[Math.floor(Math.random() * gachaPrompts.length)];
+      changed = true;
+    }
+    if (changed) saveLocalState({ fromRemote: true });
+  }
+
+  function updateStudySyncBadge() {
+    const btn = document.getElementById("btnStudySyncNow");
+    const tip = document.getElementById("studyOfflineTip");
+    const hasClient = Boolean(hooks.getClient());
+    if (tip) tip.style.display = hasClient ? "none" : "flex";
+    if (!btn) return;
+    btn.classList.remove("synced", "syncing", "warn");
+    const span = btn.querySelector("span");
+    if (!hasClient) {
+      if (span) span.textContent = "本地保存";
+    } else if (syncVisualState === "syncing") {
+      btn.classList.add("syncing");
+      if (span) span.textContent = "同步中";
+    } else if (syncVisualState === "warn" || syncMeta.lastError) {
+      btn.classList.add("warn");
+      if (span) span.textContent = syncMeta.dirty ? "待同步" : "同步异常";
+    } else {
+      btn.classList.add("synced");
+      if (span) span.textContent = "已云同步";
+    }
+  }
+
+  function updateSoundToggleIcon() {
+    const btn = document.getElementById("btnStudySoundToggle");
+    if (!btn) return;
+    btn.innerHTML = appState.soundMuted ? ICON_SOUND_OFF : ICON_SOUND_ON;
+    btn.setAttribute("aria-pressed", String(Boolean(appState.soundMuted)));
+    btn.setAttribute("title", appState.soundMuted ? "已静音（点击开启）" : "提示音已开启（点击静音）");
+  }
+
+  function updateGeneralsHeaderBadge() {
+    const total = sgsGenerals.length || 50;
+    const count = (appState.sgsProgress && Array.isArray(appState.sgsProgress.unlockedIds))
+      ? appState.sgsProgress.unlockedIds.length
+      : 0;
+    const badge = document.getElementById("generalsCountBadge");
+    if (badge) badge.textContent = `${count}/${total}`;
+    const progressEl = document.getElementById("generalsProgressText");
+    if (progressEl) {
+      progressEl.textContent = `英语、数学、独角兽写作 3 项全齐解锁 1 位（每天上限 1 位）· 已收集 ${count} / ${total} 位`;
+    }
+  }
+
+  // ==================== 云端同步（复用 family-checkin Token） ====================
+  function scheduleCloudPush() {
+    if (!hooks.getClient()) return;
+    if (syncDebounceTimer) clearTimeout(syncDebounceTimer);
+    syncDebounceTimer = setTimeout(() => {
+      syncDebounceTimer = null;
+      syncFromCloud({ silent: true });
+    }, 1200);
+  }
+
+  async function syncFromCloud(options = {}) {
+    const silent = Boolean(options.silent);
+    const client = hooks.getClient();
+    if (syncDebounceTimer) {
+      clearTimeout(syncDebounceTimer);
+      syncDebounceTimer = null;
+    }
+    if (!client) {
+      syncVisualState = "idle";
+      updateStudySyncBadge();
+      return false;
+    }
+    if (isSyncInFlight) return false;
+
+    isSyncInFlight = true;
+    syncVisualState = "syncing";
+    updateStudySyncBadge();
+
+    try {
+      const remoteRes = await client.loadJsonFile(STUDY_REMOTE_PATH);
+      let finalSha = remoteRes.sha;
+      let finalRemoteUpdatedAt = 0;
+
+      if (remoteRes.missing) {
+        const pushTs = syncMeta.localUpdatedAt || Date.now();
+        const payload = {
+          schemaVersion: 2,
+          updatedAt: pushTs,
+          updatedBy: /iPad/.test(navigator.userAgent || "") ? "iPad" : "Web",
+          state: appState
+        };
+        const saved = await client.saveJsonFile(STUDY_REMOTE_PATH, payload, null, `unicorn-study: init (${getTodayLocalDate()})`);
+        finalSha = saved.sha;
+        finalRemoteUpdatedAt = pushTs;
+      } else {
+        const parsed = remoteRes.data || {};
+        const remoteState = parsed.state
+          ? normalizeStudyState(parsed.state, validGeneralIds)
+          : normalizeStudyState(parsed, validGeneralIds);
+        const remoteUpdatedAt = Number(parsed.updatedAt) || 0;
+        finalRemoteUpdatedAt = remoteUpdatedAt;
+
+        if (!syncMeta.dirty && (syncMeta.localUpdatedAt === 0 || remoteUpdatedAt > syncMeta.lastRemoteUpdatedAt)) {
+          appState = remoteState;
+          saveLocalState({ fromRemote: true });
+          refreshAllViews();
+        } else if (syncMeta.dirty) {
+          appState = mergeStudyStates(appState, remoteState, syncMeta.localUpdatedAt, remoteUpdatedAt);
+          saveLocalState({ fromRemote: true });
+          refreshAllViews();
+
+          const pushTs = Math.max(Date.now(), syncMeta.localUpdatedAt || 0, remoteUpdatedAt + 1);
+          const payload = {
+            schemaVersion: 2,
+            updatedAt: pushTs,
+            updatedBy: /iPad/.test(navigator.userAgent || "") ? "iPad" : "Web",
+            state: appState
+          };
+          try {
+            const pushed = await client.saveJsonFile(STUDY_REMOTE_PATH, payload, remoteRes.sha, `unicorn-study: sync (${getTodayLocalDate()})`);
+            finalSha = pushed.sha;
+            finalRemoteUpdatedAt = pushTs;
+          } catch (pushErr) {
+            if (pushErr && pushErr.code === "CONFLICT") {
+              const latest = await client.loadJsonFile(STUDY_REMOTE_PATH);
+              const latestParsed = latest.data || {};
+              const latestState = latestParsed.state
+                ? normalizeStudyState(latestParsed.state, validGeneralIds)
+                : normalizeStudyState(latestParsed, validGeneralIds);
+              appState = mergeStudyStates(appState, latestState, pushTs, Number(latestParsed.updatedAt) || 0);
+              saveLocalState({ fromRemote: true });
+              refreshAllViews();
+              const retryTs = Date.now();
+              const retryPayload = { schemaVersion: 2, updatedAt: retryTs, updatedBy: "Web", state: appState };
+              const retried = await client.saveJsonFile(STUDY_REMOTE_PATH, retryPayload, latest.sha, `unicorn-study: merge (${getTodayLocalDate()})`);
+              finalSha = retried.sha;
+              finalRemoteUpdatedAt = retryTs;
+            } else {
+              throw pushErr;
+            }
+          }
+        }
+      }
+
+      syncMeta.dirty = false;
+      syncMeta.lastSyncedAt = Date.now();
+      syncMeta.lastRemoteUpdatedAt = finalRemoteUpdatedAt;
+      syncMeta.lastRemoteSha = finalSha;
+      syncMeta.lastError = "";
+      saveSyncMeta();
+      syncVisualState = "synced";
+      updateStudySyncBadge();
+      if (!silent) hooks.showToast("独角兽书房已完成云端同步", "success", 2200);
+      return true;
+    } catch (err) {
+      syncMeta.lastError = err && err.message ? err.message : "同步异常";
+      saveSyncMeta();
+      syncVisualState = "warn";
+      updateStudySyncBadge();
+      if (!silent) hooks.showToast(syncMeta.lastError, "warn", 3000);
+      return false;
+    } finally {
+      isSyncInFlight = false;
+    }
+  }
+
+  // ==================== 双处三国杀奖励卡渲染 ====================
+  function buildSgsCardHtml(contextName) {
+    const rec = hooks.getTodayRecord() || {};
+    const engDone = isKEngDone(rec);
+    const mathDone = Boolean(rec.k_math);
+    const writingSet = getTodayWritingSet();
+    const writingDoneCount = K_RECORD_ITEMS.filter(it => writingSet.has(it)).length;
+    const writingAllDone = isKWritingAllDone(rec);
+    const allThreeSubjectsDone = isKimiAllDone(rec);
+
+    const today = getTodayLocalDate();
+    const totalCount = sgsGenerals.length || 50;
+    const unlockedCount = (appState.sgsProgress && Array.isArray(appState.sgsProgress.unlockedIds))
+      ? appState.sgsProgress.unlockedIds.length
+      : 0;
+    const prog = appState.sgsProgress || createEmptySgsProgress();
+    const unlockedToday = prog.lastUnlockDate === today && prog.todayUnlockedId
+      ? sgsGenerals.find(g => g.id === prog.todayUnlockedId)
+      : null;
+
+    if (unlockedToday) {
+      const skillSummary = (unlockedToday.skills || []).map(sk => `<strong>${escapeHtml(sk.name)}</strong>`).join(" · ");
+      const firstQuote = (unlockedToday.quotes && unlockedToday.quotes[0]) ? `“${escapeHtml(unlockedToday.quotes[0])}”` : "";
+      return `
+        <div class="sgs-reward-head">
+          <div class="sgs-reward-kicker-row">
+            <span class="sgs-kicker">今晚三国杀奖励已解锁</span>
+            <span class="sgs-chip-meta sgs-chip-success">${unlockedCount} / ${totalCount} 位</span>
+          </div>
+          <button type="button" class="sgs-link-btn" data-sgs-open-detail="${escapeHtml(unlockedToday.id)}">查看完整档案 ${ICON_CHEVRON_RIGHT}</button>
+        </div>
+        <div class="sgs-revealed-box">
+          <div class="sgs-revealed-top">
+            <div class="sgs-revealed-title-wrap">
+              ${getFactionChipHtml(unlockedToday.faction)}
+              <span class="sgs-revealed-name">${escapeHtml(unlockedToday.name)}</span>
+              <span class="sgs-chip-meta">${escapeHtml(unlockedToday.title)}</span>
+              <span class="sgs-chip-meta">${unlockedToday.hp} 体力</span>
+            </div>
+            <span class="sgs-chip-meta">${escapeHtml(unlockedToday.pack)}</span>
+          </div>
+          <div class="sgs-revealed-skills">技能：${skillSummary}</div>
+          ${firstQuote ? `<div class="sgs-revealed-quote">${firstQuote}</div>` : ""}
+        </div>`;
+    }
+
+    if (!allThreeSubjectsDone) {
+      const pill = (ok, label) => `<span class="sgs-subj-pill${ok ? " done" : ""}">${ok ? CHECK_SVG : ""}<span>${escapeHtml(label)}</span></span>`;
+      const actionBtn = contextName === "checkin"
+        ? `<button type="button" class="sgs-link-btn" data-sgs-go-study="1">去独角兽书房 ${ICON_CHEVRON_RIGHT}</button>`
+        : `<button type="button" class="sgs-link-btn" data-sgs-go-checkin="1">去今日打卡 ${ICON_CHEVRON_RIGHT}</button>`;
+      return `
+        <div class="sgs-reward-head">
+          <div class="sgs-reward-kicker-row">
+            <span class="sgs-kicker">三科全齐解锁今晚 1 位三国杀武将</span>
+            <span class="sgs-chip-meta">已收集 ${unlockedCount} / ${totalCount} 位</span>
+          </div>
+          ${actionBtn}
+        </div>
+        <div class="sgs-subj-row">
+          ${pill(engDone, "每日英语")}
+          ${pill(mathDone, "每日数学")}
+          ${pill(writingAllDone, `独角兽写作 ${writingDoneCount}/3`)}
+        </div>
+        <div class="sgs-reward-desc">完成英语、数学及独角兽写作 3 项（看公众号、看心法、抄金句）后，这里会立刻展开今晚盲盒签。</div>`;
+    }
+
+    const offerRes = getNextSgsOffer(appState, sgsGenerals, today);
+    if (offerRes.changed) {
+      saveLocalState({ fromRemote: false });
+    }
+
+    if (offerRes.mode === "complete") {
+      return `
+        <div class="sgs-reward-head">
+          <div class="sgs-reward-kicker-row">
+            <span class="sgs-kicker">三国杀 50 武将已全部集齐</span>
+            <span class="sgs-chip-meta sgs-chip-success">${totalCount} / ${totalCount} 位</span>
+          </div>
+          <button type="button" class="sgs-link-btn" data-sgs-open-modal="1">翻阅武将册 ${ICON_CHEVRON_RIGHT}</button>
+        </div>
+        <div class="sgs-reward-desc">恭喜集齐全部 ${totalCount} 位三国名将，随时打开右上角武将册重温技能及历史典故。</div>`;
+    }
+
+    if (offerRes.mode === "god" && offerRes.god) {
+      const god = offerRes.god;
+      return `
+        <div class="sgs-reward-head">
+          <div class="sgs-reward-kicker-row">
+            <span class="sgs-kicker">里程碑惊喜：第 ${god.milestoneAt} 位神将降临</span>
+            <span class="sgs-chip-meta">${unlockedCount} / ${totalCount} 位</span>
+          </div>
+          <button type="button" class="sgs-link-btn" data-sgs-open-modal="1">查看武将册</button>
+        </div>
+        <div class="sgs-milestone-box">
+          <div class="sgs-milestone-title">今晚解锁第 ${god.milestoneAt} 位专属神将</div>
+          <div class="sgs-reward-desc">线索：${escapeHtml(god.faction)} · 「${escapeHtml(god.title)}」</div>
+          <button type="button" class="btn-primary sgs-claim-btn" data-sgs-claim="${escapeHtml(god.id)}">揭晓专属神将</button>
+        </div>`;
+    }
+
+    const offerCards = (offerRes.offerIds || []).map((id, idx) => {
+      const g = sgsGenerals.find(item => item.id === id);
+      if (!g) return "";
+      return `
+        <button type="button" class="sgs-blind-card" data-sgs-claim="${escapeHtml(g.id)}">
+          ${getFactionChipHtml(g.faction)}
+          <div class="sgs-blind-title">「${escapeHtml(g.title)}」</div>
+          <div class="sgs-blind-cta">线索签 ${idx + 1} · 翻开看看</div>
+        </button>`;
+    }).join("");
+
+    return `
+      <div class="sgs-reward-head">
+        <div class="sgs-reward-kicker-row">
+          <span class="sgs-kicker">三科全齐，今晚 3 选 1 盲盒翻牌</span>
+          <span class="sgs-chip-meta">已收集 ${unlockedCount} / ${totalCount} 位</span>
+        </div>
+        <button type="button" class="sgs-link-btn" data-sgs-open-modal="1">查看武将册</button>
+      </div>
+      <div class="sgs-reward-desc">先根据“阵营 + 称号”猜猜是谁，再亲手挑 1 张翻开收入武将册（每晚限领 1 位）。</div>
+      <div class="sgs-offer-list">${offerCards}</div>`;
+  }
+
+  function bindSgsSlotEvents(slotEl) {
+    if (!slotEl) return;
+    slotEl.querySelectorAll("[data-sgs-claim]").forEach(btn => {
+      btn.addEventListener("click", async () => {
+        const gid = btn.getAttribute("data-sgs-claim");
+        await handleClaimGeneral(gid);
+      });
+    });
+    slotEl.querySelectorAll("[data-sgs-open-detail]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        openGeneralsModal(btn.getAttribute("data-sgs-open-detail"));
+      });
+    });
+    slotEl.querySelectorAll("[data-sgs-open-modal]").forEach(btn => {
+      btn.addEventListener("click", () => openGeneralsModal());
+    });
+    slotEl.querySelectorAll("[data-sgs-go-study]").forEach(btn => {
+      btn.addEventListener("click", () => hooks.navigateToTab("study"));
+    });
+    slotEl.querySelectorAll("[data-sgs-go-checkin]").forEach(btn => {
+      btn.addEventListener("click", () => hooks.navigateToTab("checkin"));
+    });
+  }
+
+  function renderSanguoshaSlots() {
+    const checkinSlot = document.getElementById("checkinSgsSlot");
+    const studySlot = document.getElementById("studySgsSlot");
+    if (checkinSlot) {
+      checkinSlot.innerHTML = buildSgsCardHtml("checkin");
+      bindSgsSlotEvents(checkinSlot);
+    }
+    if (studySlot) {
+      studySlot.innerHTML = buildSgsCardHtml("study");
+      bindSgsSlotEvents(studySlot);
+    }
+    updateGeneralsHeaderBadge();
+  }
+
+  async function handleClaimGeneral(generalId) {
+    const res = claimSgsGeneral(appState, generalId, sgsGenerals, getTodayLocalDate());
+    if (!res.ok) {
+      if (res.reason === "ALREADY_CLAIMED_TODAY") {
+        hooks.showToast("今晚已经领过武将啦，明天再来翻牌吧", "default", 2200);
+      }
+      return;
+    }
+    saveLocalState();
+    playGentleChime();
+    renderSanguoshaSlots();
+    hooks.showToast(`恭喜解锁「${res.general.name}」（${res.general.title}）`, "success", 2800);
+    if (typeof hooks.flushPendingCheckinIfToday === "function") {
+      await hooks.flushPendingCheckinIfToday();
+    }
+    if (hooks.getClient()) {
+      syncFromCloud({ silent: true });
+    }
+  }
+
+  // ==================== 武将册弹窗 ====================
+  function openGeneralsModal(focusId = null) {
+    const modal = document.getElementById("generalsModal");
+    if (modal) modal.classList.add("active");
+    updateGeneralsHeaderBadge();
+    if (focusId && (appState.sgsProgress.unlockedIds || []).includes(focusId)) {
+      activeGeneralDetailId = focusId;
+    } else {
+      activeGeneralDetailId = null;
+    }
+    renderGeneralsModalContent();
+  }
+
+  function closeGeneralsModal() {
+    const modal = document.getElementById("generalsModal");
+    if (modal) modal.classList.remove("active");
+  }
+
+  function renderGeneralsModalContent() {
+    const listView = document.getElementById("generalsListView");
+    const detailView = document.getElementById("generalDetailView");
+    const grid = document.getElementById("generalsGrid");
+    if (!listView || !detailView || !grid) return;
+
+    const unlockedSet = new Set(appState.sgsProgress.unlockedIds || []);
+
+    if (activeGeneralDetailId && unlockedSet.has(activeGeneralDetailId)) {
+      const g = sgsGenerals.find(item => item.id === activeGeneralDetailId);
+      if (g) {
+        listView.style.display = "none";
+        detailView.style.display = "block";
+        const skillsHtml = (g.skills || []).map(sk => `
+          <div class="sgs-skill-item">
+            <div class="sgs-skill-name">${escapeHtml(sk.name)}</div>
+            <div class="sgs-skill-desc">${escapeHtml(sk.desc)}</div>
+          </div>`).join("");
+        const quotesHtml = (g.quotes || []).map(q => `<div>“${escapeHtml(q)}”</div>`).join("");
+        detailView.innerHTML = `
+          <button type="button" class="btn-secondary" id="btnCloseGeneralDetail">返回武将册</button>
+          <div class="sgs-detail-card">
+            <div class="sgs-reward-kicker-row">
+              ${getFactionChipHtml(g.faction)}
+              <span class="sgs-chip-meta">${escapeHtml(g.pack)}</span>
+              <span class="sgs-chip-meta">体力 ${g.hp}</span>
+              ${g.isGod ? `<span class="sgs-chip-meta">第 ${g.milestoneAt} 位里程碑</span>` : ""}
+            </div>
+            <div class="sgs-detail-title-row">
+              <h3 class="sgs-detail-name">${escapeHtml(g.name)}</h3>
+              <span class="sgs-detail-epithet">${escapeHtml(g.title)}</span>
+            </div>
+            <div class="sgs-skill-list">${skillsHtml}</div>
+            ${quotesHtml ? `<div class="sgs-quote-box">${quotesHtml}</div>` : ""}
+            ${g.history ? `<div class="sgs-history-box"><strong>历史典故：</strong>${escapeHtml(g.history)}</div>` : ""}
+          </div>`;
+        const backBtn = document.getElementById("btnCloseGeneralDetail");
+        if (backBtn) {
+          backBtn.addEventListener("click", () => {
+            activeGeneralDetailId = null;
+            renderGeneralsModalContent();
+          });
+        }
+        return;
+      }
+      activeGeneralDetailId = null;
+    }
+
+    detailView.style.display = "none";
+    listView.style.display = "block";
+
+    let list = sgsGenerals;
+    if (activeGeneralsFaction === "已解锁") {
+      list = sgsGenerals.filter(g => unlockedSet.has(g.id));
+    } else if (activeGeneralsFaction !== "全部") {
+      list = sgsGenerals.filter(g => g.faction === activeGeneralsFaction);
+    }
+
+    if (list.length === 0) {
+      grid.innerHTML = `
+        <div class="study-empty-box">
+          <div class="study-empty-title">还没有解锁这里的武将</div>
+          <div class="study-empty-sub">每天完成英语、数学、独角兽写作 3 项，就能翻牌解锁 1 位三国名将。</div>
+        </div>`;
+      return;
+    }
+
+    grid.innerHTML = list.map(g => {
+      const unlocked = unlockedSet.has(g.id);
+      const orderTag = g.isGod ? `里程碑 #${g.milestoneAt}` : `#${String(g.order).padStart(2, "0")}`;
+      if (unlocked) {
+        const skillNames = (g.skills || []).map(s => s.name).join(" · ");
+        return `
+          <button type="button" class="sgs-general-card" data-general-id="${escapeHtml(g.id)}">
+            <div class="sgs-card-top">
+              ${getFactionChipHtml(g.faction)}
+              <span class="sgs-order-tag">${orderTag}</span>
+            </div>
+            <div class="sgs-card-name">${escapeHtml(g.name)}</div>
+            <div class="sgs-card-sub">${escapeHtml(g.title)} · ${escapeHtml(skillNames)}</div>
+          </button>`;
+      }
+      return `
+        <button type="button" class="sgs-general-card locked" data-general-id="${escapeHtml(g.id)}">
+          <div class="sgs-card-top">
+            ${getFactionChipHtml(g.faction)}
+            <span class="sgs-order-tag">${orderTag} · 待解锁</span>
+          </div>
+          <div class="sgs-card-name">「${escapeHtml(g.title)}」</div>
+          <div class="sgs-card-sub">${g.isGod ? `累计解锁第 ${g.milestoneAt} 位时降临` : "三科全齐后有机会翻牌解锁"}</div>
+        </button>`;
+    }).join("");
+
+    grid.querySelectorAll("[data-general-id]").forEach(card => {
+      card.addEventListener("click", () => {
+        const id = card.getAttribute("data-general-id");
+        if (!unlockedSet.has(id)) {
+          hooks.showToast("完成英语、数学、独角兽写作 3 项即可翻牌解锁", "default", 2200);
+          return;
+        }
+        activeGeneralDetailId = id;
+        renderGeneralsModalContent();
+      });
+    });
+  }
+
+  // ==================== 视图 1：今日共学 ====================
+  function renderStudyTodayView() {
+    ensureTodayPlan();
+    const ds = appState.dailyStudy;
+    const writingSet = getTodayWritingSet();
+    const methodDone = writingSet.has("看心法");
+    const sentencesDone = writingSet.has("抄金句");
+    const wechatDone = writingSet.has("看独角兽公众号");
+
+    // 步骤 1：看心法
+    const method = methods.find(m => m.id === ds.methodId) || methods[0];
+    const mTitle = document.getElementById("studyTodayMethodTitle");
+    const mMnem = document.getElementById("studyTodayMethodMnem");
+    const mCat = document.getElementById("studyTodayMethodCat");
+    const mBody = document.getElementById("studyTodayMethodBody");
+    const mDoneBtn = document.getElementById("btnStudyMethodDone");
+
+    if (method) {
+      if (mTitle) mTitle.textContent = method.name || "核心心法";
+      if (mMnem) mMnem.textContent = method.mnemonic || "";
+      if (mCat) mCat.textContent = method.category || "写作心法";
+      if (mBody) {
+        const detailsHtml = (Array.isArray(method.details) ? method.details : []).map(d =>
+          `<div><strong>${escapeHtml(d.term)}：</strong>${escapeHtml(d.text)}</div>`
+        ).join("");
+        const stepsHtml = (Array.isArray(method.steps) && method.steps.length > 0)
+          ? `<ol class="study-method-steps">${method.steps.map(st => `<li>${escapeHtml(st)}</li>`).join("")}</ol>`
+          : "";
+        const exHtml = method.example ? `<div class="study-method-example">${escapeHtml(method.example)}</div>` : "";
+        mBody.innerHTML = detailsHtml + stepsHtml + exHtml;
+      }
+    }
+    if (mDoneBtn) {
+      mDoneBtn.classList.toggle("checked", methodDone);
+      mDoneBtn.innerHTML = methodDone ? `${CHECK_SVG}<span>已看心法</span>` : "<span>标记已看心法</span>";
+    }
+
+    // 步骤 2：抄金句（2 句）
+    const sentContainer = document.getElementById("studyTodaySentences");
+    const sentDoneBtn = document.getElementById("btnStudyCopyDone");
+    const sentIds = (ds.sentenceIds || []).slice(0, 2);
+    const allMap = new Map(getAllSentences().map(s => [s.id, s]));
+
+    if (sentContainer) {
+      sentContainer.innerHTML = sentIds.map((sid, idx) => {
+        const item = allMap.get(sid);
+        if (!item) return "";
+        const isDone = (ds.sentenceDoneIds || []).includes(sid) || sentencesDone;
+        const textHtml = buildMaskedSentenceHtml(item.sentence, item.mask_words, todayMaskEnabled);
+        return `
+          <article class="study-sentence-item${isDone ? " done" : ""}">
+            <div class="study-sentence-top">
+              <div class="study-tag-row">
+                <span class="sgs-chip-meta">${escapeHtml(getSceneLabel(item.scene))}</span>
+                <span class="sgs-chip-meta">${escapeHtml(item.grade_level || "通用百搭")}</span>
+              </div>
+              <button type="button" class="study-text-btn" data-swap-sent="${idx}">换一句</button>
+            </div>
+            <div class="study-sentence-text">${textHtml}</div>
+            <div class="study-sentence-tip">点拨：${escapeHtml(item.teacher_comment || item.how_to_use || "留意句中的画面及动词细节。")}</div>
+            <div class="study-sentence-foot">
+              <button type="button" class="btn-secondary study-sm-btn${(ds.sentenceDoneIds || []).includes(sid) ? " active-green" : ""}" data-toggle-sent="${escapeHtml(sid)}">
+                ${(ds.sentenceDoneIds || []).includes(sid) ? `${CHECK_SVG}<span>本句已抄背</span>` : "<span>标记本句已抄背</span>"}
+              </button>
+            </div>
+          </article>`;
+      }).join("");
+      bindMaskRevealEvents(sentContainer);
+      sentContainer.querySelectorAll("[data-swap-sent]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const slotIdx = Number(btn.getAttribute("data-swap-sent"));
+          const currentIds = [...(appState.dailyStudy.sentenceIds || [])];
+          const oldId = currentIds[slotIdx];
+          const next = pickSentenceCandidates(1, currentIds);
+          if (next.length === 0) return;
+          currentIds[slotIdx] = next[0];
+          appState.dailyStudy.sentenceIds = currentIds;
+          appState.dailyStudy.sentenceDoneIds = (appState.dailyStudy.sentenceDoneIds || []).filter(id => id !== oldId);
+          saveLocalState();
+          renderStudyTodayView();
+          playTone(540, 0.08, "sine", 0.035);
+        });
+      });
+      sentContainer.querySelectorAll("[data-toggle-sent]").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          const sid = btn.getAttribute("data-toggle-sent");
+          const doneSet = new Set(appState.dailyStudy.sentenceDoneIds || []);
+          const willDone = !doneSet.has(sid);
+          if (willDone) {
+            doneSet.add(sid);
+            if (!appState.sentenceStatus[sid]) appState.sentenceStatus[sid] = {};
+            appState.sentenceStatus[sid].memorized = true;
+            appState.sentenceStatus[sid].needPractice = false;
+            playGentleChime();
+          } else {
+            doneSet.delete(sid);
+          }
+          appState.dailyStudy.sentenceDoneIds = Array.from(doneSet);
+          saveLocalState();
+          const allDoneNow = (appState.dailyStudy.sentenceIds || []).slice(0, 2).every(id => doneSet.has(id));
+          if (allDoneNow && !getTodayWritingSet().has("抄金句")) {
+            await hooks.setTodayWritingItem("抄金句", true);
+            hooks.showToast("2 句好句完成，已自动同步勾选「抄金句」", "success", 2400);
+          } else if (!allDoneNow && getTodayWritingSet().has("抄金句") && !willDone) {
+            await hooks.setTodayWritingItem("抄金句", false);
+          }
+          renderStudyTodayView();
+          renderSentencePocket();
+        });
+      });
+    }
+
+    if (sentDoneBtn) {
+      sentDoneBtn.classList.toggle("checked", sentencesDone);
+      sentDoneBtn.innerHTML = sentencesDone ? `${CHECK_SVG}<span>已抄金句</span>` : "<span>直接勾选抄金句</span>";
+    }
+
+    // 步骤 3：看独角兽公众号 + 观察灵感
+    const promptEl = document.getElementById("studyTodayPromptText");
+    if (promptEl) promptEl.textContent = ds.promptText || "今天在身边发现一件最小但最有趣的事是什么？";
+    const wechatBtn = document.getElementById("btnStudyWechatDone");
+    if (wechatBtn) {
+      wechatBtn.classList.toggle("checked", wechatDone);
+      wechatBtn.innerHTML = wechatDone ? `${CHECK_SVG}<span>已看公众号</span>` : "<span>标记已看公众号</span>";
+    }
+
+    // 同步胶囊
+    const doneCount = [wechatDone, methodDone, sentencesDone].filter(Boolean).length;
+    const progressEl = document.getElementById("studyTodayProgressPill");
+    if (progressEl) {
+      progressEl.textContent = `写作进度 ${doneCount} / 3 项`;
+      progressEl.classList.toggle("all-done", doneCount === 3);
+    }
+
+    renderSanguoshaSlots();
+  }
+
+  // ==================== 视图 2：心法好句库 ====================
+  function renderMethodsList() {
+    const grid = document.getElementById("studyMethodsGrid");
+    const detail = document.getElementById("studyMethodDetail");
+    const filterRow = document.getElementById("studyMethodFilterRow");
+    if (!grid) return;
+
+    if (activeMethodDetailId && detail) {
+      const m = methods.find(item => item.id === activeMethodDetailId);
+      if (m) {
+        if (filterRow) filterRow.style.display = "none";
+        grid.style.display = "none";
+        detail.style.display = "block";
+        const detailsHtml = (Array.isArray(m.details) ? m.details : []).map(d =>
+          `<div><strong>${escapeHtml(d.term)}：</strong>${escapeHtml(d.text)}</div>`
+        ).join("");
+        const stepsHtml = (Array.isArray(m.steps) && m.steps.length > 0)
+          ? `<div class="study-subhead">实操步骤</div><ol class="study-method-steps">${m.steps.map(st => `<li>${escapeHtml(st)}</li>`).join("")}</ol>`
+          : "";
+        const exHtml = m.example ? `<div class="study-subhead">课堂范例</div><div class="study-method-example">${escapeHtml(m.example)}</div>` : "";
+        detail.innerHTML = `
+          <button type="button" class="btn-secondary" id="btnBackMethods">返回心法目录</button>
+          <div class="study-card study-detail-card">
+            <div class="study-tag-row">
+              <span class="sgs-chip-meta">${escapeHtml(m.category)}</span>
+              ${m.tag ? `<span class="sgs-chip-meta">${escapeHtml(m.tag)}</span>` : ""}
+              ${m.source ? `<span class="sgs-chip-meta">${escapeHtml(m.source)}</span>` : ""}
+            </div>
+            <h3 class="study-detail-title">${escapeHtml(m.name)}</h3>
+            <div class="study-mnemonic-box">${escapeHtml(m.mnemonic)}</div>
+            <div class="study-method-body">${detailsHtml}</div>
+            ${stepsHtml}
+            ${exHtml}
+            <div class="study-action-row">
+              <button type="button" class="btn-primary" id="btnMarkMethodSeen">标记已看并同步今日打卡</button>
+            </div>
+          </div>`;
+        document.getElementById("btnBackMethods")?.addEventListener("click", () => {
+          activeMethodDetailId = null;
+          renderMethodsList();
+        });
+        document.getElementById("btnMarkMethodSeen")?.addEventListener("click", async () => {
+          const set = new Set(appState.dailyStudy.reviewedMethodIds || []);
+          set.add(m.id);
+          appState.dailyStudy.reviewedMethodIds = Array.from(set);
+          appState.dailyStudy.methodDone = true;
+          saveLocalState();
+          await hooks.setTodayWritingItem("看心法", true);
+          playGentleChime();
+          hooks.showToast("已记入温习并同步勾选「看心法」", "success", 2200);
+          renderMethodsList();
+          renderStudyTodayView();
+        });
+        return;
+      }
+      activeMethodDetailId = null;
+    }
+
+    if (filterRow) filterRow.style.display = "flex";
+    if (detail) detail.style.display = "none";
+    grid.style.display = "flex";
+
+    const filtered = methodCategoryFilter === "全部"
+      ? methods
+      : methods.filter(m => m.category === methodCategoryFilter);
+
+    grid.innerHTML = filtered.map((m, idx) => {
+      const reviewed = (appState.dailyStudy.reviewedMethodIds || []).includes(m.id);
+      return `
+        <button type="button" class="study-dir-row" data-method-id="${escapeHtml(m.id)}">
+          <div class="study-dir-left">
+            <span class="study-dir-num">${idx + 1}</span>
+            <div>
+              <div class="study-dir-head">
+                <span class="study-dir-title">${escapeHtml(m.name)}</span>
+                <span class="sgs-chip-meta">${escapeHtml(m.category)}</span>
+                ${reviewed ? '<span class="sgs-chip-meta sgs-chip-success">已看</span>' : ""}
+              </div>
+              <div class="study-dir-mnem">${escapeHtml(m.mnemonic)}</div>
+            </div>
+          </div>
+          ${ICON_CHEVRON_RIGHT}
+        </button>`;
+    }).join("");
+
+    grid.querySelectorAll("[data-method-id]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeMethodDetailId = btn.getAttribute("data-method-id");
+        renderMethodsList();
+      });
+    });
+  }
+
+  function renderSentencePocket() {
+    const container = document.getElementById("studySentenceGrid");
+    const countEl = document.getElementById("studySentenceCount");
+    if (!container) return;
+
+    const all = getAllSentences();
+    const filtered = all.filter(item => {
+      const st = appState.sentenceStatus[item.id] || {};
+      if (sentenceFilter.scene === "FAV") {
+        if (!st.favorite) return false;
+      } else if (sentenceFilter.scene === "CUSTOM") {
+        if (!item.isCustom) return false;
+      } else if (sentenceFilter.scene !== "全部") {
+        if (item.scene !== sentenceFilter.scene) return false;
+      }
+      if (sentenceFilter.grade !== "全部年级" && item.grade_level !== sentenceFilter.grade) return false;
+      if (sentenceFilter.unmasteredOnly && st.memorized) return false;
+      if (sentenceFilter.search) {
+        const kw = sentenceFilter.search.toLowerCase();
+        const hit = [item.sentence, item.title, item.teacher_comment, item.how_to_use, item.source]
+          .some(v => (v || "").toLowerCase().includes(kw));
+        if (!hit) return false;
+      }
+      return true;
+    });
+
+    const priority = (item) => {
+      const st = appState.sentenceStatus[item.id] || {};
+      if (st.needPractice) return 0;
+      if (!st.memorized) return 1;
+      return 2;
+    };
+    filtered.sort((a, b) => priority(a) - priority(b));
+    if (countEl) countEl.textContent = `共 ${filtered.length} 条好句`;
+
+    if (filtered.length === 0) {
+      container.innerHTML = `
+        <div class="study-empty-box">
+          <div class="study-empty-title">没有找到符合条件的好句</div>
+          <div class="study-empty-sub">试试清空搜索词、关闭“仅看未背牢”，或点击“收录好句”添加摘抄。</div>
+        </div>`;
+      return;
+    }
+
+    container.innerHTML = filtered.map(item => {
+      const st = appState.sentenceStatus[item.id] || {};
+      const isFav = Boolean(st.favorite);
+      const isMem = Boolean(st.memorized);
+      const needP = Boolean(st.needPractice);
+      const sid = escapeHtml(item.id);
+      return `
+        <article class="study-sentence-card${isMem ? " mastered" : ""}" data-sid="${sid}">
+          <div class="study-sentence-top">
+            <div class="study-tag-row">
+              <span class="sgs-chip-meta">${escapeHtml(getSceneLabel(item.scene))}</span>
+              <span class="sgs-chip-meta">${escapeHtml(item.grade_level || "通用百搭")}</span>
+              ${isMem ? '<span class="sgs-chip-meta sgs-chip-success">已背牢</span>' : ""}
+            </div>
+            <div class="study-tag-row">
+              ${item.isCustom ? `<button type="button" class="study-danger-link" data-del-sent="${sid}">删除</button>` : ""}
+              <button type="button" class="study-star-btn${isFav ? " active" : ""}" data-fav-sent="${sid}" aria-label="收藏好句">${isFav ? ICON_STAR_FILLED : ICON_STAR_EMPTY}</button>
+            </div>
+          </div>
+          <div class="study-sentence-text">${buildMaskedSentenceHtml(item.sentence, item.mask_words, sentenceFilter.maskMode)}</div>
+          <div class="study-sentence-tip"><strong>老师点拨：</strong>${escapeHtml(item.teacher_comment || "精妙生动的好句。")}</div>
+          <div class="study-sentence-tip"><strong>仿写思路：</strong>${escapeHtml(item.how_to_use || "适时套用于相应作文场景。")}</div>
+          <div class="study-action-row">
+            <button type="button" class="btn-secondary study-sm-btn${needP ? " active-amber" : ""}" data-prac-sent="${sid}">${needP ? "再练练（已置顶）" : "再练练"}</button>
+            <button type="button" class="btn-primary study-sm-btn${isMem ? " active-green" : ""}" data-mem-sent="${sid}">${isMem ? `${CHECK_SVG}<span>已背牢</span>` : "<span>标记已背牢</span>"}</button>
+          </div>
+        </article>`;
+    }).join("");
+
+    bindMaskRevealEvents(container);
+    container.querySelectorAll("[data-fav-sent]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const sid = btn.getAttribute("data-fav-sent");
+        if (!appState.sentenceStatus[sid]) appState.sentenceStatus[sid] = {};
+        appState.sentenceStatus[sid].favorite = !appState.sentenceStatus[sid].favorite;
+        saveLocalState();
+        renderSentencePocket();
+      });
+    });
+    container.querySelectorAll("[data-prac-sent]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const sid = btn.getAttribute("data-prac-sent");
+        if (!appState.sentenceStatus[sid]) appState.sentenceStatus[sid] = {};
+        appState.sentenceStatus[sid].needPractice = !appState.sentenceStatus[sid].needPractice;
+        if (appState.sentenceStatus[sid].needPractice) appState.sentenceStatus[sid].memorized = false;
+        saveLocalState();
+        renderSentencePocket();
+        renderStudyTodayView();
+      });
+    });
+    container.querySelectorAll("[data-mem-sent]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const sid = btn.getAttribute("data-mem-sent");
+        if (!appState.sentenceStatus[sid]) appState.sentenceStatus[sid] = {};
+        const nextVal = !appState.sentenceStatus[sid].memorized;
+        appState.sentenceStatus[sid].memorized = nextVal;
+        if (nextVal) {
+          appState.sentenceStatus[sid].needPractice = false;
+          playGentleChime();
+        }
+        saveLocalState();
+        renderSentencePocket();
+        renderStudyTodayView();
+      });
+    });
+    container.querySelectorAll("[data-del-sent]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const sid = btn.getAttribute("data-del-sent");
+        if (!window.confirm("确定要删除这条个人摘录的好句吗？")) return;
+        appState.customSentences = appState.customSentences.filter(s => s.id !== sid);
+        delete appState.sentenceStatus[sid];
+        saveLocalState();
+        renderSentencePocket();
+        renderStudyTodayView();
+      });
+    });
+  }
+
+  function renderFlipCard() {
+    if (magicFlips.length === 0) return;
+    const item = magicFlips[currentFlipIndex];
+    const front = document.getElementById("studyFlipFront");
+    const back = document.getElementById("studyFlipBack");
+    const tip = document.getElementById("studyFlipTip");
+    const counter = document.getElementById("studyFlipCounter");
+    const inner = document.getElementById("studyFlipInner");
+    if (front) front.textContent = item.dry;
+    if (back) back.textContent = item.magic;
+    if (tip) tip.textContent = item.tip;
+    if (counter) counter.textContent = `${currentFlipIndex + 1} / ${magicFlips.length}`;
+    if (inner) inner.classList.remove("flipped");
+  }
+
+  // ==================== 视图 3：日记成长台 ====================
+  function renderExamTopics() {
+    const pills = document.getElementById("studyExamTopicPills");
+    const detail = document.getElementById("studyExamTopicDetail");
+    if (!pills || examTopics.length === 0) return;
+    pills.innerHTML = examTopics.map(t =>
+      `<button type="button" class="filter-chip${t.id === selectedTopicId ? " active" : ""}" data-topic-id="${escapeHtml(t.id)}">${escapeHtml(t.title)}</button>`
+    ).join("");
+    pills.querySelectorAll("[data-topic-id]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        selectedTopicId = btn.getAttribute("data-topic-id");
+        renderExamTopics();
+      });
+    });
+    const topic = examTopics.find(t => t.id === selectedTopicId);
+    if (detail && topic) {
+      detail.innerHTML = `
+        <div class="study-tag-row">
+          <strong>${escapeHtml(topic.title)}（${escapeHtml(topic.grade)}）</strong>
+          <span class="sgs-chip-meta">推荐：${escapeHtml((topic.recommended_methods || []).join("、"))}</span>
+        </div>
+        <div class="study-sentence-tip"><strong>避坑提醒：</strong>${escapeHtml(topic.pitfall)}</div>
+        <div class="study-sentence-tip"><strong>破题思路：</strong>${escapeHtml(topic.tip)}</div>`;
+    }
+  }
+
+  function getOutlinePlainText() {
+    if (currentBlockMode === "far-near-person") {
+      const far = document.getElementById("studyInputFar")?.value.trim() || "窗外黑漆漆的一片，只有几颗星星在眨眼";
+      const near = document.getElementById("studyInputNear")?.value.trim() || "书桌上的台灯亮着暖黄色的光";
+      const person = document.getElementById("studyInputPerson")?.value.trim() || "我握着笔，脑海里浮现出今天好玩的一幕";
+      return `${far}，${near}。${person}。`;
+    }
+    const p1 = document.getElementById("studyInputPunch1")?.value.trim() || "他快速放下沉甸甸的书包";
+    const p2 = document.getElementById("studyInputPunch2")?.value.trim() || "大步流星跨到窗台前";
+    const p3 = document.getElementById("studyInputPunch3")?.value.trim() || "猛地推开了紧闭了一整天的窗户！";
+    return `${p1}，${p2}，${p3}`;
+  }
+
+  function updateBlockPreview() {
+    const el = document.getElementById("studyBlockPreview");
+    if (el) el.textContent = getOutlinePlainText();
+  }
+
+  function updateDiaryStats(text) {
+    const el = document.getElementById("studyDiaryDraftStats");
+    if (!el) return;
+    const raw = text || "";
+    const chars = raw.replace(/\s+/g, "").length;
+    const paras = raw.split(/\n+/).map(s => s.trim()).filter(Boolean).length;
+    el.textContent = `当前：${chars} 字 · ${paras} 段`;
+  }
+
+  function saveDraftLocal(text) {
+    try { localStorage.setItem(STUDY_DIARY_DRAFT_KEY, text || ""); } catch (_) {}
+  }
+
+  function renderDiaryArchive() {
+    const listEl = document.getElementById("studyDiaryArchiveList");
+    const countEl = document.getElementById("studyDiaryArchiveCount");
+    const entries = Array.isArray(appState.diaryEntries) ? appState.diaryEntries : [];
+    if (countEl) countEl.textContent = `共 ${entries.length} 篇`;
+    if (!listEl) return;
+
+    if (entries.length === 0) {
+      listEl.innerHTML = `
+        <div class="study-empty-box">
+          <div class="study-empty-title">还没有存档的日记</div>
+          <div class="study-empty-sub">日常写好的日记可随时贴到这里获取提示词点评并留档成长记录（不占用每日打卡名额）。</div>
+        </div>`;
+      return;
+    }
+
+    listEl.innerHTML = entries.map(entry => {
+      const sid = escapeHtml(entry.id);
+      const displayBody = entry.revisedText || entry.originalText || "";
+      const len = displayBody.replace(/\s+/g, "").length;
+      let statusLabel = "初稿留档";
+      let statusCls = "";
+      if (entry.revisedText && entry.reviewFeedback) { statusLabel = "已改稿复评"; statusCls = "sgs-chip-success"; }
+      else if (entry.revisedText) { statusLabel = "已改稿"; }
+      else if (entry.feedback) { statusLabel = "已点评"; }
+      return `
+        <article class="study-archive-card">
+          <div class="study-sentence-top">
+            <div>
+              <div class="study-archive-title">${escapeHtml(entry.title)}</div>
+              <div class="study-archive-meta">${escapeHtml(entry.date)} · ${len} 字</div>
+            </div>
+            <span class="sgs-chip-meta ${statusCls}">${statusLabel}</span>
+          </div>
+          <div class="study-archive-snippet">${escapeHtml(displayBody)}</div>
+          <div class="study-action-row">
+            <button type="button" class="btn-secondary study-sm-btn" data-load-diary="${sid}">查看 / 改稿</button>
+            <button type="button" class="study-danger-link" data-del-diary="${sid}">删除</button>
+          </div>
+        </article>`;
+    }).join("");
+
+    listEl.querySelectorAll("[data-load-diary]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const entry = appState.diaryEntries.find(e => e.id === btn.getAttribute("data-load-diary"));
+        if (!entry) return;
+        activeDiaryEntryId = entry.id;
+        document.getElementById("studyDiaryTitle").value = entry.title || "";
+        document.getElementById("studyDiaryDraft").value = entry.originalText || "";
+        document.getElementById("studyDiaryFeedback").value = entry.feedback || "";
+        document.getElementById("studyDiaryRevised").value = entry.revisedText || "";
+        document.getElementById("studyDiaryReviewFeedback").value = entry.reviewFeedback || "";
+        updateDiaryStats(entry.originalText || "");
+        hooks.showToast(`已载入《${entry.title}》`, "default", 1600);
+      });
+    });
+
+    listEl.querySelectorAll("[data-del-diary]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        if (!window.confirm("确定要删除这篇日记存档吗？")) return;
+        const id = btn.getAttribute("data-del-diary");
+        appState.diaryEntries = appState.diaryEntries.filter(e => e.id !== id);
+        if (activeDiaryEntryId === id) activeDiaryEntryId = null;
+        saveLocalState();
+        renderDiaryArchive();
+      });
+    });
+  }
+
+  // ==================== 字词本 & 36 题小测弹窗 ====================
+  function renderWordbook() {
+    const grid = document.getElementById("studyWordbookGrid");
+    if (!grid) return;
+    if (appState.wordbook.length === 0) {
+      grid.innerHTML = `<div class="study-empty-box"><div class="study-empty-title">错字本还是空的</div><div class="study-empty-sub">平时写错的字随时记在这里反复巩固。</div></div>`;
+      return;
+    }
+    grid.innerHTML = appState.wordbook.map(w => {
+      const sid = escapeHtml(w.id);
+      return `
+        <div class="study-word-card${w.remembered ? " remembered" : ""}">
+          <div class="study-word-head">
+            <div class="study-char-box">${escapeHtml((w.correctWord || "字")[0])}</div>
+            <div>
+              <div class="study-word-wrong">误写：${escapeHtml(w.wrongWord)}</div>
+              <div class="study-word-correct">正字：${escapeHtml(w.correctWord)}</div>
+            </div>
+          </div>
+          <div class="study-sentence-tip">要点：${escapeHtml(w.note || "注意字形结构。")}</div>
+          <div class="study-action-row">
+            <button type="button" class="btn-secondary study-sm-btn" data-toggle-word="${sid}">${w.remembered ? "已掌握" : "标记掌握"}</button>
+            <button type="button" class="study-danger-link" data-del-word="${sid}">移除</button>
+          </div>
+        </div>`;
+    }).join("");
+
+    grid.querySelectorAll("[data-toggle-word]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const item = appState.wordbook.find(w => w.id === btn.getAttribute("data-toggle-word"));
+        if (!item) return;
+        item.remembered = !item.remembered;
+        if (item.remembered) playGentleChime();
+        saveLocalState();
+        renderWordbook();
+      });
+    });
+    grid.querySelectorAll("[data-del-word]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const id = btn.getAttribute("data-del-word");
+        appState.wordbook = appState.wordbook.filter(w => w.id !== id);
+        saveLocalState();
+        renderWordbook();
+      });
+    });
+  }
+
+  function startQuizRound() {
+    let pool = quizzes;
+    if (quizFilterType !== "全部混合") {
+      pool = quizzes.filter(q => q.type === quizFilterType);
+    }
+    currentQuizRound = [...pool].sort(() => 0.5 - Math.random()).slice(0, 5);
+    currentQuizIndex = 0;
+    currentRoundScore = 0;
+    renderCurrentQuiz();
+  }
+
+  function renderCurrentQuiz() {
+    const play = document.getElementById("studyQuizPlayArea");
+    const summary = document.getElementById("studyQuizSummaryArea");
+    if (!play || !summary) return;
+    if (currentQuizIndex >= currentQuizRound.length) {
+      play.style.display = "none";
+      summary.style.display = "block";
+      const sc = document.getElementById("studyQuizRoundScore");
+      if (sc) sc.textContent = `本轮答对 ${currentRoundScore} / ${currentQuizRound.length} 题`;
+      return;
+    }
+    play.style.display = "block";
+    summary.style.display = "none";
+    const q = currentQuizRound[currentQuizIndex];
+    const bar = document.getElementById("studyQuizProgressFill");
+    const step = document.getElementById("studyQuizStepLabel");
+    const qText = document.getElementById("studyQuizQuestion");
+    const opts = document.getElementById("studyQuizOptions");
+    const exp = document.getElementById("studyQuizExplain");
+    const nextBtn = document.getElementById("btnQuizNext");
+
+    if (bar) bar.style.width = `${((currentQuizIndex + 1) / currentQuizRound.length) * 100}%`;
+    if (step) step.textContent = `第 ${currentQuizIndex + 1} / ${currentQuizRound.length} 题 · ${q.type}`;
+    if (qText) qText.textContent = q.q;
+    if (exp) exp.style.display = "none";
+    if (nextBtn) nextBtn.style.display = "none";
+    if (opts) {
+      opts.innerHTML = (q.options || []).map((opt, idx) =>
+        `<button type="button" class="study-quiz-opt" data-opt-idx="${idx}">${escapeHtml(opt)}</button>`
+      ).join("");
+      opts.querySelectorAll("[data-opt-idx]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const picked = Number(btn.getAttribute("data-opt-idx"));
+          opts.querySelectorAll(".study-quiz-opt").forEach((b, i) => {
+            b.disabled = true;
+            if (i === q.answer) b.classList.add("correct");
+            else if (i === picked) b.classList.add("wrong");
+          });
+          if (picked === q.answer) {
+            currentRoundScore += 1;
+            playGentleChime();
+          } else {
+            playTone(300, 0.14, "triangle", 0.04);
+          }
+          if (exp) {
+            exp.innerHTML = `<strong>${picked === q.answer ? "答对了。" : "再记一下。"}</strong> ${escapeHtml(q.explain || "")}`;
+            exp.style.display = "block";
+          }
+          if (nextBtn) {
+            nextBtn.style.display = "inline-flex";
+            nextBtn.textContent = currentQuizIndex === currentQuizRound.length - 1 ? "查看成绩" : "下一题";
+          }
+        });
+      });
+    }
+  }
+
+  function refreshAllViews() {
+    renderStudyTodayView();
+    renderMethodsList();
+    renderSentencePocket();
+    renderFlipCard();
+    renderExamTopics();
+    updateBlockPreview();
+    renderDiaryArchive();
+    renderWordbook();
+    updateSoundToggleIcon();
+    updateStudySyncBadge();
+    updateGeneralsHeaderBadge();
+    const gModal = document.getElementById("generalsModal");
+    if (gModal && gModal.classList.contains("active")) {
+      renderGeneralsModalContent();
+    }
+  }
+
+  function bindStaticEvents() {
+    // 书房子视图切换
+    document.querySelectorAll("[data-study-sub]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeStudySub = btn.getAttribute("data-study-sub");
+        document.querySelectorAll("[data-study-sub]").forEach(b => b.classList.toggle("active", b === btn));
+        document.getElementById("studyPaneToday").style.display = activeStudySub === "today" ? "block" : "none";
+        document.getElementById("studyPaneLibrary").style.display = activeStudySub === "library" ? "block" : "none";
+        document.getElementById("studyPaneDiary").style.display = activeStudySub === "diary" ? "block" : "none";
+      });
+    });
+
+    // 心法好句库二级切换
+    document.querySelectorAll("[data-lib-sub]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeLibSub = btn.getAttribute("data-lib-sub");
+        document.querySelectorAll("[data-lib-sub]").forEach(b => b.classList.toggle("active", b === btn));
+        document.getElementById("studyLibMethods").style.display = activeLibSub === "methods" ? "block" : "none";
+        document.getElementById("studyLibSentences").style.display = activeLibSub === "sentences" ? "block" : "none";
+        document.getElementById("studyLibFlips").style.display = activeLibSub === "flips" ? "block" : "none";
+      });
+    });
+
+    // 顶部工具按钮
+    document.getElementById("btnOpenGenerals")?.addEventListener("click", () => openGeneralsModal());
+    document.getElementById("btnCloseGenerals")?.addEventListener("click", closeGeneralsModal);
+    document.getElementById("generalsModal")?.addEventListener("click", (e) => {
+      if (e.target.id === "generalsModal") closeGeneralsModal();
+    });
+    document.querySelectorAll("#generalsFactionFilters .filter-chip").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeGeneralsFaction = btn.getAttribute("data-faction");
+        activeGeneralDetailId = null;
+        document.querySelectorAll("#generalsFactionFilters .filter-chip").forEach(b => b.classList.toggle("active", b === btn));
+        renderGeneralsModalContent();
+      });
+    });
+
+    document.getElementById("btnOpenWordQuiz")?.addEventListener("click", () => {
+      document.getElementById("wordquizModal")?.classList.add("active");
+      renderWordbook();
+    });
+    document.getElementById("btnCloseWordQuiz")?.addEventListener("click", () => {
+      document.getElementById("wordquizModal")?.classList.remove("active");
+    });
+    document.getElementById("wordquizModal")?.addEventListener("click", (e) => {
+      if (e.target.id === "wordquizModal") document.getElementById("wordquizModal").classList.remove("active");
+    });
+    document.querySelectorAll("[data-wq-sub]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const sub = btn.getAttribute("data-wq-sub");
+        document.querySelectorAll("[data-wq-sub]").forEach(b => b.classList.toggle("active", b === btn));
+        document.getElementById("studyWqWordbook").style.display = sub === "wordbook" ? "block" : "none";
+        document.getElementById("studyWqQuiz").style.display = sub === "quiz" ? "block" : "none";
+        if (sub === "quiz" && currentQuizRound.length === 0) startQuizRound();
+      });
+    });
+
+    document.getElementById("btnStudySoundToggle")?.addEventListener("click", () => {
+      appState.soundMuted = !appState.soundMuted;
+      saveLocalState();
+      updateSoundToggleIcon();
+      hooks.showToast(appState.soundMuted ? "已开启静音" : "已开启提示音", "default", 1400);
+    });
+
+    document.getElementById("btnStudySyncNow")?.addEventListener("click", () => {
+      if (!hooks.getClient()) {
+        hooks.showToast("前往「授权设置」填写 Token 后即可云端同步", "default", 2400);
+        hooks.navigateToTab("settings");
+        return;
+      }
+      syncFromCloud({ silent: false });
+    });
+
+    document.getElementById("btnStudyTipToSettings")?.addEventListener("click", () => hooks.navigateToTab("settings"));
+
+    // 今日共学按钮
+    document.getElementById("btnStudySwapMethod")?.addEventListener("click", () => {
+      if (methods.length <= 1) return;
+      const idx = methods.findIndex(m => m.id === appState.dailyStudy.methodId);
+      appState.dailyStudy.methodId = methods[(idx + 1) % methods.length].id;
+      saveLocalState();
+      renderStudyTodayView();
+    });
+
+    document.getElementById("btnStudyMethodDone")?.addEventListener("click", async () => {
+      const nextVal = !getTodayWritingSet().has("看心法");
+      if (nextVal && appState.dailyStudy.methodId) {
+        const set = new Set(appState.dailyStudy.reviewedMethodIds || []);
+        set.add(appState.dailyStudy.methodId);
+        appState.dailyStudy.reviewedMethodIds = Array.from(set);
+        playGentleChime();
+      }
+      appState.dailyStudy.methodDone = nextVal;
+      saveLocalState();
+      await hooks.setTodayWritingItem("看心法", nextVal);
+      renderStudyTodayView();
+      renderMethodsList();
+    });
+
+    document.getElementById("btnStudyToggleMask")?.addEventListener("click", (e) => {
+      todayMaskEnabled = !todayMaskEnabled;
+      e.currentTarget.classList.toggle("active", todayMaskEnabled);
+      e.currentTarget.textContent = todayMaskEnabled ? "关闭挖空" : "挖空背诵";
+      renderStudyTodayView();
+    });
+
+    document.getElementById("btnStudyCopyDone")?.addEventListener("click", async () => {
+      const nextVal = !getTodayWritingSet().has("抄金句");
+      if (nextVal) playGentleChime();
+      await hooks.setTodayWritingItem("抄金句", nextVal);
+      renderStudyTodayView();
+    });
+
+    document.getElementById("btnStudyRefreshPrompt")?.addEventListener("click", () => {
+      if (gachaPrompts.length === 0) return;
+      const others = gachaPrompts.filter(p => p !== appState.dailyStudy.promptText);
+      const pool = others.length > 0 ? others : gachaPrompts;
+      appState.dailyStudy.promptText = pool[Math.floor(Math.random() * pool.length)];
+      saveLocalState();
+      renderStudyTodayView();
+    });
+
+    document.getElementById("btnStudyWechatDone")?.addEventListener("click", async () => {
+      const nextVal = !getTodayWritingSet().has("看独角兽公众号");
+      if (nextVal) playGentleChime();
+      await hooks.setTodayWritingItem("看独角兽公众号", nextVal);
+      renderStudyTodayView();
+    });
+
+    document.getElementById("btnStudyJumpDiary")?.addEventListener("click", () => {
+      const btn = document.querySelector('[data-study-sub="diary"]');
+      if (btn) btn.click();
+    });
+
+    // 心法分类筛选
+    document.querySelectorAll("#studyMethodFilterRow .filter-chip").forEach(btn => {
+      btn.addEventListener("click", () => {
+        methodCategoryFilter = btn.getAttribute("data-mcat");
+        document.querySelectorAll("#studyMethodFilterRow .filter-chip").forEach(b => b.classList.toggle("active", b === btn));
+        renderMethodsList();
+      });
+    });
+
+    // 好句筛选与收录弹窗
+    document.getElementById("studySentenceSearch")?.addEventListener("input", (e) => {
+      sentenceFilter.search = e.target.value.trim();
+      renderSentencePocket();
+    });
+    document.getElementById("studySentenceScene")?.addEventListener("change", (e) => {
+      sentenceFilter.scene = e.target.value;
+      renderSentencePocket();
+    });
+    document.getElementById("studySentenceGrade")?.addEventListener("change", (e) => {
+      sentenceFilter.grade = e.target.value;
+      renderSentencePocket();
+    });
+    document.getElementById("btnLibMaskToggle")?.addEventListener("click", (e) => {
+      sentenceFilter.maskMode = !sentenceFilter.maskMode;
+      e.currentTarget.classList.toggle("active", sentenceFilter.maskMode);
+      renderSentencePocket();
+    });
+    document.getElementById("btnLibUnmasteredToggle")?.addEventListener("click", (e) => {
+      sentenceFilter.unmasteredOnly = !sentenceFilter.unmasteredOnly;
+      e.currentTarget.classList.toggle("active", sentenceFilter.unmasteredOnly);
+      renderSentencePocket();
+    });
+
+    document.getElementById("btnOpenAddSentence")?.addEventListener("click", () => {
+      document.getElementById("addSentenceModal")?.classList.add("active");
+    });
+    document.getElementById("btnCloseAddSentence")?.addEventListener("click", () => {
+      document.getElementById("addSentenceModal")?.classList.remove("active");
+    });
+    document.getElementById("addSentenceModal")?.addEventListener("click", (e) => {
+      if (e.target.id === "addSentenceModal") document.getElementById("addSentenceModal").classList.remove("active");
+    });
+    document.getElementById("btnSubmitCustomSentence")?.addEventListener("click", () => {
+      const sentence = document.getElementById("custSentenceText")?.value.trim() || "";
+      const title = document.getElementById("custSentenceTitle")?.value.trim() || "随手摘录";
+      const scene = document.getElementById("custSentenceScene")?.value || "写心情情绪";
+      const grade = document.getElementById("custSentenceGrade")?.value || "通用百搭";
+      const mask = document.getElementById("custSentenceMask")?.value.trim() || "";
+      const comment = document.getElementById("custSentenceComment")?.value.trim() || "读书随笔摘录。";
+      if (!sentence) {
+        hooks.showToast("请先填写好句正文", "warn", 2000);
+        return;
+      }
+      appState.customSentences.unshift({
+        id: `custom_${Date.now()}`,
+        scene,
+        sub_tag: "自选摘录",
+        title,
+        sentence,
+        mask_words: mask ? mask.split(/[,，、\s]+/).filter(Boolean) : [],
+        teacher_comment: comment,
+        how_to_use: "适时套用于习作构思。",
+        source: "个人摘抄",
+        grade_level: grade,
+        isCustom: true
+      });
+      saveLocalState();
+      ["custSentenceTitle", "custSentenceText", "custSentenceMask", "custSentenceComment"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = "";
+      });
+      document.getElementById("addSentenceModal")?.classList.remove("active");
+      renderSentencePocket();
+      hooks.showToast("已收录到好句库", "success", 1800);
+    });
+
+    // 翻翻卡
+    document.getElementById("studyFlipCard")?.addEventListener("click", () => {
+      document.getElementById("studyFlipInner")?.classList.toggle("flipped");
+      playTone(520, 0.08, "sine", 0.03);
+    });
+    document.getElementById("btnFlipPrev")?.addEventListener("click", () => {
+      if (magicFlips.length === 0) return;
+      currentFlipIndex = (currentFlipIndex - 1 + magicFlips.length) % magicFlips.length;
+      renderFlipCard();
+    });
+    document.getElementById("btnFlipNext")?.addEventListener("click", () => {
+      if (magicFlips.length === 0) return;
+      currentFlipIndex = (currentFlipIndex + 1) % magicFlips.length;
+      renderFlipCard();
+    });
+
+    // 日记成长台
+    const draftEl = document.getElementById("studyDiaryDraft");
+    const titleEl = document.getElementById("studyDiaryTitle");
+    if (titleEl && !titleEl.value) titleEl.value = `${getTodayLocalDate()} 晚间日记`;
+    try {
+      const savedDraft = localStorage.getItem(STUDY_DIARY_DRAFT_KEY);
+      if (savedDraft && draftEl && !draftEl.value) draftEl.value = savedDraft;
+    } catch (_) {}
+    updateDiaryStats(draftEl ? draftEl.value : "");
+
+    draftEl?.addEventListener("input", (e) => {
+      updateDiaryStats(e.target.value);
+      saveDraftLocal(e.target.value);
+    });
+
+    document.querySelectorAll("[data-block-mode]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        currentBlockMode = btn.getAttribute("data-block-mode");
+        document.querySelectorAll("[data-block-mode]").forEach(b => b.classList.toggle("active", b === btn));
+        document.getElementById("studyBlockFarNear").style.display = currentBlockMode === "far-near-person" ? "grid" : "none";
+        document.getElementById("studyBlockPunch").style.display = currentBlockMode === "three-punch" ? "grid" : "none";
+        updateBlockPreview();
+      });
+    });
+
+    ["studyInputFar", "studyInputNear", "studyInputPerson", "studyInputPunch1", "studyInputPunch2", "studyInputPunch3"].forEach(id => {
+      document.getElementById(id)?.addEventListener("input", updateBlockPreview);
+    });
+
+    document.getElementById("btnStudyCopyOutline")?.addEventListener("click", () => {
+      copyTextWithFallback(getOutlinePlainText(), "提纲已复制");
+    });
+    document.getElementById("btnStudyApplyOutline")?.addEventListener("click", () => {
+      if (!draftEl) return;
+      const t = getOutlinePlainText();
+      draftEl.value = draftEl.value.trim() ? `${draftEl.value.trim()}\n${t}` : t;
+      updateDiaryStats(draftEl.value);
+      saveDraftLocal(draftEl.value);
+      hooks.showToast("已填入日记正文", "success", 1600);
+    });
+
+    document.getElementById("btnStudyDiaryLocalCheck")?.addEventListener("click", () => {
+      const box = document.getElementById("studyDiaryClinicResult");
+      const res = runLocalDiaryCheck(draftEl ? draftEl.value : "", goldenSentences);
+      if (!res.ok) {
+        hooks.showToast("请先写几句日记再体检（至少 6 个字）", "warn", 2200);
+        return;
+      }
+      if (box) {
+        box.style.display = "flex";
+        box.innerHTML = `
+          <div class="study-diag-block success">
+            <div class="study-diag-title">1. 写得真、写得棒的地方</div>
+            <ul class="study-diag-list">${res.praises.map(p => `<li>${escapeHtml(p)}</li>`).join("")}</ul>
+          </div>
+          <div class="study-diag-block">
+            <div class="study-diag-title">2. 今天送你 ${res.magics.length} 个升级小魔法（挑 1 个试试）</div>
+            <ul class="study-diag-list">
+              ${res.magics.map(m => `<li>${escapeHtml(m)}</li>`).join("")}
+              ${res.dedideWarnings.map(w => `<li class="study-muted-li">${escapeHtml(w)}</li>`).join("")}
+            </ul>
+          </div>
+          ${res.reference ? `
+          <div class="study-diag-block">
+            <div class="study-diag-title">3. 课上小伙伴的灵感参考（${escapeHtml(res.reference.scene)}）</div>
+            <div class="study-quote-chip">${escapeHtml(res.reference.text)}</div>
+            ${res.reference.tip ? `<div class="study-sentence-tip">思路：${escapeHtml(res.reference.tip)}</div>` : ""}
+          </div>` : ""}`;
+      }
+      playGentleChime();
+      hooks.showToast("本地逐句体检完成", "success", 1600);
+    });
+
+    document.getElementById("btnStudyCopyFirstPrompt")?.addEventListener("click", () => {
+      const text = draftEl ? draftEl.value.trim() : "";
+      if (!text) { hooks.showToast("请先输入或粘贴日记正文", "warn", 2000); return; }
+      copyTextWithFallback(buildDiaryCoachPrompt(text, false), "已复制首评提示词，去豆包或 Gemini 粘贴即可");
+    });
+
+    document.getElementById("btnStudyCopyRevPrompt")?.addEventListener("click", () => {
+      const original = draftEl ? draftEl.value.trim() : "";
+      const feedback = document.getElementById("studyDiaryFeedback")?.value.trim() || "";
+      const revised = document.getElementById("studyDiaryRevised")?.value.trim() || "";
+      if (!revised) { hooks.showToast("请先填写修改后的新稿", "warn", 2000); return; }
+      copyTextWithFallback(buildDiaryCoachPrompt(original, true, feedback, revised), "已复制改稿复评提示词");
+    });
+
+    document.getElementById("btnStudyNewDiary")?.addEventListener("click", () => {
+      activeDiaryEntryId = null;
+      if (titleEl) titleEl.value = `${getTodayLocalDate()} 晚间日记`;
+      if (draftEl) draftEl.value = "";
+      ["studyDiaryFeedback", "studyDiaryRevised", "studyDiaryReviewFeedback"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = "";
+      });
+      const box = document.getElementById("studyDiaryClinicResult");
+      if (box) { box.style.display = "none"; box.innerHTML = ""; }
+      saveDraftLocal("");
+      updateDiaryStats("");
+      hooks.showToast("已准备好新草稿", "default", 1500);
+    });
+
+    document.getElementById("btnStudySaveDiary")?.addEventListener("click", () => {
+      const originalText = draftEl ? draftEl.value.trim() : "";
+      const revisedText = document.getElementById("studyDiaryRevised")?.value.trim() || "";
+      if (!originalText && !revisedText) {
+        hooks.showToast("请先写下日记正文再存档", "warn", 2000);
+        return;
+      }
+      const today = getTodayLocalDate();
+      const now = Date.now();
+      const payload = {
+        title: (titleEl && titleEl.value.trim()) || `${today} 晚间日记`,
+        originalText,
+        feedback: document.getElementById("studyDiaryFeedback")?.value.trim() || "",
+        revisedText,
+        reviewFeedback: document.getElementById("studyDiaryReviewFeedback")?.value.trim() || "",
+        updatedAt: now
+      };
+      if (activeDiaryEntryId) {
+        const idx = appState.diaryEntries.findIndex(e => e.id === activeDiaryEntryId);
+        if (idx >= 0) appState.diaryEntries[idx] = Object.assign({}, appState.diaryEntries[idx], payload);
+        else appState.diaryEntries.unshift(Object.assign({ id: activeDiaryEntryId, date: today }, payload));
+      } else {
+        const entry = Object.assign({ id: `diary_${now}`, date: today }, payload);
+        activeDiaryEntryId = entry.id;
+        appState.diaryEntries.unshift(entry);
+      }
+      appState.diaryEntries.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+      saveLocalState();
+      renderDiaryArchive();
+      playGentleChime();
+      hooks.showToast("已存入日记成长册", "success", 2000);
+    });
+
+    // 字词本添加与小测
+    document.getElementById("btnAddWordbook")?.addEventListener("click", () => {
+      const wrongEl = document.getElementById("inputStudyWrongWord");
+      const correctEl = document.getElementById("inputStudyCorrectWord");
+      const noteEl = document.getElementById("inputStudyWordNote");
+      const wrong = wrongEl?.value.trim() || "";
+      const correct = correctEl?.value.trim() || "";
+      if (!wrong || !correct) {
+        hooks.showToast("请填写误写字及正确写法", "warn", 2000);
+        return;
+      }
+      appState.wordbook.unshift({
+        id: `w_${Date.now()}`,
+        wrongWord: wrong,
+        correctWord: correct,
+        note: (noteEl && noteEl.value.trim()) || "注意字形结构。",
+        remembered: false,
+        date: getTodayLocalDate()
+      });
+      if (wrongEl) wrongEl.value = "";
+      if (correctEl) correctEl.value = "";
+      if (noteEl) noteEl.value = "";
+      saveLocalState();
+      renderWordbook();
+      hooks.showToast("已加入错字本", "success", 1600);
+    });
+
+    document.querySelectorAll("[data-quiz-cat]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        quizFilterType = btn.getAttribute("data-quiz-cat");
+        document.querySelectorAll("[data-quiz-cat]").forEach(b => b.classList.toggle("active", b === btn));
+        startQuizRound();
+      });
+    });
+    document.getElementById("btnQuizNext")?.addEventListener("click", () => {
+      currentQuizIndex += 1;
+      renderCurrentQuiz();
+    });
+    document.getElementById("btnQuizRestart")?.addEventListener("click", startQuizRound);
+  }
+
+  bindStaticEvents();
+  refreshAllViews();
+
+  return {
+    getState: () => appState,
+    syncFromCloud,
+    onTodayRecordChanged: () => {
+      renderStudyTodayView();
+    },
+    onAuthChanged: () => {
+      syncVisualState = hooks.getClient() ? (syncMeta.dirty ? "warn" : "synced") : "idle";
+      updateStudySyncBadge();
+    },
+    openGeneralsModal,
+    refreshAllViews
+  };
+}

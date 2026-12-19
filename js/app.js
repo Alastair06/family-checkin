@@ -19,11 +19,13 @@ import {
   isKSportDone,
   isKEngDone,
   isKRecordDone,
+  isKWritingAllDone,
   isDadAllDone,
   isKimiAllDone
 } from "./schema.js";
 import { computeDadStats, computeKimiStats, filterDetailList } from "./stats.js";
 import { GitHubDataClient, GitHubApiError } from "./github-api.js";
+import { createStudyController, LEGACY_SYNC_CONFIG_KEY } from "./study.js";
 
 const STORAGE_KEY = "fc_github_config_v1";
 
@@ -45,6 +47,8 @@ let statsViewMode = "overview";
 let detailMember = "dad";
 let detailItemFilter = "ALL";
 
+let studyCtrl = null;
+
 function loadStoredConfig() {
   const defaults = {
     owner: "Alastair06",
@@ -53,12 +57,139 @@ function loadStoredConfig() {
     folder: "data",
     token: ""
   };
+  let cfg = { ...defaults };
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return defaults;
-    return { ...defaults, ...JSON.parse(raw) };
-  } catch (_) {
-    return defaults;
+    if (raw) cfg = { ...defaults, ...JSON.parse(raw) };
+  } catch (_) {}
+
+  // 同源兜底迁移：若主打卡未配 Token，但旧版独角兽书房存有 Token，则自动复用迁移
+  if (!cfg.token) {
+    try {
+      const legacyRaw = localStorage.getItem(LEGACY_SYNC_CONFIG_KEY);
+      if (legacyRaw) {
+        const legacy = JSON.parse(legacyRaw);
+        if (legacy && typeof legacy.token === "string" && legacy.token.trim()) {
+          cfg.token = legacy.token.trim();
+          if (legacy.owner) cfg.owner = String(legacy.owner).trim();
+          if (legacy.repo) cfg.repo = String(legacy.repo).trim();
+          if (legacy.branch) cfg.branch = String(legacy.branch).trim();
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(cfg));
+        }
+      }
+    } catch (_) {}
+  }
+  return cfg;
+}
+
+const OFFLINE_TODAY_WRITING_KEY = "fc_offline_today_writing_v1";
+
+function loadOfflineTodayWriting(todayStr) {
+  try {
+    const raw = localStorage.getItem(OFFLINE_TODAY_WRITING_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (parsed && parsed.date === todayStr && Array.isArray(parsed.items)) {
+      return parsed.items.filter(it => K_RECORD_ITEMS.includes(it));
+    }
+  } catch (_) {}
+  return null;
+}
+
+function saveOfflineTodayWriting(todayStr, items) {
+  try {
+    localStorage.setItem(OFFLINE_TODAY_WRITING_KEY, JSON.stringify({
+      date: todayStr,
+      items: K_RECORD_ITEMS.filter(it => (items || []).includes(it))
+    }));
+  } catch (_) {}
+}
+
+function getTodayLiveRecord() {
+  const today = getTodayLocalDate();
+  if (client) {
+    if (currentDate === today) {
+      return formState;
+    }
+    const yKey = today.slice(0, 4);
+    const bucket = yearCache[yKey];
+    const existing = bucket && bucket.records ? bucket.records[today] : null;
+    return existing ? normalizeRecord(existing, today) : createEmptyRecord(today);
+  }
+  const yKey = today.slice(0, 4);
+  const bucket = yearCache[yKey];
+  const existing = bucket && bucket.records ? bucket.records[today] : null;
+  const base = existing ? normalizeRecord(existing, today) : createEmptyRecord(today);
+  const cachedItems = loadOfflineTodayWriting(today);
+  if (cachedItems) base.k_record_items = cachedItems;
+  return base;
+}
+
+async function saveDateRecordToCloud(targetDate, recObj) {
+  if (!client) return;
+  const yKey = targetDate.slice(0, 4);
+  const bucket = yearCache[yKey] || { records: {}, sha: null };
+  const nextRecords = { ...bucket.records, [targetDate]: normalizeRecord(recObj, targetDate) };
+  try {
+    const res = await client.saveYear(yKey, nextRecords, bucket.sha, `checkin: sync ${targetDate}`);
+    yearCache[yKey] = { records: res.payload.records, sha: res.sha };
+    if (targetDate === currentDate) {
+      formState = cloneRecord(res.payload.records[targetDate]);
+      savedSnapshot = JSON.stringify(formState);
+      syncFormFromState();
+    }
+    refreshMonthOptions();
+  } catch (err) {
+    if (err instanceof GitHubApiError && err.code === "CONFLICT") {
+      const latest = await client.loadYear(yKey);
+      const merged = { ...latest.records, [targetDate]: normalizeRecord(recObj, targetDate) };
+      const retryRes = await client.saveYear(yKey, merged, latest.sha, `checkin: merge ${targetDate}`);
+      yearCache[yKey] = { records: retryRes.payload.records, sha: retryRes.sha };
+      if (targetDate === currentDate) {
+        formState = cloneRecord(retryRes.payload.records[targetDate]);
+        savedSnapshot = JSON.stringify(formState);
+        syncFormFromState();
+      }
+      refreshMonthOptions();
+    } else {
+      showToast(err.message || "自动同步今日打卡失败，请手动保存", "warn", 2600);
+    }
+  }
+}
+
+async function setTodayWritingItem(itemName, done) {
+  if (!K_RECORD_ITEMS.includes(itemName)) return;
+  const today = getTodayLocalDate();
+  const base = cloneRecord(getTodayLiveRecord());
+  const set = new Set(Array.isArray(base.k_record_items) ? base.k_record_items : []);
+  const had = set.has(itemName);
+  if (done) set.add(itemName);
+  else set.delete(itemName);
+  if (had === done) return;
+
+  base.k_record_items = K_RECORD_ITEMS.filter(it => set.has(it));
+
+  const yKey = today.slice(0, 4);
+  if (!yearCache[yKey]) yearCache[yKey] = { records: {}, sha: null };
+  yearCache[yKey].records[today] = normalizeRecord(base, today);
+
+  if (currentDate === today) {
+    formState = cloneRecord(base);
+    syncFormFromState();
+  }
+  if (client) {
+    await saveDateRecordToCloud(today, base);
+  } else {
+    saveOfflineTodayWriting(today, base.k_record_items);
+    showToast(`已本机记录「${itemName}」，授权云端后自动同步`, "default", 2000);
+  }
+}
+
+async function flushPendingCheckinIfToday() {
+  if (!client) return;
+  const today = getTodayLocalDate();
+  if (currentDate === today && isFormDirty()) {
+    await saveDateRecordToCloud(today, formState);
   }
 }
 
@@ -146,11 +277,15 @@ async function bootstrapWorkspace(forceRefresh = false) {
 
   try {
     const year = currentDate.slice(0, 4);
-    await ensureYearLoaded(year, forceRefresh);
+    await Promise.all([
+      ensureYearLoaded(year, forceRefresh),
+      studyCtrl ? studyCtrl.syncFromCloud({ silent: true }) : Promise.resolve()
+    ]);
     updateConnectionBadge(true, "已连私有库");
     loadDateIntoForm(currentDate);
     refreshMonthOptions();
     renderStats();
+    if (studyCtrl) studyCtrl.onTodayRecordChanged();
   } catch (err) {
     updateConnectionBadge(false, "连接异常");
     if (err instanceof GitHubApiError && err.code === "AUTH") {
@@ -179,6 +314,7 @@ document.querySelectorAll(".nav-tab").forEach(btn => {
 document.getElementById("btnLockToSettings").addEventListener("click", () => switchTab("settings"));
 document.getElementById("btnStatsToSettings").addEventListener("click", () => switchTab("settings"));
 document.getElementById("btnRetrySync").addEventListener("click", () => bootstrapWorkspace(true));
+document.getElementById("btnGoStudyFromCheckin")?.addEventListener("click", () => switchTab("study"));
 
 function switchTab(tabName) {
   document.querySelectorAll(".nav-tab").forEach(b => b.classList.toggle("active", b.dataset.tab === tabName));
@@ -186,6 +322,9 @@ function switchTab(tabName) {
   if (tabName === "stats" && config.token && !isLoading) {
     refreshMonthOptions();
     renderStats();
+  }
+  if (tabName === "study" && studyCtrl) {
+    studyCtrl.onTodayRecordChanged();
   }
 }
 
@@ -411,18 +550,35 @@ function updateDerivedBadges() {
 
   const kEngDone = isKEngDone(formState);
   updateStatusBadge("kEngBadge", kEngDone);
-  const kRecordDone = isKRecordDone(formState);
-  updateStatusBadge("kRecordBadge", kRecordDone);
+
+  const writingDoneCount = K_RECORD_ITEMS.filter(it => Array.isArray(formState.k_record_items) && formState.k_record_items.includes(it)).length;
+  const kWritingAllDone = isKWritingAllDone(formState);
+  const kRecBadge = document.getElementById("kRecordBadge");
+  if (kRecBadge) {
+    kRecBadge.classList.toggle("checked", kWritingAllDone);
+    if (kWritingAllDone) {
+      kRecBadge.innerHTML = CHECK_SVG + "<span>已打卡</span>";
+    } else if (writingDoneCount > 0) {
+      kRecBadge.innerHTML = `<span>已完成 ${writingDoneCount}/3</span>`;
+    } else {
+      kRecBadge.innerHTML = "<span>未打卡</span>";
+    }
+  }
 
   const lCount = (lSportDone ? 1 : 0) + (formState.l_eng ? 1 : 0);
   const lPill = document.getElementById("lProgressPill");
   lPill.textContent = `已完成 ${lCount} / 2 项`;
   lPill.classList.toggle("all-done", lCount === 2);
 
-  const kCount = (kSportDone ? 1 : 0) + (kEngDone ? 1 : 0) + (formState.k_math ? 1 : 0);
+  // Kimi 顶部进度反映三科学习全勤口径（英语 / 数学 / 独角兽写作 3 项全做）
+  const kCount = (kEngDone ? 1 : 0) + (formState.k_math ? 1 : 0) + (kWritingAllDone ? 1 : 0);
   const kPill = document.getElementById("kProgressPill");
-  kPill.textContent = `已完成 ${kCount} / 3 项`;
+  kPill.textContent = `三科已完成 ${kCount} / 3 项`;
   kPill.classList.toggle("all-done", kCount === 3);
+
+  if (studyCtrl) {
+    studyCtrl.onTodayRecordChanged();
+  }
 }
 
 function syncFormFromState() {
@@ -653,7 +809,7 @@ function renderStatsOverview(list, allRecords) {
     <div class="kpi-cell">
       <div class="kpi-label">运动打卡天数</div>
       <div class="kpi-val">${kimi.sportDays} 天</div>
-      <div class="kpi-sub">三项全勤 ${kimi.fullDays} 天（占 ${kimi.totalDays ? Math.round((kimi.fullDays / kimi.totalDays) * 100) : 0}%）</div>
+      <div class="kpi-sub">三科全勤 ${kimi.fullDays} 天（占 ${kimi.totalDays ? Math.round((kimi.fullDays / kimi.totalDays) * 100) : 0}%）</div>
     </div>
     <div class="kpi-cell">
       <div class="kpi-label">1分钟跳绳均速</div>
@@ -715,7 +871,7 @@ function renderStatsDetail(list) {
         { key: "k_eng", label: "每日英语" },
         ...K_ENG_ITEMS.map(item => ({ key: `k_eng_item:${item}`, label: item })),
         { key: "k_math", label: "每日数学" },
-        { key: "k_record", label: "每日记录" },
+        { key: "k_record", label: "独角兽写作" },
         ...K_RECORD_ITEMS.map(item => ({ key: `k_record_item:${item}`, label: item }))
       ];
 
@@ -742,7 +898,7 @@ function renderStatsDetail(list) {
 
   thead.innerHTML = isDad
     ? `<tr><th>日期</th><th>跳绳（1分钟）</th><th>力量训练及跑步</th><th>英语打卡</th><th>公众号文章研学</th></tr>`
-    : `<tr><th>日期</th><th>跳绳（1分钟）</th><th>运动项目</th><th>每日英语</th><th>每日数学</th><th>每日记录</th></tr>`;
+    : `<tr><th>日期</th><th>跳绳（1分钟）</th><th>运动项目</th><th>每日英语</th><th>每日数学</th><th>独角兽写作</th></tr>`;
 
   if (filtered.length === 0) {
     tbody.innerHTML = `
@@ -890,7 +1046,8 @@ document.getElementById("exportJsonBtn").addEventListener("click", () => {
   const payload = {
     schema_version: 1,
     exported_at: new Date().toISOString(),
-    records
+    records,
+    studyState: studyCtrl ? studyCtrl.getState() : null
   };
   const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8" });
   const url = URL.createObjectURL(blob);
@@ -924,6 +1081,7 @@ function startHold() {
       document.getElementById("cfgToken").value = "";
       clearLabel.textContent = "已清空本机凭证";
       updateLockVisibility();
+      if (studyCtrl) studyCtrl.onAuthChanged();
       hideAlert();
       showToast("已安全清空当前设备本地 Token", "warn", 2200);
       setTimeout(() => { clearLabel.textContent = "长按 1 秒清空本机凭证"; }, 1800);
@@ -942,6 +1100,19 @@ clearBtn.addEventListener("mouseup", cancelHold);
 clearBtn.addEventListener("mouseleave", cancelHold);
 clearBtn.addEventListener("touchend", cancelHold);
 
+// 初始化独角兽书房控制器（支持未授权离线使用，及 #study Hash 直达）
+studyCtrl = createStudyController({
+  getClient: () => client,
+  getTodayRecord: getTodayLiveRecord,
+  setTodayWritingItem,
+  flushPendingCheckinIfToday,
+  showToast,
+  navigateToTab: switchTab
+});
+
 // 启动应用
 syncSettingsInputs();
+if (window.location.hash === "#study") {
+  switchTab("study");
+}
 bootstrapWorkspace(true);

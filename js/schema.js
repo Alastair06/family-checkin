@@ -18,7 +18,7 @@ export const L_EXERCISES = [
 
 export const K_SPORTS = ["打羽毛球", "打篮球", "跑步", "骑车", "仰卧触肘"];
 export const K_ENG_ITEMS = ["背单词", "做练习", "背课文"];
-export const K_RECORD_ITEMS = ["看独角兽公众号", "抄金句"];
+export const K_RECORD_ITEMS = ["看独角兽公众号", "看心法", "抄金句"];
 export const DEFAULT_ROPE_RATE = 150;
 export const DEFAULT_L_SITUP_COUNT = 46;
 export const DEFAULT_K_SITUP_COUNT = 50;
@@ -206,7 +206,7 @@ export function isDadAllDone(rec) {
 }
 
 /**
- * 判定 Kimi 当日每日记录是否至少完成 1 项。
+ * 判定 Kimi 当日独角兽写作是否至少完成 1 项。
  * @param {object} rec
  * @returns {boolean}
  */
@@ -215,12 +215,22 @@ export function isKRecordDone(rec) {
 }
 
 /**
- * 判定 Kimi 当日是否三项全勤（运动 + 每日英语 + 每日数学）。
+ * 判定 Kimi 当日独角兽写作 3 项是否全部完成（看独角兽公众号 / 看心法 / 抄金句）。
+ * @param {object} rec
+ * @returns {boolean}
+ */
+export function isKWritingAllDone(rec) {
+  if (!Array.isArray(rec.k_record_items)) return false;
+  return K_RECORD_ITEMS.every(item => rec.k_record_items.includes(item));
+}
+
+/**
+ * 判定 Kimi 当日是否三科学习全勤（每日英语 + 每日数学 + 独角兽写作 3 项全做，不含运动）。
  * @param {object} rec
  * @returns {boolean}
  */
 export function isKimiAllDone(rec) {
-  return isKSportDone(rec) && isKEngDone(rec) && Boolean(rec.k_math);
+  return isKEngDone(rec) && Boolean(rec.k_math) && isKWritingAllDone(rec);
 }
 
 /**
