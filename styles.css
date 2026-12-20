@@ -2895,3 +2895,260 @@ tr.clickable-row:hover {
   font-size: 13px;
   color: var(--blue-11);
 }
+
+/* ==================== SPEC-009：爸爸每日读写及石器时代 389 宠图册 ==================== */
+.atlas-switcher {
+  display: flex;
+  width: 100%;
+  margin-bottom: 14px;
+}
+
+.atlas-switcher .study-seg-btn {
+  flex: 1 1 0;
+  white-space: nowrap;
+  text-align: center;
+  padding: 8px 10px;
+  font-size: 14px;
+}
+
+.sa-reward-slot {
+  background-color: var(--green-bg);
+  border-color: var(--green-border);
+}
+
+.sa-ver-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.sa-ver-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--slate-4);
+  background-color: var(--slate-1);
+  color: var(--slate-10);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sa-ver-pill.active {
+  background-color: var(--blue-10);
+  border-color: var(--blue-10);
+  color: var(--slate-1);
+}
+
+.sa-ver-pill.locked {
+  border-style: dashed;
+  color: var(--slate-9);
+  background-color: var(--slate-2);
+}
+
+.sa-ver-pill.locked.active {
+  background-color: var(--slate-10);
+  border-color: var(--slate-10);
+  color: var(--slate-1);
+}
+
+.sa-ver-count {
+  font-size: 13px;
+  font-weight: 600;
+  opacity: 0.9;
+}
+
+.sa-ver-summary {
+  font-size: 14px;
+  color: var(--slate-9);
+  margin-bottom: 12px;
+  line-height: 1.5;
+}
+
+.sa-ver-select {
+  height: 36px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid var(--green-border);
+  background-color: var(--slate-1);
+  color: var(--slate-12);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* 四属性配比彩条 */
+.sa-el-bar {
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  overflow: hidden;
+  display: flex;
+  background-color: var(--slate-3);
+}
+
+.sa-el-seg {
+  height: 100%;
+  display: block;
+}
+
+.sa-el-earth {
+  background-color: #B45309;
+}
+
+.sa-el-water {
+  background-color: #0D62BE;
+}
+
+.sa-el-fire {
+  background-color: #DC2626;
+}
+
+.sa-el-wind {
+  background-color: #059669;
+}
+
+/* 档位标签（WCAG >= 4.5:1） */
+.sa-tier-legend {
+  background-color: #FEF3C7;
+  border-color: #FCD34D;
+  color: #92400E;
+}
+
+.sa-tier-rare {
+  background-color: #E6F2FF;
+  border-color: #A5CCFA;
+  color: #0B529E;
+}
+
+.sa-tier-fine {
+  background-color: #ECFDF5;
+  border-color: #A7F3D0;
+  color: #047857;
+}
+
+.sa-tier-common {
+  background-color: #F1F5F9;
+  border-color: #CBD5E1;
+  color: #334155;
+}
+
+/* 原版动态 GIF 精灵框 */
+.sa-sprite-frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1px solid var(--green-border);
+  background-color: #F8FAFC;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.sa-sprite-xs {
+  width: 52px;
+  height: 52px;
+  border-radius: 10px;
+}
+
+.sa-sprite-sm {
+  width: 78px;
+  height: 78px;
+  border-radius: 12px;
+}
+
+.sa-sprite-lg {
+  width: 210px;
+  height: 210px;
+  border-radius: 16px;
+}
+
+.sa-sprite-fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  color: var(--green-fg);
+  font-weight: 800;
+}
+
+.sa-sprite-seal {
+  font-size: 22px;
+}
+
+.sa-sprite-sm .sa-sprite-seal {
+  font-size: 30px;
+}
+
+.sa-sprite-lg .sa-sprite-seal {
+  font-size: 64px;
+}
+
+.sa-sprite-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 4px;
+  image-rendering: pixelated;
+  background-color: #FFFFFF;
+}
+
+.sa-mini-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--slate-10);
+  margin-bottom: 6px;
+}
+
+.sa-stats-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background-color: var(--slate-1);
+  border: 1px solid var(--slate-4);
+}
+
+.sa-stat-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sa-stat-label {
+  width: 38px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--slate-9);
+  flex-shrink: 0;
+}
+
+.sa-stat-track {
+  flex: 1;
+  height: 8px;
+  border-radius: 999px;
+  background-color: var(--slate-3);
+  overflow: hidden;
+}
+
+.sa-stat-fill {
+  height: 100%;
+  background-color: var(--blue-10);
+  border-radius: 999px;
+}
+
+.sa-stat-val {
+  width: 32px;
+  text-align: right;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--slate-12);
+  flex-shrink: 0;
+}

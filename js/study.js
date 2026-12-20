@@ -4,7 +4,17 @@
  */
 import { getTodayLocalDate, escapeHtml } from "./utils.js";
 import { createPortraitStore, PORTRAITS_DIR } from "./portraits.js";
-import { K_RECORD_ITEMS, isKEngDone, isKWritingAllDone, isKimiAllDone } from "./schema.js";
+import { K_RECORD_ITEMS, isKEngDone, isKWritingAllDone, isKimiAllDone, isLSportDone, isLWritingAllDone, isDadAllDone } from "./schema.js";
+import {
+  STONE_AGE_PORTRAITS_DIR,
+  createEmptyStoneAgeProgress,
+  normalizeStoneAgeProgress,
+  mergeStoneAgeProgress,
+  getVersionUnlockStatus,
+  formatElementsText,
+  getNextStoneAgeOffer,
+  claimStoneAgePet
+} from "./stone-age.js";
 
 export const STUDY_STORAGE_KEY = "UNICORN_WRITER_STUDY_DESK_V2";
 export const STUDY_SYNC_META_KEY = "UNICORN_WRITER_SYNC_META_V1";
@@ -106,6 +116,7 @@ export function createDefaultStudyState(todayStr) {
     dailyStudy: createEmptyDailyStudy(today),
     diaryEntries: [],
     sgsProgress: createEmptySgsProgress(),
+    dadStoneAge: createEmptyStoneAgeProgress(),
     lastActiveDate: today,
     checkinHistory: []
   };
@@ -187,6 +198,8 @@ export function normalizeStudyState(raw, validGeneralIds = null, todayStr = null
     todayOfferIds: Array.isArray(oldSgs.todayOfferIds) ? oldSgs.todayOfferIds.filter(Boolean) : [],
     todayUnlockedId: typeof oldSgs.todayUnlockedId === "string" ? oldSgs.todayUnlockedId : ""
   };
+
+  state.dadStoneAge = normalizeStoneAgeProgress(src.dadStoneAge);
 
   return state;
 }
@@ -283,6 +296,8 @@ export function mergeStudyStates(localRaw, remoteRaw, localTs = 0, remoteTs = 0,
     todayUnlockedId: chosenSgs.todayUnlockedId || otherSgs.todayUnlockedId || ""
   };
 
+  const mergedStoneAge = mergeStoneAgeProgress(local.dadStoneAge, remote.dadStoneAge, preferLocal);
+
   return normalizeStudyState({
     soundMuted: primary.soundMuted,
     customSentences: mergedCustom,
@@ -291,6 +306,7 @@ export function mergeStudyStates(localRaw, remoteRaw, localTs = 0, remoteTs = 0,
     dailyStudy: mergedDailyStudy,
     diaryEntries: mergedDiaryEntries,
     sgsProgress: mergedSgsProgress,
+    dadStoneAge: mergedStoneAge,
     checkinHistory: mergedHistory
   }, null, today);
 }
@@ -626,7 +642,19 @@ export function createStudyController(hooks) {
   const quizzes = Array.isArray(interactivePacks.quizzes) ? interactivePacks.quizzes : [];
   const sgsGenerals = Array.isArray(rawData.sgsGenerals) ? rawData.sgsGenerals : [];
   const validGeneralIds = new Set(sgsGenerals.map(g => g.id));
-  const portraitStore = createPortraitStore(hooks.getClient, sgsGenerals);
+  const portraitStore = createPortraitStore(hooks.getClient, sgsGenerals, PORTRAITS_DIR);
+
+  const stoneAgeVersions = Array.isArray(rawData.stoneAgeVersions) ? rawData.stoneAgeVersions : [];
+  const stoneAgeRaces = rawData.stoneAgeRaces && typeof rawData.stoneAgeRaces === "object" ? rawData.stoneAgeRaces : {};
+  const stoneAgePets = Array.isArray(rawData.stoneAgePets) ? rawData.stoneAgePets : [];
+  const saPortraitStore = createPortraitStore(hooks.getClient, stoneAgePets, STONE_AGE_PORTRAITS_DIR);
+
+  let activeAtlasTab = "sgs";
+  let saFilterVersion = "v25";
+  let saFilterOwnedOnly = false;
+  let saFilterRace = "ALL";
+  let saFilterSearch = "";
+  let activeSaPetDetailId = null;
 
   let syncMeta = loadSyncMeta();
   let appState = loadLocalState();
@@ -881,15 +909,25 @@ export function createStudyController(hooks) {
   }
 
   function updateGeneralsHeaderBadge() {
-    const total = sgsGenerals.length || 50;
-    const count = (appState.sgsProgress && Array.isArray(appState.sgsProgress.unlockedIds))
+    const sgsTotal = sgsGenerals.length || 50;
+    const sgsCount = (appState.sgsProgress && Array.isArray(appState.sgsProgress.unlockedIds))
       ? appState.sgsProgress.unlockedIds.length
       : 0;
+    const saTotal = stoneAgePets.length || 389;
+    const saCount = (appState.dadStoneAge && Array.isArray(appState.dadStoneAge.unlockedIds))
+      ? appState.dadStoneAge.unlockedIds.length
+      : 0;
     const badge = document.getElementById("generalsCountBadge");
-    if (badge) badge.textContent = `${count}/${total}`;
+    if (badge) badge.textContent = `${sgsCount + saCount}`;
+    const sgsBtn = document.getElementById("btnAtlasSgs");
+    if (sgsBtn) sgsBtn.textContent = `Kimi · 三国杀 (${sgsCount}/${sgsTotal})`;
+    const saBtn = document.getElementById("btnAtlasStoneAge");
+    if (saBtn) saBtn.textContent = `爸爸 · 石器时代 (${saCount}/${saTotal})`;
     const progressEl = document.getElementById("generalsProgressText");
     if (progressEl) {
-      progressEl.textContent = `英语、数学、独角兽写作 3 项全齐解锁 1 位（每天上限 1 位）· 已收集 ${count} / ${total} 位`;
+      progressEl.textContent = activeAtlasTab === "stoneage"
+        ? `爸爸运动、英语、写日记、公众号研学全齐解锁 1 只（每天上限 1 只）· 已收集 ${saCount} / ${saTotal} 只`
+        : `Kimi 英语、数学、独角兽写作 3 项全齐解锁 1 位（每天上限 1 位）· 已收集 ${sgsCount} / ${sgsTotal} 位`;
     }
   }
 
@@ -995,11 +1033,13 @@ export function createStudyController(hooks) {
       saveSyncMeta();
       syncVisualState = "synced";
       updateStudySyncBadge();
-      portraitStore.refreshIndex().then(() => {
+      Promise.all([portraitStore.refreshIndex(), saPortraitStore.refreshIndex()]).then(() => {
         renderSanguoshaSlots();
+        renderStoneAgeSlot();
         const gModal = document.getElementById("generalsModal");
         if (gModal && gModal.classList.contains("active")) {
-          renderGeneralsModalContent();
+          if (activeAtlasTab === "stoneage") renderStoneAgeAtlasContent();
+          else renderGeneralsModalContent();
         }
       });
       if (!silent) hooks.showToast("独角兽书房已完成云端同步", "success", 2200);
@@ -1239,17 +1279,425 @@ export function createStudyController(hooks) {
     }
   }
 
-  // ==================== 武将册弹窗 ====================
-  function openGeneralsModal(focusId = null) {
+  function buildSaElementBarHtml(elements) {
+    const el = elements || {};
+    const items = [
+      ["earth", Number(el.earth) || 0, "地"],
+      ["water", Number(el.water) || 0, "水"],
+      ["fire", Number(el.fire) || 0, "火"],
+      ["wind", Number(el.wind) || 0, "风"]
+    ].filter(([, val]) => val > 0);
+    return `<div class="sa-el-bar">${items.map(([k, val, label]) =>
+      `<span class="sa-el-seg sa-el-${k}" style="width:${val}%;" title="${label} ${val}"></span>`
+    ).join("")}</div>`;
+  }
+
+  function buildSaTierChipHtml(tier) {
+    const map = { "传奇": "sa-tier-legend", "稀有": "sa-tier-rare", "精良": "sa-tier-fine", "常规": "sa-tier-common" };
+    const cls = map[tier] || "sa-tier-common";
+    return `<span class="sgs-chip-meta ${cls}">${escapeHtml(tier || "常规")}</span>`;
+  }
+
+  function buildSaSpriteSlotHtml(pet, sizeClass) {
+    const firstChar = escapeHtml((pet.name || "宠").slice(0, 1));
+    return `
+      <div class="sa-sprite-frame ${sizeClass}" data-sa-gid="${escapeHtml(pet.id)}" data-sa-alt="${escapeHtml(pet.name)}">
+        <div class="sa-sprite-fallback">
+          <span class="sa-sprite-seal">${firstChar}</span>
+        </div>
+      </div>`;
+  }
+
+  function hydrateSaSpriteSlots(rootEl, unlockedSet) {
+    if (!rootEl || !saPortraitStore) return;
+    rootEl.querySelectorAll("[data-sa-gid]").forEach(slot => {
+      const pid = slot.getAttribute("data-sa-gid");
+      if (!pid || !unlockedSet.has(pid) || !saPortraitStore.hasPortrait(pid)) return;
+      if (slot.querySelector("img.sa-sprite-img")) return;
+      const altText = slot.getAttribute("data-sa-alt") || pid;
+      saPortraitStore.getPortraitUrl(pid).then(url => {
+        if (!url || !slot.isConnected || slot.querySelector("img.sa-sprite-img")) return;
+        const img = document.createElement("img");
+        img.className = "sa-sprite-img";
+        img.src = url;
+        img.alt = altText;
+        img.loading = "lazy";
+        img.onerror = () => img.remove();
+        slot.appendChild(img);
+      });
+    });
+  }
+
+  function renderStoneAgeSlot() {
+    const slot = document.getElementById("dadStoneAgeSlot");
+    if (!slot || stoneAgePets.length === 0) return;
+    if (!appState.dadStoneAge) appState.dadStoneAge = createEmptyStoneAgeProgress();
+    const prog = appState.dadStoneAge;
+    const rec = (typeof hooks.getTodayRecord === "function" ? hooks.getTodayRecord() : null) || {};
+    const sportDone = isLSportDone(rec);
+    const engDone = Boolean(rec.l_eng);
+    const diaryDone = Boolean(rec.l_diary);
+    const wechatDone = Boolean(rec.l_wechat_study);
+    const writingDoneCount = (diaryDone ? 1 : 0) + (wechatDone ? 1 : 0);
+    const writingAllDone = isLWritingAllDone(rec);
+    const allDone = isDadAllDone(rec);
+    const today = getTodayLocalDate();
+    const totalCount = stoneAgePets.length;
+    const unlockedCount = prog.unlockedIds.length;
+    const unlockedSet = new Set(prog.unlockedIds);
+
+    const unlockedToday = prog.lastUnlockDate === today && prog.todayUnlockedId
+      ? stoneAgePets.find(p => p.id === prog.todayUnlockedId)
+      : null;
+
+    if (unlockedToday) {
+      const race = stoneAgeRaces[unlockedToday.raceId] || { name: unlockedToday.raceName, skills: [] };
+      const titleName = unlockedToday.alias ? `${unlockedToday.name}（${unlockedToday.alias}）` : unlockedToday.name;
+      slot.innerHTML = `
+        <div class="sgs-reward-head">
+          <div class="sgs-reward-kicker-row">
+            <span class="sgs-kicker">今晚石器宠物已捕捉</span>
+            <span class="sgs-chip-meta sgs-chip-success">${unlockedCount} / ${totalCount} 只</span>
+          </div>
+          <button type="button" class="sgs-link-btn" data-sa-open-detail="${escapeHtml(unlockedToday.id)}">查看图鉴 ${ICON_CHEVRON_RIGHT}</button>
+        </div>
+        <div class="sgs-revealed-box sgs-revealed-with-portrait">
+          ${buildSaSpriteSlotHtml(unlockedToday, "sa-sprite-sm")}
+          <div class="sgs-revealed-main">
+            <div class="sgs-revealed-top">
+              <div class="sgs-revealed-title-wrap">
+                ${buildSaTierChipHtml(unlockedToday.tier)}
+                <span class="sgs-revealed-name">${escapeHtml(titleName)}</span>
+                <span class="sgs-chip-meta">${escapeHtml(race.name)}</span>
+              </div>
+              <span class="sgs-chip-meta">${escapeHtml(formatElementsText(unlockedToday.elements))}</span>
+            </div>
+            ${buildSaElementBarHtml(unlockedToday.elements)}
+            <div class="sgs-revealed-skills" style="margin-top:6px;">定位：<strong>${escapeHtml(unlockedToday.role)}</strong> · 招牌：${escapeHtml((race.skills || []).join(" / "))}</div>
+            ${unlockedToday.lore ? `<div class="sgs-revealed-quote">${escapeHtml(unlockedToday.lore)}</div>` : ""}
+          </div>
+        </div>`;
+      hydrateSaSpriteSlots(slot, unlockedSet);
+      slot.querySelectorAll("[data-sa-open-detail]").forEach(btn => {
+        btn.addEventListener("click", () => openGeneralsModal(btn.getAttribute("data-sa-open-detail"), "stoneage"));
+      });
+      return;
+    }
+
+    const statuses = getVersionUnlockStatus(prog, stoneAgePets, stoneAgeVersions);
+    const curVer = statuses.find(s => s.id === prog.activeVersion && s.isOpen) || statuses[0];
+
+    if (!allDone) {
+      const pill = (ok, label) => `<span class="sgs-subj-pill${ok ? " done" : ""}">${ok ? CHECK_SVG : ""}<span>${escapeHtml(label)}</span></span>`;
+      slot.innerHTML = `
+        <div class="sgs-reward-head">
+          <div class="sgs-reward-kicker-row">
+            <span class="sgs-kicker">全齐解锁今晚 1 只石器时代宠物</span>
+            <span class="sgs-chip-meta">已收集 ${unlockedCount} / ${totalCount} 只</span>
+          </div>
+          <button type="button" class="sgs-link-btn" data-sa-open-atlas="1">查看图册 ${ICON_CHEVRON_RIGHT}</button>
+        </div>
+        <div class="sgs-subj-row">
+          ${pill(sportDone, "运动打卡")}
+          ${pill(engDone, "英语开口")}
+          ${pill(writingAllDone, `每日读写 ${writingDoneCount}/2`)}
+        </div>
+        <div class="sgs-reward-desc">当前资料片：<strong>${escapeHtml(curVer ? curVer.name : "2.5 精灵王传说")}</strong>（已捕 ${curVer ? curVer.unlockedCount : 0}/${curVer ? curVer.total : 125}）。</div>`;
+      slot.querySelectorAll("[data-sa-open-atlas]").forEach(btn => {
+        btn.addEventListener("click", () => openGeneralsModal(null, "stoneage"));
+      });
+      return;
+    }
+
+    const offerRes = getNextStoneAgeOffer(prog, stoneAgePets, stoneAgeVersions, today);
+    if (offerRes.changed) saveLocalState({ fromRemote: false });
+
+    if (offerRes.mode === "complete") {
+      slot.innerHTML = `
+        <div class="sgs-reward-head">
+          <div class="sgs-reward-kicker-row">
+            <span class="sgs-kicker">石器时代全 389 只宠物已集齐</span>
+            <span class="sgs-chip-meta sgs-chip-success">${totalCount} / ${totalCount} 只</span>
+          </div>
+          <button type="button" class="sgs-link-btn" data-sa-open-atlas="1">翻阅图册 ${ICON_CHEVRON_RIGHT}</button>
+        </div>`;
+      slot.querySelectorAll("[data-sa-open-atlas]").forEach(btn => {
+        btn.addEventListener("click", () => openGeneralsModal(null, "stoneage"));
+      });
+      return;
+    }
+
+    const openVers = statuses.filter(s => s.isOpen && s.unlockedCount < s.total);
+    const verSelectHtml = openVers.length > 1
+      ? `<select class="sa-ver-select" id="saOfferVerSelect" aria-label="切换捕捉资料片">${openVers.map(v =>
+          `<option value="${escapeHtml(v.id)}"${v.id === prog.activeVersion ? " selected" : ""}>${escapeHtml(v.shortName)} (${v.unlockedCount}/${v.total})</option>`
+        ).join("")}</select>`
+      : `<span class="sgs-chip-meta sgs-chip-blue">${escapeHtml(offerRes.version ? offerRes.version.shortName : "2.5 经典")}</span>`;
+
+    const cardsHtml = (offerRes.offerIds || []).map((pid, idx) => {
+      const p = stoneAgePets.find(x => x.id === pid);
+      if (!p) return "";
+      return `
+        <button type="button" class="sgs-blind-card" data-sa-claim="${escapeHtml(p.id)}">
+          <div class="sgs-card-top" style="width:100%;">
+            ${buildSaTierChipHtml(p.tier)}
+            <span class="sgs-order-tag">${escapeHtml(p.raceName)}</span>
+          </div>
+          <div class="sgs-blind-title">${escapeHtml(formatElementsText(p.elements))}</div>
+          ${buildSaElementBarHtml(p.elements)}
+          <div class="sgs-blind-cta">遇敌签 ${idx + 1} · 点击捕捉</div>
+        </button>`;
+    }).join("");
+
+    slot.innerHTML = `
+      <div class="sgs-reward-head">
+        <div class="sgs-reward-kicker-row">
+          <span class="sgs-kicker">今晚 3 选 1 遇敌捕捉</span>
+          ${verSelectHtml}
+        </div>
+        <button type="button" class="sgs-link-btn" data-sa-open-atlas="1">查看图册</button>
+      </div>
+      <div class="sgs-offer-list">${cardsHtml}</div>`;
+
+    slot.querySelectorAll("[data-sa-open-atlas]").forEach(btn => {
+      btn.addEventListener("click", () => openGeneralsModal(null, "stoneage"));
+    });
+    const verSel = document.getElementById("saOfferVerSelect");
+    if (verSel) {
+      verSel.addEventListener("change", (e) => {
+        prog.activeVersion = e.target.value;
+        prog.todayOfferDate = "";
+        prog.todayOfferIds = [];
+        saveLocalState();
+        renderStoneAgeSlot();
+      });
+    }
+    slot.querySelectorAll("[data-sa-claim]").forEach(btn => {
+      btn.addEventListener("click", async () => {
+        const pid = btn.getAttribute("data-sa-claim");
+        const res = claimStoneAgePet(prog, pid, stoneAgePets, getTodayLocalDate());
+        if (!res.ok) {
+          if (res.reason === "ALREADY_CLAIMED_TODAY") {
+            hooks.showToast("今晚已经捕捉过宠物啦，明天再来遇敌吧", "default", 2200);
+          }
+          return;
+        }
+        saveLocalState();
+        playGentleChime();
+        renderStoneAgeSlot();
+        updateGeneralsHeaderBadge();
+        hooks.showToast(`成功捕捉「${res.pet.name}」${res.pet.alias ? `（${res.pet.alias}）` : ""}`, "success", 2800);
+        if (typeof hooks.flushPendingCheckinIfToday === "function") {
+          await hooks.flushPendingCheckinIfToday();
+        }
+        if (hooks.getClient()) {
+          syncFromCloud({ silent: true });
+        }
+      });
+    });
+  }
+
+  function renderStoneAgeAtlasContent() {
+    const verBar = document.getElementById("saVersionBar");
+    const raceSel = document.getElementById("saRaceFilter");
+    const grid = document.getElementById("saPetsGrid");
+    const listView = document.getElementById("saListView");
+    const detailView = document.getElementById("saDetailView");
+    if (!verBar || !grid || !listView || !detailView) return;
+
+    if (!appState.dadStoneAge) appState.dadStoneAge = createEmptyStoneAgeProgress();
+    const prog = appState.dadStoneAge;
+    const unlockedSet = new Set(prog.unlockedIds || []);
+    const statuses = getVersionUnlockStatus(prog, stoneAgePets, stoneAgeVersions);
+
+    if (activeSaPetDetailId && unlockedSet.has(activeSaPetDetailId)) {
+      const pet = stoneAgePets.find(p => p.id === activeSaPetDetailId);
+      if (pet) {
+        listView.style.display = "none";
+        detailView.style.display = "block";
+        const race = stoneAgeRaces[pet.raceId] || { name: pet.raceName, skills: [], trait: "" };
+        const ver = stoneAgeVersions.find(v => v.id === pet.version);
+        const statMax = 60;
+        const statRow = (label, val) => `
+          <div class="sa-stat-row">
+            <span class="sa-stat-label">${label}</span>
+            <div class="sa-stat-track"><div class="sa-stat-fill" style="width:${Math.min(100, Math.round((val / statMax) * 100))}%;"></div></div>
+            <span class="sa-stat-val">${val}</span>
+          </div>`;
+        detailView.innerHTML = `
+          <button type="button" class="btn-secondary" id="btnCloseSaDetail">返回石器图册</button>
+          <div class="sgs-detail-card">
+            <div class="sgs-detail-layout">
+              <div class="sgs-detail-portrait-col">
+                ${buildSaSpriteSlotHtml(pet, "sa-sprite-lg")}
+                <div class="sgs-upload-tip">${escapeHtml(ver ? ver.name : pet.version)}</div>
+              </div>
+              <div class="sgs-detail-info-col">
+                <div class="sgs-reward-kicker-row">
+                  ${buildSaTierChipHtml(pet.tier)}
+                  <span class="sgs-chip-meta">${escapeHtml(race.name)}</span>
+                  <span class="sgs-chip-meta">${escapeHtml(pet.role)}</span>
+                  <span class="sgs-chip-meta">总档 ${pet.stats.total}</span>
+                </div>
+                <div class="sgs-detail-title-row">
+                  <h3 class="sgs-detail-name">${escapeHtml(pet.name)}</h3>
+                  ${pet.alias ? `<span class="sgs-detail-epithet">${escapeHtml(pet.alias)}</span>` : ""}
+                </div>
+                <div>
+                  <div class="sa-mini-label">四属性配比：${escapeHtml(formatElementsText(pet.elements))}</div>
+                  ${buildSaElementBarHtml(pet.elements)}
+                </div>
+                <div class="sa-stats-box">
+                  ${statRow("体力", pet.stats.vit)}
+                  ${statRow("力量", pet.stats.str)}
+                  ${statRow("耐力", pet.stats.tgh)}
+                  ${statRow("敏捷", pet.stats.agi)}
+                </div>
+                <div class="sgs-skill-item">
+                  <div class="sgs-skill-name">族群招牌：${escapeHtml((race.skills || []).join(" · "))}</div>
+                  <div class="sgs-skill-desc">${escapeHtml(race.trait)}</div>
+                </div>
+                ${pet.origin || pet.lore ? `
+                <div class="sgs-quote-box">
+                  ${pet.origin ? `<div><strong>经典出处：</strong>${escapeHtml(pet.origin)}</div>` : ""}
+                  ${pet.lore ? `<div>${escapeHtml(pet.lore)}</div>` : ""}
+                </div>` : ""}
+              </div>
+            </div>
+          </div>`;
+        hydrateSaSpriteSlots(detailView, unlockedSet);
+        document.getElementById("btnCloseSaDetail")?.addEventListener("click", () => {
+          activeSaPetDetailId = null;
+          renderStoneAgeAtlasContent();
+        });
+        return;
+      }
+      activeSaPetDetailId = null;
+    }
+
+    detailView.style.display = "none";
+    listView.style.display = "block";
+
+    verBar.innerHTML = statuses.map(s => {
+      const cls = `sa-ver-pill${saFilterVersion === s.id ? " active" : ""}${s.isOpen ? "" : " locked"}`;
+      const tag = s.isOpen ? `${s.unlockedCount}/${s.total}` : `再捕${s.prevMissing}只开`;
+      return `<button type="button" class="${cls}" data-sa-ver="${escapeHtml(s.id)}">
+        <span>${escapeHtml(s.shortName)}</span>
+        <span class="sa-ver-count">${tag}</span>
+      </button>`;
+    }).join("");
+    verBar.querySelectorAll("[data-sa-ver]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        saFilterVersion = btn.getAttribute("data-sa-ver");
+        saFilterRace = "ALL";
+        renderStoneAgeAtlasContent();
+      });
+    });
+
+    const verPets = stoneAgePets.filter(p => p.version === saFilterVersion);
+    const raceIds = Array.from(new Set(verPets.map(p => p.raceId))).sort((a, b) => a - b);
+    if (raceSel) {
+      raceSel.innerHTML = `<option value="ALL">全部族群</option>` + raceIds.map(rid => {
+        const rn = stoneAgeRaces[rid] ? stoneAgeRaces[rid].name : `族群 ${rid}`;
+        return `<option value="${rid}"${String(rid) === String(saFilterRace) ? " selected" : ""}>${escapeHtml(rn)}</option>`;
+      }).join("");
+    }
+
+    const curStatus = statuses.find(s => s.id === saFilterVersion);
+    const filtered = verPets.filter(p => {
+      if (saFilterOwnedOnly && !unlockedSet.has(p.id)) return false;
+      if (saFilterRace !== "ALL" && String(p.raceId) !== String(saFilterRace)) return false;
+      if (saFilterSearch) {
+        if (!unlockedSet.has(p.id)) return false;
+        const kw = saFilterSearch.toLowerCase();
+        if (![p.name, p.alias, p.raceName, p.role].some(v => (v || "").toLowerCase().includes(kw))) return false;
+      }
+      return true;
+    });
+
+    const infoLine = document.getElementById("saVersionSummary");
+    if (infoLine && curStatus) {
+      infoLine.textContent = curStatus.isOpen
+        ? `${curStatus.name}：${curStatus.unlockedCount} / ${curStatus.total} 只 · ${curStatus.desc}`
+        : `${curStatus.name}（未解封）：在 ${curStatus.prevName} 再捕捉 ${curStatus.prevMissing} 只即可开启`;
+    }
+
+    if (filtered.length === 0) {
+      grid.innerHTML = `<div class="study-empty-box"><div class="study-empty-title">当前筛选下暂无宠物</div><div class="study-empty-sub">试试切回「全部」或清空搜索条件。</div></div>`;
+      return;
+    }
+
+    grid.innerHTML = filtered.map(p => {
+      const unlocked = unlockedSet.has(p.id);
+      const orderTag = `#${String(p.order).padStart(3, "0")}`;
+      if (unlocked) {
+        return `
+          <button type="button" class="sgs-general-card sgs-general-card-unlocked" data-sa-pet-id="${escapeHtml(p.id)}">
+            ${buildSaSpriteSlotHtml(p, "sa-sprite-xs")}
+            <div class="sgs-card-body">
+              <div class="sgs-card-top">
+                ${buildSaTierChipHtml(p.tier)}
+                <span class="sgs-order-tag">${orderTag}</span>
+              </div>
+              <div class="sgs-card-name">${escapeHtml(p.name)}${p.alias ? ` · ${escapeHtml(p.alias)}` : ""}</div>
+              <div class="sgs-card-sub">${escapeHtml(p.raceName)} · ${escapeHtml(formatElementsText(p.elements))}</div>
+              ${buildSaElementBarHtml(p.elements)}
+            </div>
+          </button>`;
+      }
+      return `
+        <button type="button" class="sgs-general-card locked" data-sa-pet-id="${escapeHtml(p.id)}">
+          <div class="sgs-card-top">
+            ${buildSaTierChipHtml(p.tier)}
+            <span class="sgs-order-tag">${orderTag} · 待捕捉</span>
+          </div>
+          <div class="sgs-card-name">${escapeHtml(p.raceName)}</div>
+        </button>`;
+    }).join("");
+
+    hydrateSaSpriteSlots(grid, unlockedSet);
+    grid.querySelectorAll("[data-sa-pet-id]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const pid = btn.getAttribute("data-sa-pet-id");
+        if (!unlockedSet.has(pid)) return;
+        activeSaPetDetailId = pid;
+        renderStoneAgeAtlasContent();
+      });
+    });
+  }
+
+  function switchAtlasTab(tabName) {
+    activeAtlasTab = tabName === "stoneage" ? "stoneage" : "sgs";
+    document.getElementById("btnAtlasSgs")?.classList.toggle("active", activeAtlasTab === "sgs");
+    document.getElementById("btnAtlasStoneAge")?.classList.toggle("active", activeAtlasTab === "stoneage");
+    const sgsPane = document.getElementById("atlasSgsPane");
+    const saPane = document.getElementById("atlasStoneAgePane");
+    if (sgsPane) sgsPane.style.display = activeAtlasTab === "sgs" ? "block" : "none";
+    if (saPane) saPane.style.display = activeAtlasTab === "stoneage" ? "block" : "none";
+    updateGeneralsHeaderBadge();
+    if (activeAtlasTab === "stoneage") renderStoneAgeAtlasContent();
+    else renderGeneralsModalContent();
+  }
+
+  // ==================== 统一图册弹窗（Kimi 三国杀 / 爸爸 石器时代） ====================
+  function openGeneralsModal(focusId = null, tab = "sgs") {
     const modal = document.getElementById("generalsModal");
     if (modal) modal.classList.add("active");
-    updateGeneralsHeaderBadge();
+    if (tab === "stoneage") {
+      if (focusId && appState.dadStoneAge && appState.dadStoneAge.unlockedIds.includes(focusId)) {
+        activeSaPetDetailId = focusId;
+      } else {
+        activeSaPetDetailId = null;
+      }
+      switchAtlasTab("stoneage");
+      return;
+    }
     if (focusId && (appState.sgsProgress.unlockedIds || []).includes(focusId)) {
       activeGeneralDetailId = focusId;
     } else {
       activeGeneralDetailId = null;
     }
-    renderGeneralsModalContent();
+    switchAtlasTab("sgs");
   }
 
   function closeGeneralsModal() {
@@ -2028,9 +2476,11 @@ export function createStudyController(hooks) {
     updateSoundToggleIcon();
     updateStudySyncBadge();
     updateGeneralsHeaderBadge();
+    renderStoneAgeSlot();
     const gModal = document.getElementById("generalsModal");
     if (gModal && gModal.classList.contains("active")) {
-      renderGeneralsModalContent();
+      if (activeAtlasTab === "stoneage") renderStoneAgeAtlasContent();
+      else renderGeneralsModalContent();
     }
   }
 
@@ -2057,8 +2507,23 @@ export function createStudyController(hooks) {
       });
     });
 
-    // 顶部工具按钮
-    document.getElementById("btnOpenGenerals")?.addEventListener("click", () => openGeneralsModal());
+    // 顶部工具按钮与双图册切换
+    document.getElementById("btnOpenGenerals")?.addEventListener("click", () => openGeneralsModal(null, activeAtlasTab));
+    document.getElementById("btnAtlasSgs")?.addEventListener("click", () => switchAtlasTab("sgs"));
+    document.getElementById("btnAtlasStoneAge")?.addEventListener("click", () => switchAtlasTab("stoneage"));
+    document.getElementById("saRaceFilter")?.addEventListener("change", (e) => {
+      saFilterRace = e.target.value;
+      renderStoneAgeAtlasContent();
+    });
+    document.getElementById("saOwnedOnlyBtn")?.addEventListener("click", (e) => {
+      saFilterOwnedOnly = !saFilterOwnedOnly;
+      e.currentTarget.classList.toggle("active", saFilterOwnedOnly);
+      renderStoneAgeAtlasContent();
+    });
+    document.getElementById("saSearchInput")?.addEventListener("input", (e) => {
+      saFilterSearch = e.target.value.trim();
+      renderStoneAgeAtlasContent();
+    });
     document.getElementById("btnCloseGenerals")?.addEventListener("click", closeGeneralsModal);
     document.getElementById("generalsModal")?.addEventListener("click", (e) => {
       if (e.target.id === "generalsModal") closeGeneralsModal();
@@ -2445,18 +2910,22 @@ export function createStudyController(hooks) {
     syncFromCloud,
     onTodayRecordChanged: () => {
       renderStudyTodayView();
+      renderStoneAgeSlot();
     },
     onAuthChanged: () => {
       syncVisualState = hooks.getClient() ? (syncMeta.dirty ? "warn" : "synced") : "idle";
       updateStudySyncBadge();
       if (!hooks.getClient()) {
         portraitStore.clearMemoryUrls();
+        saPortraitStore.clearMemoryUrls();
       } else {
-        portraitStore.refreshIndex().then(() => {
+        Promise.all([portraitStore.refreshIndex(), saPortraitStore.refreshIndex()]).then(() => {
           renderSanguoshaSlots();
+          renderStoneAgeSlot();
           const gModal = document.getElementById("generalsModal");
           if (gModal && gModal.classList.contains("active")) {
-            renderGeneralsModalContent();
+            if (activeAtlasTab === "stoneage") renderStoneAgeAtlasContent();
+            else renderGeneralsModalContent();
           }
         });
       }

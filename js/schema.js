@@ -60,6 +60,7 @@ export function createEmptyRecord(dateStr) {
     l_eng_topic: "",
     l_wechat_study: false,
     l_wechat_topic: "",
+    l_diary: false,
     k_rope_done: false,
     k_rope_rate: DEFAULT_ROPE_RATE,
     k_situp: false,
@@ -124,6 +125,7 @@ export function normalizeRecord(raw, dateStr) {
     l_eng_topic: String(src.l_eng_topic || ""),
     l_wechat_study: Boolean(src.l_wechat_study),
     l_wechat_topic: String(src.l_wechat_topic || ""),
+    l_diary: Boolean(src.l_diary),
     k_rope_done: kRope.done,
     k_rope_rate: kRope.count,
     k_situp: kSitup.done,
@@ -197,12 +199,30 @@ export function isKEngDone(rec) {
 }
 
 /**
- * 判定爸爸当日是否全达标（运动 + 英语）。
+ * 判定爸爸当日每日读写是否至少完成 1 项（写日记或公众号研学）。
+ * @param {object} rec
+ * @returns {boolean}
+ */
+export function isLWritingAnyDone(rec) {
+  return Boolean(rec.l_diary) || Boolean(rec.l_wechat_study);
+}
+
+/**
+ * 判定爸爸当日每日读写 2 项是否全部完成（写日记 + 公众号研学）。
+ * @param {object} rec
+ * @returns {boolean}
+ */
+export function isLWritingAllDone(rec) {
+  return Boolean(rec.l_diary) && Boolean(rec.l_wechat_study);
+}
+
+/**
+ * 判定爸爸当日是否全达标（方案 A：运动 + 英语 + 写日记 + 公众号研学 4 项全齐）。
  * @param {object} rec
  * @returns {boolean}
  */
 export function isDadAllDone(rec) {
-  return isLSportDone(rec) && Boolean(rec.l_eng);
+  return isLSportDone(rec) && Boolean(rec.l_eng) && isLWritingAllDone(rec);
 }
 
 /**
