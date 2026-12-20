@@ -13,6 +13,7 @@ import {
   isKEngDone,
   isKRecordDone,
   isKWritingAllDone,
+  isLWritingAllDone,
   isDadAllDone,
   isKimiAllDone
 } from "./schema.js";
@@ -72,8 +73,11 @@ export function computeDadStats(list, allRecords) {
   const { ropeCount, avgRopeRate, maxRopeRate } = calcRopeMetrics(list, "l_rope_done", "l_rope_rate");
   const runDays = list.filter(r => Boolean(r.l_run)).length;
   const engDays = list.filter(r => Boolean(r.l_eng)).length;
+  const diaryDays = list.filter(r => Boolean(r.l_diary)).length;
   const wechatStudyDays = list.filter(r => Boolean(r.l_wechat_study)).length;
-  const streak = calcStreak(allRecords, r => isLSportDone(r) || Boolean(r.l_eng) || Boolean(r.l_wechat_study));
+  const writingDoneDays = list.filter(isLWritingAllDone).length;
+  const fullDays = list.filter(isDadAllDone).length;
+  const streak = calcStreak(allRecords, r => isLSportDone(r) || Boolean(r.l_eng) || Boolean(r.l_diary) || Boolean(r.l_wechat_study));
 
   const freqItems = [
     { filterKey: "l_rope", label: "跳绳", count: ropeCount },
@@ -83,7 +87,8 @@ export function computeDadStats(list, allRecords) {
       label: ex.label,
       count: list.filter(r => Boolean(r[ex.key])).length
     })),
-    { filterKey: "l_wechat_study", label: "公众号文章研学", count: wechatStudyDays }
+    { filterKey: "l_diary", label: "写日记", count: diaryDays },
+    { filterKey: "l_wechat_study", label: "公众号研学", count: wechatStudyDays }
   ];
 
   return {
@@ -94,7 +99,10 @@ export function computeDadStats(list, allRecords) {
     maxRopeRate,
     runDays,
     engDays,
+    diaryDays,
     wechatStudyDays,
+    writingDoneDays,
+    fullDays,
     streak,
     freqItems
   };
@@ -173,6 +181,7 @@ export function filterDetailList(list, member, itemFilter) {
       if (itemFilter === "l_rope") return isRopeValid(r, "l_rope_done", "l_rope_rate");
       if (itemFilter === "l_situp") return isRopeValid(r, "l_situp", "l_situp_count");
       if (itemFilter === "l_eng") return Boolean(r.l_eng);
+      if (itemFilter === "l_diary") return Boolean(r.l_diary);
       if (itemFilter === "l_wechat_study") return Boolean(r.l_wechat_study);
       return Boolean(r[itemFilter]);
     }

@@ -8,6 +8,7 @@ const IDB_NAME = "fc_sgs_portraits_cache_v1";
 const IDB_STORE = "blobs";
 
 const MIME_MAP = {
+  ".gif": "image/gif",
   ".webp": "image/webp",
   ".png": "image/png",
   ".jpg": "image/jpeg",
@@ -39,7 +40,7 @@ function stripExtension(filename) {
  * @param {Array<{id: string, name: string, order?: number}>} generals
  * @returns {Map<string, {name: string, path: string, sha: string, mime: string}>}
  */
-export function matchPortraitEntries(dirFiles, generals) {
+export function matchPortraitEntries(dirFiles, generals, dirPath = PORTRAITS_DIR) {
   const result = new Map();
   const files = Array.isArray(dirFiles) ? dirFiles : [];
   const list = Array.isArray(generals) ? generals : [];
@@ -53,7 +54,7 @@ export function matchPortraitEntries(dirFiles, generals) {
       const stem = stripExtension(f.name).trim();
       return {
         name: String(f.name),
-        path: String(f.path || `${PORTRAITS_DIR}/${f.name}`),
+        path: String(f.path || `${dirPath}/${f.name}`),
         sha: String(f.sha),
         mime,
         stem,
@@ -81,13 +82,14 @@ export function matchPortraitEntries(dirFiles, generals) {
   for (const g of list) {
     if (!g || !g.id) continue;
     const idLower = String(g.id).toLowerCase();
+    const imgIdLower = g.imgId != null ? String(g.imgId).toLowerCase() : "";
     const gName = String(g.name || "").trim();
     const ordPad = g.order != null ? String(g.order).padStart(2, "0") : "";
     const ordRaw = g.order != null ? String(g.order) : "";
 
     for (const f of parsedFiles) {
-      // 1. 编号精确匹配
-      if (f.stemLower === idLower) {
+      // 1. 编号或图像 ID 精确匹配（如 sgs_01.jpg 或 100250.gif）
+      if (f.stemLower === idLower || (imgIdLower && f.stemLower === imgIdLower)) {
         assign(g.id, f, 1);
         continue;
       }
@@ -236,7 +238,7 @@ export async function compressImageFileToJpeg(file, maxDim = 720, quality = 0.85
  * @param {() => import("./github-api.js").GitHubDataClient|null} getClient
  * @param {Array<{id: string, name: string, order?: number}>} generals
  */
-export function createPortraitStore(getClient, generals) {
+export function createPortraitStore(getClient, generals, dirPath = PORTRAITS_DIR) {
   let indexMap = new Map();
   const objectUrlMap = new Map();
   const inFlightMap = new Map();
@@ -267,8 +269,8 @@ export function createPortraitStore(getClient, generals) {
       return indexMap;
     }
     try {
-      const files = await client.listDirectory(PORTRAITS_DIR);
-      indexMap = matchPortraitEntries(files, generals);
+      const files = await client.listDirectory(dirPath);
+      indexMap = matchPortraitEntries(files, generals, dirPath);
       indexLoaded = true;
     } catch (_) {
       // 网络失败时保留现有索引，不影响印章卡降级显示
@@ -328,7 +330,7 @@ export function createPortraitStore(getClient, generals) {
     const g = (Array.isArray(generals) ? generals : []).find(item => item.id === generalId);
     const labelName = g ? g.name : generalId;
     const { base64, blob, mime } = await compressImageFileToJpeg(file, 720, 0.85);
-    const targetPath = `${PORTRAITS_DIR}/${generalId}.jpg`;
+    const targetPath = `${dirPath}/${generalId}.jpg`;
 
     const existing = indexMap.get(generalId);
     const shaToReplace = existing && existing.path === targetPath ? existing.sha : null;

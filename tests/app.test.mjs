@@ -28,6 +28,8 @@ import {
   isKEngDone,
   isKRecordDone,
   isKWritingAllDone,
+  isLWritingAnyDone,
+  isLWritingAllDone,
   isDadAllDone,
   isKimiAllDone,
   buildYearPayload
@@ -62,6 +64,16 @@ import {
   matchPortraitEntries,
   base64ToBlob
 } from "../js/portraits.js";
+
+import {
+  STONE_AGE_PORTRAITS_DIR,
+  createEmptyStoneAgeProgress,
+  mergeStoneAgeProgress,
+  getVersionUnlockStatus,
+  formatElementsText,
+  getNextStoneAgeOffer,
+  claimStoneAgePet
+} from "../js/stone-age.js";
 
 test("utils: local timezone date formatting and shifting without UTC drift", () => {
   const localMidnight = new Date(2026, 10, 29, 0, 15, 0);
@@ -165,12 +177,19 @@ test("schema: defaults, normalizeRecord edge rules, legacy migration, and cloneR
 });
 
 test("schema: derived completion flags and buildYearPayload sorting", () => {
-  const recDadZero = normalizeRecord({ l_rope_done: true, l_rope_rate: 0, l_situp: true, l_situp_count: 0, l_eng: true }, "2026-11-28");
+  const recDadZero = normalizeRecord({ l_rope_done: true, l_rope_rate: 0, l_situp: true, l_situp_count: 0, l_eng: true, l_diary: true, l_wechat_study: true }, "2026-11-28");
   assert.equal(isLSportDone(recDadZero), false);
+  assert.equal(isLWritingAllDone(recDadZero), true);
   assert.equal(isDadAllDone(recDadZero), false);
 
-  const recDadSitup = normalizeRecord({ l_situp: true, l_situp_count: 46, l_eng: true }, "2026-11-29");
+  const recDadNoDiary = normalizeRecord({ l_situp: true, l_situp_count: 46, l_eng: true, l_wechat_study: true }, "2026-11-29");
+  assert.equal(isLWritingAnyDone(recDadNoDiary), true);
+  assert.equal(isLWritingAllDone(recDadNoDiary), false);
+  assert.equal(isDadAllDone(recDadNoDiary), false);
+
+  const recDadSitup = normalizeRecord({ l_situp: true, l_situp_count: 46, l_eng: true, l_diary: true, l_wechat_study: true }, "2026-11-29");
   assert.equal(isLSportDone(recDadSitup), true);
+  assert.equal(isLWritingAllDone(recDadSitup), true);
   assert.equal(isDadAllDone(recDadSitup), true);
 
   const recKimiRopeZero = normalizeRecord({ k_rope_done: true, k_rope_rate: 0, k_situp: true, k_situp_count: 0, k_eng_items: ["背单词"], k_math: true }, "2026-11-28");
@@ -231,7 +250,7 @@ test("schema: derived completion flags and buildYearPayload sorting", () => {
 
 test("stats: calcStreak, computeDadStats, computeKimiStats, and filterDetailList", () => {
   const r27 = normalizeRecord({
-    l_rope_done: true, l_rope_rate: 150, l_run: true, l_eng: true, l_wechat_study: true, l_wechat_topic: "牧之野",
+    l_rope_done: true, l_rope_rate: 150, l_run: true, l_eng: true, l_diary: true, l_wechat_study: true, l_wechat_topic: "牧之野",
     k_rope_done: true, k_rope_rate: 140, k_situp: true, k_situp_count: 50, k_sports: ["跑步", "仰卧触肘"], k_eng_items: ["背单词", "做练习"], k_math: true
   }, "2026-11-27");
   const r28 = normalizeRecord({
@@ -265,9 +284,15 @@ test("stats: calcStreak, computeDadStats, computeKimiStats, and filterDetailList
   assert.equal(dadStats.runDays, 1);
   assert.equal(dadStats.engDays, 2);
   assert.equal(dadStats.streak, 3);
-  assert.equal(dadStats.freqItems.length, 9);
-  assert.equal(dadStats.freqItems[8].label, "公众号文章研学");
+  assert.equal(dadStats.diaryDays, 1);
+  assert.equal(dadStats.wechatStudyDays, 1);
+  assert.equal(dadStats.writingDoneDays, 1);
+  assert.equal(dadStats.fullDays, 1);
+  assert.equal(dadStats.freqItems.length, 10);
+  assert.equal(dadStats.freqItems[8].label, "写日记");
   assert.equal(dadStats.freqItems[8].count, 1);
+  assert.equal(dadStats.freqItems[9].label, "公众号研学");
+  assert.equal(dadStats.freqItems[9].count, 1);
   assert.equal(dadStats.freqItems[1].filterKey, "l_situp");
   assert.equal(dadStats.freqItems[1].count, 1);
 
@@ -298,6 +323,7 @@ test("stats: calcStreak, computeDadStats, computeKimiStats, and filterDetailList
   assert.equal(filterDetailList(list, "dad", "l_situp").length, 1);
   assert.equal(filterDetailList(list, "dad", "l_run").length, 1);
   assert.equal(filterDetailList(list, "dad", "l_eng").length, 2);
+  assert.equal(filterDetailList(list, "dad", "l_diary").length, 1);
   assert.equal(filterDetailList(list, "dad", "l_wechat_study").length, 1);
   assert.equal(filterDetailList(list, "kimi", "k_rope").length, 2);
   assert.equal(filterDetailList(list, "kimi", "k_situp").length, 1);
@@ -628,4 +654,77 @@ test("portraits: getPortraitMimeType, matchPortraitEntries priority, and base64T
   const blob = base64ToBlob("YWJj", "image/jpeg");
   assert.equal(blob.size, 3);
   assert.equal(blob.type, "image/jpeg");
+
+  // GIF + imgId matching for Stone Age pets
+  assert.equal(getPortraitMimeType("100250.GIF"), "image/gif");
+  const saMatched = matchPortraitEntries(
+    [{ name: "100250.gif", path: `${STONE_AGE_PORTRAITS_DIR}/100250.gif`, sha: "sha_gif_1" }],
+    [{ id: "sa_001", name: "乌力", imgId: 100250 }],
+    STONE_AGE_PORTRAITS_DIR
+  );
+  assert.equal(saMatched.get("sa_001").mime, "image/gif");
+  assert.equal(saMatched.get("sa_001").sha, "sha_gif_1");
+});
+
+test("stone-age: staged version unlocks, 3-pick offer, milestone guarantee, daily cap, and merge", () => {
+  const versions = [
+    { id: "v25", name: "2.5 精灵王传说", shortName: "2.5 经典", unlockNextAt: 15 },
+    { id: "v30", name: "3.0 伊甸新大陆", shortName: "3.0 伊甸", unlockNextAt: 15 },
+    { id: "v40", name: "4.0 新九大家族", shortName: "4.0 家族", unlockNextAt: 8 },
+    { id: "v50", name: "5.0 宠物进化史", shortName: "5.0 融合", unlockNextAt: 0 }
+  ];
+  const makePets = (ver, count) => Array.from({ length: count }, (_, i) => ({
+    id: `${ver}_${i + 1}`,
+    order: i + 1,
+    name: `${ver}宠${i + 1}`,
+    version: ver,
+    raceId: i % 5,
+    raceName: `系${i % 5}`,
+    tier: i === count - 1 ? "传奇" : "常规",
+    elements: { earth: 50, water: 50, fire: 0, wind: 0 }
+  }));
+  const pets = [...makePets("v25", 16), ...makePets("v30", 16), ...makePets("v40", 9), ...makePets("v50", 5)];
+  const today = "2026-12-20";
+
+  const prog = createEmptyStoneAgeProgress();
+  let st = getVersionUnlockStatus(prog, pets, versions);
+  assert.equal(st[0].isOpen, true);
+  assert.equal(st[1].isOpen, false);
+  assert.equal(st[1].prevMissing, 15);
+
+  // Unlock 15 in v25 opens v30, but keeps v40 locked
+  prog.unlockedIds = makePets("v25", 15).map(p => p.id);
+  st = getVersionUnlockStatus(prog, pets, versions);
+  assert.equal(st[1].isOpen, true);
+  assert.equal(st[2].isOpen, false);
+
+  // Test offer & daily cap
+  const offer = getNextStoneAgeOffer(prog, pets, versions, today, () => 0.3);
+  assert.equal(offer.mode, "offer");
+  assert.ok(offer.offerIds.length >= 1);
+  const c1 = claimStoneAgePet(prog, offer.offerIds[0], pets, today);
+  assert.equal(c1.ok, true);
+  const c2 = claimStoneAgePet(prog, offer.offerIds[0], pets, today);
+  assert.equal(c2.ok, false);
+  assert.equal(c2.reason, "ALREADY_CLAIMED_TODAY");
+  assert.equal(getNextStoneAgeOffer(prog, pets, versions, today).mode, "unlocked");
+
+  // 10th catch guarantees a high-tier pet when available
+  const mileProg = createEmptyStoneAgeProgress();
+  mileProg.unlockedIds = makePets("v25", 9).map(p => p.id);
+  const mileOffer = getNextStoneAgeOffer(mileProg, pets, versions, today, () => 0.5);
+  assert.ok(mileOffer.offerIds.some(id => pets.find(p => p.id === id).tier === "传奇"));
+
+  // Format elements
+  assert.equal(formatElementsText({ earth: 0, water: 100, fire: 0, wind: 0 }), "纯水 100");
+  assert.equal(formatElementsText({ earth: 0, water: 0, fire: 80, wind: 20 }), "火 80 · 风 20");
+
+  // Union merge
+  const merged = mergeStoneAgeProgress(
+    { unlockedIds: ["v25_1", "v25_2"], lastUnlockDate: "2026-12-20", activeVersion: "v30" },
+    { unlockedIds: ["v25_2", "v25_3"], lastUnlockDate: "2026-12-19", activeVersion: "v25" },
+    true
+  );
+  assert.deepEqual(merged.unlockedIds.sort(), ["v25_1", "v25_2", "v25_3"]);
+  assert.equal(merged.activeVersion, "v30");
 });

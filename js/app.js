@@ -20,6 +20,7 @@ import {
   isKEngDone,
   isKRecordDone,
   isKWritingAllDone,
+  isLWritingAllDone,
   isDadAllDone,
   isKimiAllDone
 } from "./schema.js";
@@ -500,6 +501,7 @@ function bindToggle(btnId, key) {
 }
 
 bindToggle("btnLEnglish", "l_eng");
+bindToggle("btnLDiary", "l_diary");
 bindToggle("btnLWechatStudy", "l_wechat_study");
 bindToggle("btnKMath", "k_math");
 
@@ -515,12 +517,23 @@ inputMap.forEach(([id, key, toggleKey, toggleBtnId]) => {
     formState[key] = val;
     if (val.trim().length > 0 && !formState[toggleKey]) {
       formState[toggleKey] = true;
-      updateToggleVisual(toggleBtnId, true);
+      if (toggleBtnId === "btnLWechatStudy") {
+        updateExerciseToggleVisual("btnLWechatStudy", true, "公众号研学");
+      } else {
+        updateToggleVisual(toggleBtnId, true);
+      }
     }
     updateDerivedBadges();
     updateDirtyUI();
   });
 });
+
+function updateExerciseToggleVisual(btnId, active, label) {
+  const btn = document.getElementById(btnId);
+  if (!btn) return;
+  btn.classList.toggle("checked", active);
+  btn.innerHTML = active ? `${CHECK_SVG}<span>${label}</span>` : `<span>${label}</span>`;
+}
 
 function updateCountVisual({ btnId, doneKey, countKey, label }) {
   const btn = document.getElementById(btnId);
@@ -565,10 +578,24 @@ function updateDerivedBadges() {
     }
   }
 
-  const lCount = (lSportDone ? 1 : 0) + (formState.l_eng ? 1 : 0);
+  const lWritingCount = (formState.l_diary ? 1 : 0) + (formState.l_wechat_study ? 1 : 0);
+  const lWritingAllDone = isLWritingAllDone(formState);
+  const lWritingBadge = document.getElementById("lWritingBadge");
+  if (lWritingBadge) {
+    lWritingBadge.classList.toggle("checked", lWritingAllDone);
+    if (lWritingAllDone) {
+      lWritingBadge.innerHTML = CHECK_SVG + "<span>已打卡</span>";
+    } else if (lWritingCount > 0) {
+      lWritingBadge.innerHTML = `<span>已完成 ${lWritingCount}/2</span>`;
+    } else {
+      lWritingBadge.innerHTML = "<span>未打卡</span>";
+    }
+  }
+
+  const lCount = (lSportDone ? 1 : 0) + (formState.l_eng ? 1 : 0) + (lWritingAllDone ? 1 : 0);
   const lPill = document.getElementById("lProgressPill");
-  lPill.textContent = `已完成 ${lCount} / 2 项`;
-  lPill.classList.toggle("all-done", lCount === 2);
+  lPill.textContent = `已完成 ${lCount} / 3 项`;
+  lPill.classList.toggle("all-done", lCount === 3);
 
   // Kimi 顶部进度反映三科学习全勤口径（英语 / 数学 / 独角兽写作 3 项全做）
   const kCount = (kEngDone ? 1 : 0) + (formState.k_math ? 1 : 0) + (kWritingAllDone ? 1 : 0);
@@ -607,7 +634,8 @@ function syncFormFromState() {
   });
 
   updateToggleVisual("btnLEnglish", Boolean(formState.l_eng));
-  updateToggleVisual("btnLWechatStudy", Boolean(formState.l_wechat_study));
+  updateExerciseToggleVisual("btnLDiary", Boolean(formState.l_diary), "写日记");
+  updateExerciseToggleVisual("btnLWechatStudy", Boolean(formState.l_wechat_study), "公众号研学");
   updateToggleVisual("btnKMath", Boolean(formState.k_math));
 
   inputMap.forEach(([id, key]) => {
@@ -769,7 +797,7 @@ function renderStatsOverview(list, allRecords) {
     <div class="kpi-cell">
       <div class="kpi-label">运动达标天数</div>
       <div class="kpi-val">${dad.sportDays} 天</div>
-      <div class="kpi-sub">占已记录天 ${dad.totalDays ? Math.round((dad.sportDays / dad.totalDays) * 100) : 0}%</div>
+      <div class="kpi-sub">四项全勤 ${dad.fullDays} 天（占 ${dad.totalDays ? Math.round((dad.fullDays / dad.totalDays) * 100) : 0}%）</div>
     </div>
     <div class="kpi-cell">
       <div class="kpi-label">1分钟跳绳均速</div>
@@ -861,7 +889,8 @@ function renderStatsDetail(list) {
         { key: "l_rope", label: "跳绳" },
         ...L_EXERCISES.map(ex => ({ key: ex.key, label: ex.label })),
         { key: "l_eng", label: "英语打卡" },
-        { key: "l_wechat_study", label: "公众号文章研学" }
+        { key: "l_diary", label: "写日记" },
+        { key: "l_wechat_study", label: "公众号研学" }
       ]
     : [
         { key: "ALL", label: "全部记录" },
@@ -897,7 +926,7 @@ function renderStatsDetail(list) {
   const tbody = document.getElementById("detailTableBody");
 
   thead.innerHTML = isDad
-    ? `<tr><th>日期</th><th>跳绳（1分钟）</th><th>力量训练及跑步</th><th>英语打卡</th><th>公众号文章研学</th></tr>`
+    ? `<tr><th>日期</th><th>跳绳（1分钟）</th><th>力量训练及跑步</th><th>英语打卡</th><th>每日读写</th></tr>`
     : `<tr><th>日期</th><th>跳绳（1分钟）</th><th>运动项目</th><th>每日英语</th><th>每日数学</th><th>独角兽写作</th></tr>`;
 
   if (filtered.length === 0) {
@@ -944,8 +973,11 @@ function renderStatsDetail(list) {
       const engHtml = r.l_eng
         ? `<span class="tag-done">已打卡</span>${r.l_eng_topic ? `<span class="cell-subtext">${escapeHtml(r.l_eng_topic)}</span>` : ""}`
         : `<span class="tag-miss">未打卡</span>`;
-      const wechatHtml = r.l_wechat_study
-        ? `<span class="tag-done">已打卡</span>${r.l_wechat_topic ? `<span class="cell-subtext">${escapeHtml(r.l_wechat_topic)}</span>` : ""}`
+      const dadWritingTags = [];
+      if (r.l_diary) dadWritingTags.push(`<span class="tag-done">写日记</span>`);
+      if (r.l_wechat_study) dadWritingTags.push(`<span class="tag-done">公众号研学</span>`);
+      const wechatHtml = dadWritingTags.length > 0
+        ? `${dadWritingTags.join("")}${r.l_wechat_topic ? `<span class="cell-subtext">${escapeHtml(r.l_wechat_topic)}</span>` : ""}`
         : `<span class="tag-miss">未打卡</span>`;
       return `
         <tr class="clickable-row" data-date="${escapeHtml(r.date)}">
