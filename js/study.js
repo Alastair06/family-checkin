@@ -1207,12 +1207,32 @@ export function createStudyController(hooks) {
     });
   }
 
+  function openCardZoomModal(imgSrc, captionText, isPixelArt = false) {
+    const modal = document.getElementById("cardZoomModal");
+    const img = document.getElementById("cardZoomImg");
+    const cap = document.getElementById("cardZoomCaption");
+    if (!modal || !img) return;
+    img.src = imgSrc;
+    img.alt = captionText || "放大查看";
+    img.classList.toggle("pixelated", Boolean(isPixelArt));
+    if (cap) cap.textContent = captionText || "";
+    modal.classList.add("active");
+  }
+
+  function closeCardZoomModal() {
+    const modal = document.getElementById("cardZoomModal");
+    const img = document.getElementById("cardZoomImg");
+    if (modal) modal.classList.remove("active");
+    if (img) img.src = "";
+  }
+
   function buildPortraitSlotHtml(g, sizeClass) {
     const factionCls = FACTION_CLASS_MAP[g.faction] || "faction-qun";
     const stampChar = escapeHtml((g.name || "将").replace(/^神/, "").slice(0, 1) || "将");
     const isSmall = sizeClass === "sgs-portrait-xs";
+    const isZoomable = sizeClass === "sgs-portrait-lg" || sizeClass === "sgs-portrait-sm";
     return `
-      <div class="sgs-portrait-frame ${sizeClass} ${factionCls}" data-portrait-gid="${escapeHtml(g.id)}" data-portrait-alt="${escapeHtml(g.name)}">
+      <div class="sgs-portrait-frame ${sizeClass} ${factionCls}${isZoomable ? " sgs-zoomable" : ""}" data-portrait-gid="${escapeHtml(g.id)}" data-portrait-alt="${escapeHtml(g.name)}"${isZoomable ? ' title="点击放大查看整张卡"' : ""}>
         <div class="sgs-portrait-fallback">
           ${isSmall ? "" : ICON_CREST_SHIELD}
           <span class="sgs-portrait-seal">${stampChar}</span>
@@ -1238,6 +1258,13 @@ export function createStudyController(hooks) {
         img.loading = "lazy";
         img.onerror = () => img.remove();
         slot.appendChild(img);
+        if (slot.classList.contains("sgs-zoomable") && !slot.dataset.zoomBound) {
+          slot.dataset.zoomBound = "1";
+          slot.addEventListener("click", (e) => {
+            e.stopPropagation();
+            openCardZoomModal(url, `${altText} · 完整武将卡`, false);
+          });
+        }
       });
     });
   }
@@ -1300,8 +1327,9 @@ export function createStudyController(hooks) {
 
   function buildSaSpriteSlotHtml(pet, sizeClass) {
     const firstChar = escapeHtml((pet.name || "宠").slice(0, 1));
+    const isZoomable = sizeClass === "sa-sprite-lg" || sizeClass === "sa-sprite-sm";
     return `
-      <div class="sa-sprite-frame ${sizeClass}" data-sa-gid="${escapeHtml(pet.id)}" data-sa-alt="${escapeHtml(pet.name)}">
+      <div class="sa-sprite-frame ${sizeClass}${isZoomable ? " sgs-zoomable" : ""}" data-sa-gid="${escapeHtml(pet.id)}" data-sa-alt="${escapeHtml(pet.name)}"${isZoomable ? ' title="点击放大查看"' : ""}>
         <div class="sa-sprite-fallback">
           <span class="sa-sprite-seal">${firstChar}</span>
         </div>
@@ -1324,6 +1352,13 @@ export function createStudyController(hooks) {
         img.loading = "lazy";
         img.onerror = () => img.remove();
         slot.appendChild(img);
+        if (slot.classList.contains("sgs-zoomable") && !slot.dataset.zoomBound) {
+          slot.dataset.zoomBound = "1";
+          slot.addEventListener("click", (e) => {
+            e.stopPropagation();
+            openCardZoomModal(url, altText, true);
+          });
+        }
       });
     });
   }
@@ -1732,6 +1767,7 @@ export function createStudyController(hooks) {
             <div class="sgs-detail-layout">
               <div class="sgs-detail-portrait-col">
                 ${buildPortraitSlotHtml(g, "sgs-portrait-lg")}
+                ${hasImg ? `<div class="sgs-upload-tip">点击整张武将卡可放大查看</div>` : ""}
                 ${hasClient ? `
                   <label class="btn-secondary sgs-upload-label" for="sgsPortraitFileInput">
                     ${ICON_UPLOAD}
@@ -2525,6 +2561,13 @@ export function createStudyController(hooks) {
       renderStoneAgeAtlasContent();
     });
     document.getElementById("btnCloseGenerals")?.addEventListener("click", closeGeneralsModal);
+    document.getElementById("btnCloseCardZoom")?.addEventListener("click", closeCardZoomModal);
+    document.getElementById("cardZoomModal")?.addEventListener("click", (e) => {
+      if (e.target.id === "cardZoomModal") closeCardZoomModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeCardZoomModal();
+    });
     document.getElementById("generalsModal")?.addEventListener("click", (e) => {
       if (e.target.id === "generalsModal") closeGeneralsModal();
     });
