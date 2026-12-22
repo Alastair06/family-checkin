@@ -141,6 +141,109 @@ export function formatElementsText(elements) {
   return parts.map(([k, v]) => `${k} ${v}`).join(" · ");
 }
 
+const RANK_TBL = [130, 100, 95, 85, 80, 0];
+const RANK_RAND_TBL = [
+  { min: 450, max: 500 },
+  { min: 470, max: 520 },
+  { min: 490, max: 540 },
+  { min: 510, max: 560 },
+  { min: 530, max: 580 },
+  { min: 550, max: 600 }
+];
+
+function round2(n) {
+  return Math.round(n * 100) / 100;
+}
+
+/**
+ * 依据石器时代原版 gmsv / wudics/safusion 公式，计算精确的每级成长区间与 1 级初始四围区间。
+ * @param {number} vit
+ * @param {number} str
+ * @param {number} tgh
+ * @param {number} agi
+ * @param {number} initnum
+ * @returns {{rank: number, fAvg: number, growth: {total: number[], hp: number[], atk: number[], def: number[], agi: number[]}, lv1: {hp: number[], atk: number[], def: number[], agi: number[]}}}
+ */
+export function calcStoneAgeStats(vit, str, tgh, agi, initnum) {
+  const v = Number(vit) || 0;
+  const s = Number(str) || 0;
+  const t = Number(tgh) || 0;
+  const d = Number(agi) || 0;
+  const init = Number(initnum) || 0;
+
+  const sum = v + s + t + d;
+  let rank = 5;
+  for (let i = 0; i < RANK_TBL.length; i++) {
+    if (sum >= RANK_TBL[i]) {
+      rank = i;
+      break;
+    }
+  }
+  const fAvg = ((RANK_RAND_TBL[rank].min + RANK_RAND_TBL[rank].max) / 2) / 10000;
+
+  const gStat = (bv, bs, bt, bd) => {
+    const vv = bv + 2.5;
+    const ss = bs + 2.5;
+    const tt = bt + 2.5;
+    const dd = bd + 2.5;
+    const hp = (vv * 4 + ss + tt + dd) * fAvg;
+    const atk = (vv * 0.1 + ss + tt * 0.1 + dd * 0.05) * fAvg;
+    const def = (vv * 0.1 + ss * 0.1 + tt + dd * 0.05) * fAvg;
+    const spd = dd * fAvg;
+    return {
+      hp: round2(hp),
+      atk: round2(atk),
+      def: round2(def),
+      agi: round2(spd),
+      total: round2(atk + def + spd)
+    };
+  };
+
+  const low = gStat(v - 2, s - 2, t - 2, d - 2);
+  const high = gStat(v + 2, s + 2, t + 2, d + 2);
+
+  const lv1HpLow = Math.max(1, Math.floor((((v - 2) * 4 + (s - 2) + (t - 2) + (d - 2) + 10) * init) / 100));
+  const lv1HpHigh = Math.max(lv1HpLow, Math.floor((((v + 2) * 4 + (s + 2) + (t + 2) + (d + 2) + 25) * init) / 100));
+  const lv1AtkLow = Math.max(1, Math.floor((((v - 2) * 0.1 + (s - 2) + (t - 2) * 0.1 + (d - 2) * 0.05) * init) / 100));
+  const lv1AtkHigh = Math.max(lv1AtkLow, Math.floor((((v + 2) * 0.1 + (s + 2 + 5) + (t + 2) * 0.1 + (d + 2) * 0.05) * init) / 100));
+  const lv1DefLow = Math.max(1, Math.floor((((v - 2) * 0.1 + (s - 2) * 0.1 + (t - 2) + (d - 2) * 0.05) * init) / 100));
+  const lv1DefHigh = Math.max(lv1DefLow, Math.floor((((v + 2) * 0.1 + (s + 2) * 0.1 + (t + 2 + 5) + (d + 2) * 0.05) * init) / 100));
+  const lv1AgiLow = Math.max(1, Math.floor(((d - 2) * init) / 100));
+  const lv1AgiHigh = Math.max(lv1AgiLow, Math.floor(((d + 2 + 5) * init) / 100));
+
+  return {
+    rank,
+    fAvg,
+    growth: {
+      total: [low.total, high.total],
+      hp: [low.hp, high.hp],
+      atk: [low.atk, high.atk],
+      def: [low.def, high.def],
+      agi: [low.agi, high.agi]
+    },
+    lv1: {
+      hp: [lv1HpLow, lv1HpHigh],
+      atk: [lv1AtkLow, lv1AtkHigh],
+      def: [lv1DefLow, lv1DefHigh],
+      agi: [lv1AgiLow, lv1AgiHigh]
+    }
+  };
+}
+
+/**
+ * 格式化数值区间（如 [4.53, 5.25] -> "4.53 ~ 5.25"，[43, 54], 0 -> "43 ~ 54"）。
+ * @param {number[]} pair
+ * @param {number} [decimals]
+ * @returns {string}
+ */
+export function formatRange(pair, decimals = 2) {
+  if (!Array.isArray(pair) || pair.length < 2) return "-";
+  const lo = Number(pair[0]);
+  const hi = Number(pair[1]);
+  if (!Number.isFinite(lo) || !Number.isFinite(hi)) return "-";
+  return `${lo.toFixed(decimals)} ~ ${hi.toFixed(decimals)}`;
+}
+
 /**
  * 获取今日遇敌捕捉签位（每天上限 1 只；每第 10 只保底纳入 1 只稀有/传奇宠）。
  * 若新生成签位则原地写入 progress 并返回 changed=true。
@@ -203,10 +306,10 @@ export function getNextStoneAgeOffer(progress, pets, versions, todayStr = null, 
   const chosen = [];
   const usedRaces = new Set();
 
-  // 每第 10 只保底纳入 1 只传奇或稀有宠
+  // 每第 10 只保底纳入 1 只商业珍宠或任务名宠
   const isMilestoneSlot = (unlockedSet.size + 1) % 10 === 0;
   if (isMilestoneSlot) {
-    const highTier = shuffled.find(p => p.tier === "传奇") || shuffled.find(p => p.tier === "稀有");
+    const highTier = shuffled.find(p => p.obtainType === "商业珍宠") || shuffled.find(p => p.obtainType === "任务名宠");
     if (highTier) {
       chosen.push(highTier);
       usedRaces.add(highTier.raceId);

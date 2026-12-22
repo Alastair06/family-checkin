@@ -53,325 +53,162 @@ window.UNICORN_DATA.stoneAgeVersions = [
 window.UNICORN_DATA.stoneAgeRaces = {
   "0": {
     "name": "乌力系",
-    "skills": [
-      "撞击",
-      "防御",
-      "地球一周"
-    ],
     "trait": "石器时代最具代表性的萌系小猪，是无数原始人踏出村口的第一位伙伴。"
   },
   "1": {
     "name": "布伊系",
-    "skills": [
-      "地球一周",
-      "忠犬"
-    ],
     "trait": "圆滚滚的布伊族群，性格憨厚耐打，金布伊更是当年行走的招财星。"
   },
   "2": {
     "name": "特洛昆系",
-    "skills": [
-      "突击",
-      "防御"
-    ],
     "trait": "栖息于洞窟及草原的精灵小宠，造型古灵精怪，适合前期过渡陪伴。"
   },
   "3": {
     "name": "兔子系",
-    "skills": [
-      "急速攻击",
-      "回避"
-    ],
     "trait": "身手敏捷的长耳兔系，出手轻快，常伴随新手玩家刷级跑图。"
   },
   "4": {
     "name": "凯比系",
-    "skills": [
-      "咬碎",
-      "毒性攻击"
-    ],
     "trait": "初期村外常见的尖耳小兽，外形讨喜，是许多玩家最早抓满一栏的收藏。"
   },
   "5": {
     "name": "布克系",
-    "skills": [
-      "连击",
-      "背水一战"
-    ],
     "trait": "皮糙肉厚又爱挥爪的布克族，成长扎实，在老玩家回忆里颇具喜感。"
   },
   "6": {
     "name": "加美系",
-    "skills": [
-      "飞行",
-      "急速攻击"
-    ],
     "trait": "大名鼎鼎的加美航空原型，没有它的日子几乎无法横跨尼斯大陆。"
   },
   "7": {
     "name": "威威系",
-    "skills": [
-      "吼叫",
-      "忠犬"
-    ],
     "trait": "原始村落门口的忠实伙伴，毛绒绒的外形和均衡属性让它人气颇高。"
   },
   "8": {
     "name": "毒蛙系",
-    "skills": [
-      "毒性攻击",
-      "睡眠攻击"
-    ],
     "trait": "精通异常状态扰乱的蛙族，擅长用毒及控场给对手制造麻烦。"
   },
   "9": {
     "name": "飞龙系",
-    "skills": [
-      "背水一战",
-      "俯冲"
-    ],
     "trait": "翱翔天际的翼龙族群，高敏高攻兼备，颜值一直稳居第一梯队。"
   },
   "10": {
     "name": "大舌头系",
-    "skills": [
-      "舔舐",
-      "石化攻击"
-    ],
     "trait": "招牌长舌头令人印象深刻，血厚防高，擅长拖节奏和异常牵制。"
   },
   "11": {
     "name": "乌龟系",
-    "skills": [
-      "忠犬",
-      "防御",
-      "水灵盾"
-    ],
     "trait": "铜墙铁壁般的防御之王，是医生职业与持久战队伍最安心的肉盾。"
   },
   "12": {
     "name": "鲨鱼系",
-    "skills": [
-      "撕咬",
-      "突击"
-    ],
     "trait": "来自海洋深处的鲨鱼战士，进攻节奏凶猛，水属性搭配十分抢眼。"
   },
   "13": {
     "name": "海主人系",
-    "skills": [
-      "治愈",
-      "水灵守护"
-    ],
     "trait": "海底神殿的经典辅助宠，外观呆萌可爱，团队续航能力出色。"
   },
   "14": {
     "name": "猪头鱼系",
-    "skills": [
-      "撞击",
-      "水之吹息"
-    ],
     "trait": "造型滑稽的猪头鱼族群，水系特征鲜明，极具原始恶搞趣味。"
   },
   "15": {
     "name": "呼拔拔系",
-    "skills": [
-      "烈焰突击",
-      "咆哮"
-    ],
     "trait": "脾气火爆的呼拔拔族，进攻侵略性强，搭配火属性爆发力十足。"
   },
   "16": {
     "name": "人龙系",
-    "skills": [
-      "背水一战",
-      "地球一周"
-    ],
     "trait": "国民级暴力输出标配，五色人龙几乎定义了一代石器玩家的练级青春。"
   },
   "17": {
     "name": "犀牛系",
-    "skills": [
-      "冲锋",
-      "震荡撞击"
-    ],
     "trait": "厚甲重装的冲锋坦克，体力和防御出众，正面硬刚毫不逊色。"
   },
   "18": {
     "name": "雷龙系",
-    "skills": [
-      "忠犬",
-      "地球一周",
-      "防御"
-    ],
     "trait": "移动的血牛堡垒，兼具顶级耐久及稳定抗伤，是早期极品骑宠。"
   },
   "19": {
     "name": "暴龙系",
-    "skills": [
-      "T字一击",
-      "背水一战"
-    ],
     "trait": "石器时代人气巅峰族群，红暴与机暴更是身份与战力的双料象征。"
   },
   "20": {
     "name": "水龙系",
-    "skills": [
-      "水流突击",
-      "背水一战"
-    ],
     "trait": "优雅而迅捷的水龙一族，兼具输出与生存，PK 场上常客。"
   },
   "21": {
     "name": "猩猩系",
-    "skills": [
-      "重拳",
-      "连击"
-    ],
     "trait": "力量充沛的猩猩族群，高攻暴力流代表，挥拳动作充满喜感。"
   },
   "22": {
     "name": "茄子系",
-    "skills": [
-      "猛击",
-      "投掷"
-    ],
     "trait": "造型奇特的茄子小怪，攻守兼备，是老玩家津津乐道的冷门趣宠。"
   },
   "23": {
     "name": "老虎系",
-    "skills": [
-      "急速攻击",
-      "背水一战"
-    ],
     "trait": "敏捷与疾风的代名词，金虎绿虎白虎既是先手杀手也是经典坐骑。"
   },
   "24": {
     "name": "长毛象系",
-    "skills": [
-      "踏步震击",
-      "忠犬"
-    ],
     "trait": "体型庞大的远古巨象，长毛象快递与超厚血量是老玩家集体回忆。"
   },
   "25": {
     "name": "鸡系",
-    "skills": [
-      "落马术",
-      "急速攻击"
-    ],
     "trait": "高敏血敏流战术奇兵，克克洛斯与奇宝经常靠一记先手逆转战局。"
   },
   "26": {
     "name": "羊系",
-    "skills": [
-      "冲撞",
-      "治愈"
-    ],
     "trait": "温顺灵动的草原羊族，跑动姿势俏皮可爱，适合轻松休闲收藏。"
   },
   "27": {
     "name": "穿山甲系",
-    "skills": [
-      "忠犬",
-      "铁壁防御"
-    ],
     "trait": "坚不可摧的鳞甲专家，对抗物理爆发拥有极高容错率。"
   },
   "28": {
     "name": "特殊系",
-    "skills": [
-      "特殊技",
-      "奥义突破"
-    ],
     "trait": "汇聚白虎、青龙、四大年兽、猴子及狼人等传奇稀有神宠的殿堂族群。"
   },
   "30": {
     "name": "熊系",
-    "skills": [
-      "重掌拍击",
-      "防御"
-    ],
     "trait": "5.0 融合系憨萌熊族，力量厚重，兼具不俗的抗击打能力。"
   },
   "31": {
     "name": "三头蛇",
-    "skills": [
-      "三连击",
-      "毒性攻击"
-    ],
     "trait": "5.0 融合系三头蛇，造型霸气奇特，擅长连续压制与持续消耗。"
   },
   "32": {
     "name": "海龙系",
-    "skills": [
-      "水灵突击",
-      "防御"
-    ],
     "trait": "5.0 融合系海龙族，身姿修长灵动，在融合战宠中颜值出众。"
   },
   "33": {
     "name": "火山龟系",
-    "skills": [
-      "铁壁",
-      "烈焰冲击"
-    ],
     "trait": "5.0 融合系火山龟，甲壳如熔岩般厚重，防反能力一流。"
   },
   "34": {
     "name": "小蜥蜴系",
-    "skills": [
-      "连击",
-      "迅捷扑击"
-    ],
     "trait": "5.0 融合系小蜥蜴，动作敏捷灵活，适合快节奏出手。"
   },
   "35": {
     "name": "肥龙系",
-    "skills": [
-      "肚皮撞击",
-      "地球一周"
-    ],
     "trait": "5.0 融合系肥龙族，圆胖外表下藏着惊人的攻防成长。"
   },
   "36": {
     "name": "青蛙系",
-    "skills": [
-      "跳跃突袭",
-      "异常干扰"
-    ],
     "trait": "5.0 融合系青蛙族，灵巧跳脱，常携带创意融合遗传技。"
   },
   "37": {
     "name": "飞机头系",
-    "skills": [
-      "背水一战",
-      "突击"
-    ],
     "trait": "5.0 融合系飞机头，造型最具辨识度，爆发输出十分抢眼。"
   },
   "38": {
     "name": "飞马系",
-    "skills": [
-      "神速奔袭",
-      "冲锋"
-    ],
     "trait": "5.0 融合系飞马族，敏捷与颜值兼修，高阶融合玩家的心头好。"
   },
   "39": {
     "name": "刺球系",
-    "skills": [
-      "尖刺反击",
-      "防御"
-    ],
     "trait": "5.0 融合系刺球族，个性十足，防守反击节奏鲜明。"
   },
   "40": {
     "name": "剑龙系",
-    "skills": [
-      "背棘冲撞",
-      "重击"
-    ],
     "trait": "5.0 融合系剑龙族，经典重型融合宠代表，攻守十分均衡。"
   }
 };
@@ -386,6 +223,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 0,
     "raceName": "乌力系",
     "imgId": 100250,
+    "initnum": 10,
     "stats": {
       "vit": 20,
       "str": 12,
@@ -393,14 +231,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 25,
       "total": 72
     },
+    "growth": {
+      "total": [
+        3.62,
+        4.42
+      ],
+      "hp": [
+        7.79,
+        9.4
+      ],
+      "atk": [
+        1,
+        1.29
+      ],
+      "def": [
+        1.15,
+        1.44
+      ],
+      "agi": [
+        1.47,
+        1.7
+      ]
+    },
+    "lv1": {
+      "hp": [
+        12,
+        17
+      ],
+      "atk": [
+        1,
+        2
+      ],
+      "def": [
+        1,
+        2
+      ],
+      "agi": [
+        2,
+        3
+      ]
+    },
     "elements": {
       "earth": 80,
       "water": 20,
       "fire": 0,
       "wind": 0
     },
-    "tier": "常规",
-    "role": "高速先手",
+    "obtainType": "野外捕捉",
+    "role": "均衡伙伴",
     "origin": "萨姆吉尔村外",
     "lore": "踏出村口见到的第一只 1 级小猪，也是无数玩家梦开始的地方。"
   },
@@ -414,6 +292,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 0,
     "raceName": "乌力系",
     "imgId": 100251,
+    "initnum": 20,
     "stats": {
       "vit": 22,
       "str": 23,
@@ -421,14 +300,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 23,
       "total": 79
     },
+    "growth": {
+      "total": [
+        3.96,
+        4.76
+      ],
+      "hp": [
+        8.54,
+        10.15
+      ],
+      "atk": [
+        1.61,
+        1.9
+      ],
+      "def": [
+        0.99,
+        1.28
+      ],
+      "agi": [
+        1.35,
+        1.58
+      ]
+    },
+    "lv1": {
+      "hp": [
+        28,
+        36
+      ],
+      "atk": [
+        4,
+        6
+      ],
+      "def": [
+        2,
+        4
+      ],
+      "agi": [
+        4,
+        6
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 40,
       "fire": 60,
       "wind": 0
     },
-    "tier": "常规",
-    "role": "强力输出",
+    "obtainType": "野外捕捉",
+    "role": "均衡伙伴",
     "origin": "北岛平原",
     "lore": "粉嫩可爱的人气小猪，当年新手村里随处可见牵着它散步的原始人。"
   },
@@ -442,6 +361,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 0,
     "raceName": "乌力系",
     "imgId": 100252,
+    "initnum": 15,
     "stats": {
       "vit": 22,
       "str": 17,
@@ -449,14 +369,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 17,
       "total": 75
     },
+    "growth": {
+      "total": [
+        3.71,
+        4.51
+      ],
+      "hp": [
+        8.31,
+        9.92
+      ],
+      "atk": [
+        1.3,
+        1.59
+      ],
+      "def": [
+        1.4,
+        1.69
+      ],
+      "agi": [
+        1.01,
+        1.24
+      ]
+    },
+    "lv1": {
+      "hp": [
+        20,
+        27
+      ],
+      "atk": [
+        2,
+        4
+      ],
+      "def": [
+        3,
+        4
+      ],
+      "agi": [
+        2,
+        3
+      ]
+    },
     "elements": {
       "earth": 100,
       "water": 0,
       "fire": 0,
       "wind": 0
     },
-    "tier": "常规",
-    "role": "均衡发展",
+    "obtainType": "野外捕捉",
+    "role": "均衡伙伴",
     "origin": "柯奥村附近",
     "lore": "纯地属性稳扎稳打，早期任务与过渡阶段非常可靠的小伙伴。"
   },
@@ -470,6 +430,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 0,
     "raceName": "乌力系",
     "imgId": 100252,
+    "initnum": 25,
     "stats": {
       "vit": 30,
       "str": 24,
@@ -477,16 +438,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 24,
       "total": 105
     },
+    "growth": {
+      "total": [
+        4.47,
+        5.16
+      ],
+      "hp": [
+        9.83,
+        11.21
+      ],
+      "atk": [
+        1.56,
+        1.81
+      ],
+      "def": [
+        1.69,
+        1.94
+      ],
+      "agi": [
+        1.21,
+        1.41
+      ]
+    },
+    "lv1": {
+      "hp": [
+        47,
+        58
+      ],
+      "atk": [
+        7,
+        9
+      ],
+      "def": [
+        7,
+        10
+      ],
+      "agi": [
+        5,
+        7
+      ]
+    },
     "elements": {
       "earth": 50,
       "water": 0,
       "fire": 0,
       "wind": 50
     },
-    "tier": "精良",
-    "role": "均衡发展",
-    "origin": "",
-    "lore": ""
+    "obtainType": "任务名宠",
+    "role": "血防肉盾"
   },
   {
     "id": "sa_005",
@@ -498,6 +497,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 0,
     "raceName": "乌力系",
     "imgId": 100253,
+    "initnum": 10,
     "stats": {
       "vit": 25,
       "str": 23,
@@ -505,14 +505,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 33,
       "total": 100
     },
+    "growth": {
+      "total": [
+        4.42,
+        5.11
+      ],
+      "hp": [
+        8.84,
+        10.22
+      ],
+      "atk": [
+        1.47,
+        1.72
+      ],
+      "def": [
+        1.29,
+        1.54
+      ],
+      "agi": [
+        1.66,
+        1.86
+      ]
+    },
+    "lv1": {
+      "hp": [
+        17,
+        21
+      ],
+      "atk": [
+        2,
+        3
+      ],
+      "def": [
+        2,
+        3
+      ],
+      "agi": [
+        3,
+        4
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 0,
       "fire": 70,
       "wind": 30
     },
-    "tier": "精良",
-    "role": "高速先手",
+    "obtainType": "野外捕捉",
+    "role": "高敏先手",
     "origin": "南岛山道",
     "lore": "火风配比灵动活泼，老玩家常常顺手捉一只带在身边卖萌。"
   },
@@ -526,6 +566,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 0,
     "raceName": "乌力系",
     "imgId": 100388,
+    "initnum": 20,
     "stats": {
       "vit": 22,
       "str": 22,
@@ -533,14 +574,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 27,
       "total": 95
     },
+    "growth": {
+      "total": [
+        4.45,
+        5.17
+      ],
+      "hp": [
+        8.47,
+        9.91
+      ],
+      "atk": [
+        1.47,
+        1.73
+      ],
+      "def": [
+        1.56,
+        1.82
+      ],
+      "agi": [
+        1.42,
+        1.62
+      ]
+    },
+    "lv1": {
+      "hp": [
+        31,
+        40
+      ],
+      "atk": [
+        5,
+        7
+      ],
+      "def": [
+        5,
+        7
+      ],
+      "agi": [
+        5,
+        6
+      ]
+    },
     "elements": {
       "earth": 50,
       "water": 0,
       "fire": 0,
       "wind": 50
     },
-    "tier": "常规",
-    "role": "高速先手",
+    "obtainType": "任务名宠",
+    "role": "均衡伙伴",
     "origin": "卡坦村外 / 任务宠",
     "lore": "早期版本最难得的萌系稀有宠之一，自带神秘光环。"
   },
@@ -554,6 +635,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 0,
     "raceName": "乌力系",
     "imgId": 100820,
+    "initnum": 25,
     "stats": {
       "vit": 31,
       "str": 27,
@@ -561,14 +643,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 33,
       "total": 119
     },
+    "growth": {
+      "total": [
+        5.19,
+        5.88
+      ],
+      "hp": [
+        10.67,
+        12.05
+      ],
+      "atk": [
+        1.74,
+        1.99
+      ],
+      "def": [
+        1.79,
+        2.03
+      ],
+      "agi": [
+        1.66,
+        1.86
+      ]
+    },
+    "lv1": {
+      "hp": [
+        52,
+        62
+      ],
+      "atk": [
+        8,
+        10
+      ],
+      "def": [
+        8,
+        10
+      ],
+      "agi": [
+        7,
+        10
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 0,
       "fire": 0,
       "wind": 100
     },
-    "tier": "稀有",
-    "role": "血敏先手",
+    "obtainType": "任务名宠",
+    "role": "高敏先手",
     "origin": "3.0 伊甸任务",
     "lore": "浑身闪亮的招财小猪，纯风属性高敏，在老玩家心中人气极高。"
   },
@@ -582,6 +704,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 0,
     "raceName": "乌力系",
     "imgId": 100821,
+    "initnum": 21,
     "stats": {
       "vit": 32,
       "str": 27,
@@ -589,16 +712,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 26,
       "total": 105
     },
+    "growth": {
+      "total": [
+        4.38,
+        5.07
+      ],
+      "hp": [
+        10.12,
+        11.51
+      ],
+      "atk": [
+        1.69,
+        1.94
+      ],
+      "def": [
+        1.38,
+        1.62
+      ],
+      "agi": [
+        1.31,
+        1.51
+      ]
+    },
+    "lv1": {
+      "hp": [
+        41,
+        50
+      ],
+      "atk": [
+        6,
+        8
+      ],
+      "def": [
+        5,
+        7
+      ],
+      "agi": [
+        5,
+        6
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 80,
       "fire": 20,
       "wind": 0
     },
-    "tier": "精良",
-    "role": "均衡发展",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "血防肉盾"
   },
   {
     "id": "sa_009",
@@ -610,6 +771,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 0,
     "raceName": "乌力系",
     "imgId": 100822,
+    "initnum": 20,
     "stats": {
       "vit": 26,
       "str": 24,
@@ -617,16 +779,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 32,
       "total": 108
     },
+    "growth": {
+      "total": [
+        4.81,
+        5.5
+      ],
+      "hp": [
+        9.38,
+        10.77
+      ],
+      "atk": [
+        1.56,
+        1.8
+      ],
+      "def": [
+        1.64,
+        1.89
+      ],
+      "agi": [
+        1.61,
+        1.81
+      ]
+    },
+    "lv1": {
+      "hp": [
+        36,
+        45
+      ],
+      "atk": [
+        5,
+        7
+      ],
+      "def": [
+        6,
+        8
+      ],
+      "agi": [
+        6,
+        7
+      ]
+    },
     "elements": {
       "earth": 60,
       "water": 0,
       "fire": 0,
       "wind": 40
     },
-    "tier": "精良",
-    "role": "高速先手",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "血防肉盾"
   },
   {
     "id": "sa_010",
@@ -638,6 +838,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 0,
     "raceName": "乌力系",
     "imgId": 101542,
+    "initnum": 40,
     "stats": {
       "vit": 26,
       "str": 49,
@@ -645,16 +846,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 34,
       "total": 135
     },
+    "growth": {
+      "total": [
+        6.03,
+        6.69
+      ],
+      "hp": [
+        10.28,
+        11.61
+      ],
+      "atk": [
+        2.68,
+        2.92
+      ],
+      "def": [
+        1.7,
+        1.94
+      ],
+      "agi": [
+        1.64,
+        1.83
+      ]
+    },
+    "lv1": {
+      "hp": [
+        83,
+        100
+      ],
+      "atk": [
+        21,
+        25
+      ],
+      "def": [
+        13,
+        17
+      ],
+      "agi": [
+        12,
+        16
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 20,
       "fire": 80,
       "wind": 0
     },
-    "tier": "传奇",
-    "role": "敏攻爆发",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "攻敏双修"
   },
   {
     "id": "sa_011",
@@ -666,6 +905,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 0,
     "raceName": "乌力系",
     "imgId": 101543,
+    "initnum": 40,
     "stats": {
       "vit": 28,
       "str": 46,
@@ -673,16 +913,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 34,
       "total": 136
     },
+    "growth": {
+      "total": [
+        5.99,
+        6.66
+      ],
+      "hp": [
+        10.62,
+        11.95
+      ],
+      "atk": [
+        2.56,
+        2.8
+      ],
+      "def": [
+        1.79,
+        2.03
+      ],
+      "agi": [
+        1.64,
+        1.83
+      ]
+    },
+    "lv1": {
+      "hp": [
+        86,
+        103
+      ],
+      "atk": [
+        20,
+        24
+      ],
+      "def": [
+        13,
+        17
+      ],
+      "agi": [
+        12,
+        16
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 100,
       "fire": 0,
       "wind": 0
     },
-    "tier": "传奇",
-    "role": "敏攻爆发",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "攻敏双修"
   },
   {
     "id": "sa_012",
@@ -694,6 +972,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 0,
     "raceName": "乌力系",
     "imgId": 101544,
+    "initnum": 40,
     "stats": {
       "vit": 28,
       "str": 47,
@@ -701,16 +980,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 28,
       "total": 135
     },
+    "growth": {
+      "total": [
+        5.94,
+        6.6
+      ],
+      "hp": [
+        10.57,
+        11.9
+      ],
+      "atk": [
+        2.61,
+        2.85
+      ],
+      "def": [
+        1.97,
+        2.21
+      ],
+      "agi": [
+        1.35,
+        1.54
+      ]
+    },
+    "lv1": {
+      "hp": [
+        86,
+        103
+      ],
+      "atk": [
+        20,
+        24
+      ],
+      "def": [
+        15,
+        19
+      ],
+      "agi": [
+        10,
+        14
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 0,
       "fire": 20,
       "wind": 80
     },
-    "tier": "传奇",
-    "role": "敏攻爆发",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "高攻战宠"
   },
   {
     "id": "sa_013",
@@ -722,6 +1039,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 0,
     "raceName": "乌力系",
     "imgId": 101545,
+    "initnum": 40,
     "stats": {
       "vit": 30,
       "str": 50,
@@ -729,16 +1047,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 22,
       "total": 138
     },
+    "growth": {
+      "total": [
+        6.01,
+        6.68
+      ],
+      "hp": [
+        11,
+        12.33
+      ],
+      "atk": [
+        2.77,
+        3.01
+      ],
+      "def": [
+        2.17,
+        2.41
+      ],
+      "agi": [
+        1.07,
+        1.26
+      ]
+    },
+    "lv1": {
+      "hp": [
+        89,
+        106
+      ],
+      "atk": [
+        22,
+        26
+      ],
+      "def": [
+        17,
+        21
+      ],
+      "agi": [
+        8,
+        11
+      ]
+    },
     "elements": {
       "earth": 30,
       "water": 70,
       "fire": 0,
       "wind": 0
     },
-    "tier": "传奇",
-    "role": "强力输出",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "高攻战宠"
   },
   {
     "id": "sa_014",
@@ -750,6 +1106,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 0,
     "raceName": "乌力系",
     "imgId": 101707,
+    "initnum": 23,
     "stats": {
       "vit": 32,
       "str": 38,
@@ -757,16 +1114,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 22,
       "total": 121
     },
+    "growth": {
+      "total": [
+        5.25,
+        5.94
+      ],
+      "hp": [
+        10.91,
+        12.3
+      ],
+      "atk": [
+        2.27,
+        2.52
+      ],
+      "def": [
+        1.87,
+        2.11
+      ],
+      "agi": [
+        1.11,
+        1.31
+      ]
+    },
+    "lv1": {
+      "hp": [
+        48,
+        58
+      ],
+      "atk": [
+        9,
+        12
+      ],
+      "def": [
+        7,
+        10
+      ],
+      "agi": [
+        4,
+        6
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 80,
       "fire": 20,
       "wind": 0
     },
-    "tier": "稀有",
-    "role": "强力输出",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "高攻战宠"
   },
   {
     "id": "sa_015",
@@ -778,6 +1173,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 0,
     "raceName": "乌力系",
     "imgId": 101708,
+    "initnum": 23,
     "stats": {
       "vit": 27,
       "str": 37,
@@ -785,16 +1181,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 25,
       "total": 120
     },
+    "growth": {
+      "total": [
+        5.42,
+        6.11
+      ],
+      "hp": [
+        10.12,
+        11.51
+      ],
+      "atk": [
+        2.21,
+        2.46
+      ],
+      "def": [
+        1.94,
+        2.19
+      ],
+      "agi": [
+        1.26,
+        1.46
+      ]
+    },
+    "lv1": {
+      "hp": [
+        45,
+        55
+      ],
+      "atk": [
+        9,
+        11
+      ],
+      "def": [
+        8,
+        10
+      ],
+      "agi": [
+        5,
+        7
+      ]
+    },
     "elements": {
       "earth": 80,
       "water": 0,
       "fire": 0,
       "wind": 20
     },
-    "tier": "稀有",
-    "role": "强力输出",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "高攻战宠"
   },
   {
     "id": "sa_016",
@@ -806,6 +1240,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 0,
     "raceName": "乌力系",
     "imgId": 101766,
+    "initnum": 26,
     "stats": {
       "vit": 32,
       "str": 40,
@@ -813,14 +1248,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 30,
       "total": 127
     },
+    "growth": {
+      "total": [
+        5.58,
+        6.27
+      ],
+      "hp": [
+        11.21,
+        12.6
+      ],
+      "atk": [
+        2.37,
+        2.61
+      ],
+      "def": [
+        1.7,
+        1.95
+      ],
+      "agi": [
+        1.51,
+        1.71
+      ]
+    },
+    "lv1": {
+      "hp": [
+        56,
+        68
+      ],
+      "atk": [
+        11,
+        14
+      ],
+      "def": [
+        8,
+        10
+      ],
+      "agi": [
+        7,
+        9
+      ]
+    },
     "elements": {
       "earth": 10,
       "water": 90,
       "fire": 0,
       "wind": 0
     },
-    "tier": "稀有",
-    "role": "敏攻爆发",
+    "obtainType": "商业珍宠",
+    "role": "攻敏双修",
     "origin": "8.0 失落的世界",
     "lore": "压轴登场的乌力家族王者，圆胖身躯配霸气王冠萌翻全场。"
   },
@@ -834,6 +1309,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 0,
     "raceName": "乌力系",
     "imgId": 101871,
+    "initnum": 26,
     "stats": {
       "vit": 26,
       "str": 43,
@@ -841,14 +1317,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 35,
       "total": 127
     },
+    "growth": {
+      "total": [
+        5.84,
+        6.54
+      ],
+      "hp": [
+        10.32,
+        11.71
+      ],
+      "atk": [
+        2.49,
+        2.74
+      ],
+      "def": [
+        1.6,
+        1.85
+      ],
+      "agi": [
+        1.76,
+        1.96
+      ]
+    },
+    "lv1": {
+      "hp": [
+        52,
+        63
+      ],
+      "atk": [
+        12,
+        14
+      ],
+      "def": [
+        7,
+        10
+      ],
+      "agi": [
+        8,
+        10
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 0,
       "fire": 80,
       "wind": 20
     },
-    "tier": "稀有",
-    "role": "敏攻爆发",
+    "obtainType": "商业珍宠",
+    "role": "攻敏双修",
     "origin": "8.0 冰城版本",
     "lore": "乌力王的暗夜形态，高敏高攻让经典小猪家族也拥有了战斗力。"
   },
@@ -862,6 +1378,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 1,
     "raceName": "布伊系",
     "imgId": 100254,
+    "initnum": 15,
     "stats": {
       "vit": 42,
       "str": 20,
@@ -869,16 +1386,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 12,
       "total": 90
     },
+    "growth": {
+      "total": [
+        3.37,
+        4.12
+      ],
+      "hp": [
+        11.74,
+        13.24
+      ],
+      "atk": [
+        1.45,
+        1.71
+      ],
+      "def": [
+        1.25,
+        1.52
+      ],
+      "agi": [
+        0.67,
+        0.88
+      ]
+    },
+    "lv1": {
+      "hp": [
+        31,
+        38
+      ],
+      "atk": [
+        3,
+        5
+      ],
+      "def": [
+        3,
+        4
+      ],
+      "agi": [
+        1,
+        2
+      ]
+    },
     "elements": {
       "earth": 80,
       "water": 20,
       "fire": 0,
       "wind": 0
     },
-    "tier": "常规",
-    "role": "均衡发展",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "血防肉盾"
   },
   {
     "id": "sa_019",
@@ -890,6 +1445,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 1,
     "raceName": "布伊系",
     "imgId": 100255,
+    "initnum": 25,
     "stats": {
       "vit": 31,
       "str": 20,
@@ -897,14 +1453,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 12,
       "total": 95
     },
+    "growth": {
+      "total": [
+        4.04,
+        4.76
+      ],
+      "hp": [
+        9.86,
+        11.3
+      ],
+      "atk": [
+        1.42,
+        1.68
+      ],
+      "def": [
+        1.97,
+        2.23
+      ],
+      "agi": [
+        0.64,
+        0.85
+      ]
+    },
+    "lv1": {
+      "hp": [
+        46,
+        56
+      ],
+      "atk": [
+        6,
+        8
+      ],
+      "def": [
+        8,
+        11
+      ],
+      "agi": [
+        2,
+        4
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 0,
       "fire": 30,
       "wind": 70
     },
-    "tier": "常规",
-    "role": "血牛肉盾",
+    "obtainType": "野外捕捉",
+    "role": "血防肉盾",
     "origin": "玛丽娜丝村外",
     "lore": "当年新手最爱抓的吉祥物，名字和配色都像行走的石币钱袋。"
   },
@@ -918,6 +1514,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 1,
     "raceName": "布伊系",
     "imgId": 100256,
+    "initnum": 22,
     "stats": {
       "vit": 44,
       "str": 21,
@@ -925,14 +1522,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 13,
       "total": 94
     },
+    "growth": {
+      "total": [
+        3.51,
+        4.26
+      ],
+      "hp": [
+        12.28,
+        13.78
+      ],
+      "atk": [
+        1.51,
+        1.78
+      ],
+      "def": [
+        1.27,
+        1.54
+      ],
+      "agi": [
+        0.72,
+        0.94
+      ]
+    },
+    "lv1": {
+      "hp": [
+        48,
+        58
+      ],
+      "atk": [
+        5,
+        7
+      ],
+      "def": [
+        4,
+        6
+      ],
+      "agi": [
+        2,
+        4
+      ]
+    },
     "elements": {
       "earth": 60,
       "water": 40,
       "fire": 0,
       "wind": 0
     },
-    "tier": "常规",
-    "role": "均衡发展",
+    "obtainType": "野外捕捉",
+    "role": "血防肉盾",
     "origin": "南岛海边",
     "lore": "圆滚滚的可爱造型，陪无数玩家度过了最初的练级时光。"
   },
@@ -946,6 +1583,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 1,
     "raceName": "布伊系",
     "imgId": 100257,
+    "initnum": 16,
     "stats": {
       "vit": 32,
       "str": 26,
@@ -953,16 +1591,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 18,
       "total": 91
     },
+    "growth": {
+      "total": [
+        3.91,
+        4.66
+      ],
+      "hp": [
+        10.19,
+        11.69
+      ],
+      "atk": [
+        1.72,
+        1.99
+      ],
+      "def": [
+        1.19,
+        1.46
+      ],
+      "agi": [
+        0.99,
+        1.2
+      ]
+    },
+    "lv1": {
+      "hp": [
+        29,
+        36
+      ],
+      "atk": [
+        4,
+        6
+      ],
+      "def": [
+        3,
+        4
+      ],
+      "agi": [
+        2,
+        4
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 40,
       "fire": 60,
       "wind": 0
     },
-    "tier": "常规",
-    "role": "均衡发展",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "血防肉盾"
   },
   {
     "id": "sa_022",
@@ -974,6 +1650,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 1,
     "raceName": "布伊系",
     "imgId": 100258,
+    "initnum": 23,
     "stats": {
       "vit": 30,
       "str": 28,
@@ -981,16 +1658,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 20,
       "total": 92
     },
+    "growth": {
+      "total": [
+        4.06,
+        4.81
+      ],
+      "hp": [
+        9.92,
+        11.42
+      ],
+      "atk": [
+        1.82,
+        2.09
+      ],
+      "def": [
+        1.15,
+        1.41
+      ],
+      "agi": [
+        1.1,
+        1.31
+      ]
+    },
+    "lv1": {
+      "hp": [
+        40,
+        50
+      ],
+      "atk": [
+        7,
+        9
+      ],
+      "def": [
+        4,
+        6
+      ],
+      "agi": [
+        4,
+        6
+      ]
+    },
     "elements": {
       "earth": 100,
       "water": 0,
       "fire": 0,
       "wind": 0
     },
-    "tier": "常规",
-    "role": "均衡发展",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "血防肉盾"
   },
   {
     "id": "sa_023",
@@ -1002,6 +1717,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 1,
     "raceName": "布伊系",
     "imgId": 100823,
+    "initnum": 23,
     "stats": {
       "vit": 44,
       "str": 24,
@@ -1009,16 +1725,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 17,
       "total": 108
     },
+    "growth": {
+      "total": [
+        4.01,
+        4.7
+      ],
+      "hp": [
+        12.05,
+        13.44
+      ],
+      "atk": [
+        1.59,
+        1.84
+      ],
+      "def": [
+        1.55,
+        1.8
+      ],
+      "agi": [
+        0.87,
+        1.06
+      ]
+    },
+    "lv1": {
+      "hp": [
+        54,
+        64
+      ],
+      "atk": [
+        6,
+        8
+      ],
+      "def": [
+        6,
+        8
+      ],
+      "agi": [
+        3,
+        5
+      ]
+    },
     "elements": {
       "earth": 30,
       "water": 70,
       "fire": 0,
       "wind": 0
     },
-    "tier": "精良",
-    "role": "均衡发展",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "血防肉盾"
   },
   {
     "id": "sa_024",
@@ -1030,6 +1784,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 1,
     "raceName": "布伊系",
     "imgId": 100824,
+    "initnum": 23,
     "stats": {
       "vit": 44,
       "str": 28,
@@ -1037,16 +1792,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 18,
       "total": 109
     },
+    "growth": {
+      "total": [
+        4.06,
+        4.75
+      ],
+      "hp": [
+        12.1,
+        13.49
+      ],
+      "atk": [
+        1.77,
+        2.02
+      ],
+      "def": [
+        1.37,
+        1.62
+      ],
+      "agi": [
+        0.92,
+        1.11
+      ]
+    },
+    "lv1": {
+      "hp": [
+        54,
+        64
+      ],
+      "atk": [
+        7,
+        9
+      ],
+      "def": [
+        5,
+        7
+      ],
+      "agi": [
+        3,
+        5
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 70,
       "fire": 30,
       "wind": 0
     },
-    "tier": "精良",
-    "role": "均衡发展",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "血防肉盾"
   },
   {
     "id": "sa_025",
@@ -1058,6 +1851,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 1,
     "raceName": "布伊系",
     "imgId": 100825,
+    "initnum": 27,
     "stats": {
       "vit": 34,
       "str": 29,
@@ -1065,16 +1859,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 23,
       "total": 111
     },
+    "growth": {
+      "total": [
+        4.62,
+        5.31
+      ],
+      "hp": [
+        10.72,
+        12.1
+      ],
+      "atk": [
+        1.82,
+        2.06
+      ],
+      "def": [
+        1.64,
+        1.88
+      ],
+      "agi": [
+        1.16,
+        1.36
+      ]
+    },
+    "lv1": {
+      "hp": [
+        56,
+        68
+      ],
+      "atk": [
+        9,
+        11
+      ],
+      "def": [
+        8,
+        10
+      ],
+      "agi": [
+        5,
+        8
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 0,
       "fire": 60,
       "wind": 40
     },
-    "tier": "精良",
-    "role": "均衡发展",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "血防肉盾"
   },
   {
     "id": "sa_026",
@@ -1086,6 +1918,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 1,
     "raceName": "布伊系",
     "imgId": 101876,
+    "initnum": 29,
     "stats": {
       "vit": 34,
       "str": 44,
@@ -1093,16 +1926,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 34,
       "total": 135
     },
+    "growth": {
+      "total": [
+        5.68,
+        6.35
+      ],
+      "hp": [
+        11.42,
+        12.75
+      ],
+      "atk": [
+        2.47,
+        2.71
+      ],
+      "def": [
+        1.57,
+        1.81
+      ],
+      "agi": [
+        1.64,
+        1.83
+      ]
+    },
+    "lv1": {
+      "hp": [
+        67,
+        80
+      ],
+      "atk": [
+        14,
+        17
+      ],
+      "def": [
+        8,
+        11
+      ],
+      "agi": [
+        9,
+        11
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 90,
       "fire": 10,
       "wind": 0
     },
-    "tier": "传奇",
-    "role": "敏攻爆发",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "攻敏双修"
   },
   {
     "id": "sa_027",
@@ -1114,6 +1985,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 2,
     "raceName": "特洛昆系",
     "imgId": 100275,
+    "initnum": 20,
     "stats": {
       "vit": 23,
       "str": 22,
@@ -1121,16 +1993,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 18,
       "total": 84
     },
+    "growth": {
+      "total": [
+        4.08,
+        4.85
+      ],
+      "hp": [
+        8.69,
+        10.24
+      ],
+      "atk": [
+        1.55,
+        1.83
+      ],
+      "def": [
+        1.5,
+        1.78
+      ],
+      "agi": [
+        1.03,
+        1.25
+      ]
+    },
+    "lv1": {
+      "hp": [
+        29,
+        38
+      ],
+      "atk": [
+        4,
+        6
+      ],
+      "def": [
+        4,
+        6
+      ],
+      "agi": [
+        3,
+        5
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 30,
       "fire": 70,
       "wind": 0
     },
-    "tier": "常规",
-    "role": "均衡发展",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "均衡伙伴"
   },
   {
     "id": "sa_028",
@@ -1142,6 +2052,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 2,
     "raceName": "特洛昆系",
     "imgId": 100276,
+    "initnum": 18,
     "stats": {
       "vit": 24,
       "str": 20,
@@ -1149,16 +2060,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 17,
       "total": 81
     },
+    "growth": {
+      "total": [
+        3.84,
+        4.62
+      ],
+      "hp": [
+        8.69,
+        10.24
+      ],
+      "atk": [
+        1.44,
+        1.71
+      ],
+      "def": [
+        1.44,
+        1.71
+      ],
+      "agi": [
+        0.97,
+        1.19
+      ]
+    },
+    "lv1": {
+      "hp": [
+        26,
+        34
+      ],
+      "atk": [
+        4,
+        5
+      ],
+      "def": [
+        4,
+        5
+      ],
+      "agi": [
+        2,
+        4
+      ]
+    },
     "elements": {
       "earth": 40,
       "water": 60,
       "fire": 0,
       "wind": 0
     },
-    "tier": "常规",
-    "role": "均衡发展",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "均衡伙伴"
   },
   {
     "id": "sa_029",
@@ -1170,6 +2119,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 2,
     "raceName": "特洛昆系",
     "imgId": 100277,
+    "initnum": 17,
     "stats": {
       "vit": 23,
       "str": 21,
@@ -1177,16 +2127,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 17,
       "total": 84
     },
+    "growth": {
+      "total": [
+        4.08,
+        4.85
+      ],
+      "hp": [
+        8.69,
+        10.24
+      ],
+      "atk": [
+        1.5,
+        1.78
+      ],
+      "def": [
+        1.6,
+        1.88
+      ],
+      "agi": [
+        0.97,
+        1.19
+      ]
+    },
+    "lv1": {
+      "hp": [
+        25,
+        32
+      ],
+      "atk": [
+        4,
+        5
+      ],
+      "def": [
+        4,
+        6
+      ],
+      "agi": [
+        2,
+        4
+      ]
+    },
     "elements": {
       "earth": 70,
       "water": 0,
       "fire": 0,
       "wind": 30
     },
-    "tier": "常规",
-    "role": "血牛肉盾",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "均衡伙伴"
   },
   {
     "id": "sa_030",
@@ -1198,6 +2186,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 2,
     "raceName": "特洛昆系",
     "imgId": 100278,
+    "initnum": 18,
     "stats": {
       "vit": 24,
       "str": 22,
@@ -1205,16 +2194,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 18,
       "total": 85
     },
+    "growth": {
+      "total": [
+        3.94,
+        4.69
+      ],
+      "hp": [
+        8.59,
+        10.08
+      ],
+      "atk": [
+        1.5,
+        1.77
+      ],
+      "def": [
+        1.45,
+        1.72
+      ],
+      "agi": [
+        0.99,
+        1.2
+      ]
+    },
+    "lv1": {
+      "hp": [
+        27,
+        35
+      ],
+      "atk": [
+        4,
+        6
+      ],
+      "def": [
+        4,
+        6
+      ],
+      "agi": [
+        2,
+        4
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 80,
       "fire": 20,
       "wind": 0
     },
-    "tier": "常规",
-    "role": "均衡发展",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "均衡伙伴"
   },
   {
     "id": "sa_031",
@@ -1226,6 +2253,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 2,
     "raceName": "特洛昆系",
     "imgId": 100393,
+    "initnum": 19,
     "stats": {
       "vit": 21,
       "str": 22,
@@ -1233,16 +2261,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 23,
       "total": 85
     },
+    "growth": {
+      "total": [
+        4.08,
+        4.83
+      ],
+      "hp": [
+        8.11,
+        9.6
+      ],
+      "atk": [
+        1.49,
+        1.75
+      ],
+      "def": [
+        1.34,
+        1.61
+      ],
+      "agi": [
+        1.26,
+        1.47
+      ]
+    },
+    "lv1": {
+      "hp": [
+        27,
+        35
+      ],
+      "atk": [
+        4,
+        6
+      ],
+      "def": [
+        4,
+        6
+      ],
+      "agi": [
+        3,
+        5
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 0,
       "fire": 20,
       "wind": 80
     },
-    "tier": "常规",
-    "role": "高速先手",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "均衡伙伴"
   },
   {
     "id": "sa_032",
@@ -1254,6 +2320,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 2,
     "raceName": "特洛昆系",
     "imgId": 100842,
+    "initnum": 19,
     "stats": {
       "vit": 26,
       "str": 25,
@@ -1261,16 +2328,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 26,
       "total": 103
     },
+    "growth": {
+      "total": [
+        4.54,
+        5.23
+      ],
+      "hp": [
+        9.13,
+        10.52
+      ],
+      "atk": [
+        1.59,
+        1.84
+      ],
+      "def": [
+        1.63,
+        1.88
+      ],
+      "agi": [
+        1.31,
+        1.51
+      ]
+    },
+    "lv1": {
+      "hp": [
+        33,
+        41
+      ],
+      "atk": [
+        5,
+        7
+      ],
+      "def": [
+        5,
+        7
+      ],
+      "agi": [
+        4,
+        6
+      ]
+    },
     "elements": {
       "earth": 40,
       "water": 0,
       "fire": 0,
       "wind": 60
     },
-    "tier": "精良",
-    "role": "高速先手",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "血防肉盾"
   },
   {
     "id": "sa_033",
@@ -1282,6 +2387,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 2,
     "raceName": "特洛昆系",
     "imgId": 100843,
+    "initnum": 20,
     "stats": {
       "vit": 29,
       "str": 24,
@@ -1289,16 +2395,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 22,
       "total": 102
     },
+    "growth": {
+      "total": [
+        4.35,
+        5.04
+      ],
+      "hp": [
+        9.53,
+        10.91
+      ],
+      "atk": [
+        1.55,
+        1.8
+      ],
+      "def": [
+        1.68,
+        1.93
+      ],
+      "agi": [
+        1.11,
+        1.31
+      ]
+    },
+    "lv1": {
+      "hp": [
+        37,
+        45
+      ],
+      "atk": [
+        5,
+        7
+      ],
+      "def": [
+        6,
+        8
+      ],
+      "agi": [
+        4,
+        5
+      ]
+    },
     "elements": {
       "earth": 70,
       "water": 30,
       "fire": 0,
       "wind": 0
     },
-    "tier": "精良",
-    "role": "均衡发展",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "血防肉盾"
   },
   {
     "id": "sa_034",
@@ -1310,6 +2454,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 2,
     "raceName": "特洛昆系",
     "imgId": 100844,
+    "initnum": 22,
     "stats": {
       "vit": 31,
       "str": 27,
@@ -1317,16 +2462,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 24,
       "total": 106
     },
+    "growth": {
+      "total": [
+        4.48,
+        5.17
+      ],
+      "hp": [
+        10.02,
+        11.41
+      ],
+      "atk": [
+        1.7,
+        1.95
+      ],
+      "def": [
+        1.57,
+        1.81
+      ],
+      "agi": [
+        1.21,
+        1.41
+      ]
+    },
+    "lv1": {
+      "hp": [
+        42,
+        52
+      ],
+      "atk": [
+        6,
+        9
+      ],
+      "def": [
+        6,
+        8
+      ],
+      "agi": [
+        4,
+        6
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 50,
       "fire": 50,
       "wind": 0
     },
-    "tier": "精良",
-    "role": "均衡发展",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "血防肉盾"
   },
   {
     "id": "sa_035",
@@ -1338,6 +2521,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 3,
     "raceName": "兔子系",
     "imgId": 100291,
+    "initnum": 19,
     "stats": {
       "vit": 19,
       "str": 18,
@@ -1345,16 +2529,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 22,
       "total": 79
     },
+    "growth": {
+      "total": [
+        4.11,
+        4.92
+      ],
+      "hp": [
+        8.02,
+        9.63
+      ],
+      "atk": [
+        1.36,
+        1.65
+      ],
+      "def": [
+        1.46,
+        1.75
+      ],
+      "agi": [
+        1.29,
+        1.52
+      ]
+    },
+    "lv1": {
+      "hp": [
+        25,
+        33
+      ],
+      "atk": [
+        3,
+        5
+      ],
+      "def": [
+        4,
+        6
+      ],
+      "agi": [
+        3,
+        5
+      ]
+    },
     "elements": {
       "earth": 60,
       "water": 40,
       "fire": 0,
       "wind": 0
     },
-    "tier": "常规",
-    "role": "高速先手",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "均衡伙伴"
   },
   {
     "id": "sa_036",
@@ -1366,6 +2588,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 3,
     "raceName": "兔子系",
     "imgId": 100292,
+    "initnum": 20,
     "stats": {
       "vit": 20,
       "str": 18,
@@ -1373,14 +2596,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 24,
       "total": 79
     },
+    "growth": {
+      "total": [
+        4.06,
+        4.87
+      ],
+      "hp": [
+        8.19,
+        9.8
+      ],
+      "atk": [
+        1.35,
+        1.64
+      ],
+      "def": [
+        1.3,
+        1.59
+      ],
+      "agi": [
+        1.41,
+        1.64
+      ]
+    },
+    "lv1": {
+      "hp": [
+        27,
+        35
+      ],
+      "atk": [
+        4,
+        6
+      ],
+      "def": [
+        3,
+        5
+      ],
+      "agi": [
+        4,
+        6
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 70,
       "fire": 30,
       "wind": 0
     },
-    "tier": "常规",
-    "role": "高速先手",
+    "obtainType": "野外捕捉",
+    "role": "均衡伙伴",
     "origin": "北岛草原",
     "lore": "活蹦乱跳的小兔子，是很多女玩家入坑石器的第一只宠物。"
   },
@@ -1394,6 +2657,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 3,
     "raceName": "兔子系",
     "imgId": 100293,
+    "initnum": 18,
     "stats": {
       "vit": 18,
       "str": 20,
@@ -1401,14 +2665,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 24,
       "total": 80
     },
+    "growth": {
+      "total": [
+        4.08,
+        4.86
+      ],
+      "hp": [
+        7.63,
+        9.19
+      ],
+      "atk": [
+        1.41,
+        1.69
+      ],
+      "def": [
+        1.31,
+        1.59
+      ],
+      "agi": [
+        1.36,
+        1.58
+      ]
+    },
+    "lv1": {
+      "hp": [
+        23,
+        31
+      ],
+      "atk": [
+        4,
+        5
+      ],
+      "def": [
+        3,
+        5
+      ],
+      "agi": [
+        3,
+        5
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 40,
       "fire": 60,
       "wind": 0
     },
-    "tier": "常规",
-    "role": "高速先手",
+    "obtainType": "野外捕捉",
+    "role": "均衡伙伴",
     "origin": "南岛林地",
     "lore": "配色暖融融的兔子，跑动起来耳朵一晃一晃非常治愈。"
   },
@@ -1422,6 +2726,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 3,
     "raceName": "兔子系",
     "imgId": 100294,
+    "initnum": 17,
     "stats": {
       "vit": 19,
       "str": 16,
@@ -1429,16 +2734,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 23,
       "total": 77
     },
+    "growth": {
+      "total": [
+        3.99,
+        4.79
+      ],
+      "hp": [
+        7.91,
+        9.52
+      ],
+      "atk": [
+        1.24,
+        1.53
+      ],
+      "def": [
+        1.4,
+        1.68
+      ],
+      "agi": [
+        1.35,
+        1.58
+      ]
+    },
+    "lv1": {
+      "hp": [
+        22,
+        29
+      ],
+      "atk": [
+        3,
+        4
+      ],
+      "def": [
+        3,
+        5
+      ],
+      "agi": [
+        3,
+        5
+      ]
+    },
     "elements": {
       "earth": 20,
       "water": 80,
       "fire": 0,
       "wind": 0
     },
-    "tier": "常规",
-    "role": "高速先手",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "均衡伙伴"
   },
   {
     "id": "sa_039",
@@ -1450,6 +2793,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 3,
     "raceName": "兔子系",
     "imgId": 100852,
+    "initnum": 18,
     "stats": {
       "vit": 22,
       "str": 22,
@@ -1457,16 +2801,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 29,
       "total": 94
     },
+    "growth": {
+      "total": [
+        4.57,
+        5.32
+      ],
+      "hp": [
+        8.75,
+        10.25
+      ],
+      "atk": [
+        1.52,
+        1.79
+      ],
+      "def": [
+        1.47,
+        1.74
+      ],
+      "agi": [
+        1.58,
+        1.79
+      ]
+    },
+    "lv1": {
+      "hp": [
+        28,
+        35
+      ],
+      "atk": [
+        4,
+        6
+      ],
+      "def": [
+        4,
+        6
+      ],
+      "agi": [
+        4,
+        6
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 0,
       "fire": 20,
       "wind": 80
     },
-    "tier": "常规",
-    "role": "高速先手",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "均衡伙伴"
   },
   {
     "id": "sa_040",
@@ -1478,6 +2860,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 3,
     "raceName": "兔子系",
     "imgId": 100853,
+    "initnum": 18,
     "stats": {
       "vit": 20,
       "str": 27,
@@ -1485,16 +2868,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 27,
       "total": 95
     },
+    "growth": {
+      "total": [
+        4.54,
+        5.27
+      ],
+      "hp": [
+        8.16,
+        9.6
+      ],
+      "atk": [
+        1.7,
+        1.96
+      ],
+      "def": [
+        1.43,
+        1.68
+      ],
+      "agi": [
+        1.42,
+        1.62
+      ]
+    },
+    "lv1": {
+      "hp": [
+        27,
+        34
+      ],
+      "atk": [
+        5,
+        7
+      ],
+      "def": [
+        4,
+        6
+      ],
+      "agi": [
+        4,
+        6
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 0,
       "fire": 60,
       "wind": 40
     },
-    "tier": "常规",
-    "role": "强力输出",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "均衡伙伴"
   },
   {
     "id": "sa_041",
@@ -1506,6 +2927,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 3,
     "raceName": "兔子系",
     "imgId": 100854,
+    "initnum": 18,
     "stats": {
       "vit": 27,
       "str": 23,
@@ -1513,16 +2935,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 26,
       "total": 97
     },
+    "growth": {
+      "total": [
+        4.33,
+        5.05
+      ],
+      "hp": [
+        9.35,
+        10.79
+      ],
+      "atk": [
+        1.53,
+        1.79
+      ],
+      "def": [
+        1.44,
+        1.7
+      ],
+      "agi": [
+        1.36,
+        1.57
+      ]
+    },
+    "lv1": {
+      "hp": [
+        31,
+        39
+      ],
+      "atk": [
+        4,
+        6
+      ],
+      "def": [
+        4,
+        6
+      ],
+      "agi": [
+        4,
+        5
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 100,
       "fire": 0,
       "wind": 0
     },
-    "tier": "常规",
-    "role": "均衡发展",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "均衡伙伴"
   },
   {
     "id": "sa_042",
@@ -1534,6 +2994,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 3,
     "raceName": "兔子系",
     "imgId": 100855,
+    "initnum": 18,
     "stats": {
       "vit": 21,
       "str": 22,
@@ -1541,16 +3002,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 27,
       "total": 94
     },
+    "growth": {
+      "total": [
+        4.61,
+        5.36
+      ],
+      "hp": [
+        8.59,
+        10.08
+      ],
+      "atk": [
+        1.52,
+        1.79
+      ],
+      "def": [
+        1.62,
+        1.89
+      ],
+      "agi": [
+        1.47,
+        1.69
+      ]
+    },
+    "lv1": {
+      "hp": [
+        27,
+        35
+      ],
+      "atk": [
+        4,
+        6
+      ],
+      "def": [
+        4,
+        6
+      ],
+      "agi": [
+        4,
+        6
+      ]
+    },
     "elements": {
       "earth": 60,
       "water": 0,
       "fire": 0,
       "wind": 40
     },
-    "tier": "常规",
-    "role": "高速先手",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "血防肉盾"
   },
   {
     "id": "sa_043",
@@ -1562,6 +3061,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 4,
     "raceName": "凯比系",
     "imgId": 100295,
+    "initnum": 18,
     "stats": {
       "vit": 14,
       "str": 19,
@@ -1569,16 +3069,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 27,
       "total": 79
     },
+    "growth": {
+      "total": [
+        4.37,
+        5.18
+      ],
+      "hp": [
+        7.16,
+        8.77
+      ],
+      "atk": [
+        1.4,
+        1.68
+      ],
+      "def": [
+        1.4,
+        1.68
+      ],
+      "agi": [
+        1.58,
+        1.81
+      ]
+    },
+    "lv1": {
+      "hp": [
+        21,
+        28
+      ],
+      "atk": [
+        3,
+        5
+      ],
+      "def": [
+        3,
+        5
+      ],
+      "agi": [
+        4,
+        6
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 0,
       "fire": 70,
       "wind": 30
     },
-    "tier": "常规",
-    "role": "高速先手",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "均衡伙伴"
   },
   {
     "id": "sa_044",
@@ -1590,6 +3128,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 4,
     "raceName": "凯比系",
     "imgId": 100296,
+    "initnum": 20,
     "stats": {
       "vit": 14,
       "str": 19,
@@ -1597,16 +3136,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 27,
       "total": 79
     },
+    "growth": {
+      "total": [
+        4.37,
+        5.18
+      ],
+      "hp": [
+        7.16,
+        8.77
+      ],
+      "atk": [
+        1.4,
+        1.68
+      ],
+      "def": [
+        1.4,
+        1.68
+      ],
+      "agi": [
+        1.58,
+        1.81
+      ]
+    },
+    "lv1": {
+      "hp": [
+        23,
+        32
+      ],
+      "atk": [
+        4,
+        6
+      ],
+      "def": [
+        4,
+        6
+      ],
+      "agi": [
+        5,
+        6
+      ]
+    },
     "elements": {
       "earth": 20,
       "water": 0,
       "fire": 0,
       "wind": 80
     },
-    "tier": "常规",
-    "role": "高速先手",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "均衡伙伴"
   },
   {
     "id": "sa_045",
@@ -1618,6 +3195,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 4,
     "raceName": "凯比系",
     "imgId": 100297,
+    "initnum": 15,
     "stats": {
       "vit": 13,
       "str": 20,
@@ -1625,16 +3203,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 25,
       "total": 75
     },
+    "growth": {
+      "total": [
+        4.17,
+        4.98
+      ],
+      "hp": [
+        6.76,
+        8.37
+      ],
+      "atk": [
+        1.43,
+        1.72
+      ],
+      "def": [
+        1.28,
+        1.56
+      ],
+      "agi": [
+        1.47,
+        1.7
+      ]
+    },
+    "lv1": {
+      "hp": [
+        16,
+        22
+      ],
+      "atk": [
+        3,
+        4
+      ],
+      "def": [
+        2,
+        4
+      ],
+      "agi": [
+        3,
+        4
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 0,
       "fire": 50,
       "wind": 50
     },
-    "tier": "常规",
-    "role": "高速先手",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "均衡伙伴"
   },
   {
     "id": "sa_046",
@@ -1646,6 +3262,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 4,
     "raceName": "凯比系",
     "imgId": 100298,
+    "initnum": 19,
     "stats": {
       "vit": 16,
       "str": 20,
@@ -1653,16 +3270,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 28,
       "total": 80
     },
+    "growth": {
+      "total": [
+        4.18,
+        4.96
+      ],
+      "hp": [
+        7.3,
+        8.85
+      ],
+      "atk": [
+        1.4,
+        1.68
+      ],
+      "def": [
+        1.2,
+        1.48
+      ],
+      "agi": [
+        1.58,
+        1.8
+      ]
+    },
+    "lv1": {
+      "hp": [
+        23,
+        31
+      ],
+      "atk": [
+        4,
+        6
+      ],
+      "def": [
+        3,
+        5
+      ],
+      "agi": [
+        4,
+        6
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 0,
       "fire": 0,
       "wind": 100
     },
-    "tier": "常规",
-    "role": "高速先手",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "均衡伙伴"
   },
   {
     "id": "sa_047",
@@ -1674,6 +3329,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 4,
     "raceName": "凯比系",
     "imgId": 100856,
+    "initnum": 21,
     "stats": {
       "vit": 21,
       "str": 21,
@@ -1681,16 +3337,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 26,
       "total": 88
     },
+    "growth": {
+      "total": [
+        4.26,
+        5.01
+      ],
+      "hp": [
+        8.27,
+        9.76
+      ],
+      "atk": [
+        1.45,
+        1.71
+      ],
+      "def": [
+        1.4,
+        1.67
+      ],
+      "agi": [
+        1.42,
+        1.63
+      ]
+    },
+    "lv1": {
+      "hp": [
+        30,
+        39
+      ],
+      "atk": [
+        5,
+        7
+      ],
+      "def": [
+        4,
+        6
+      ],
+      "agi": [
+        5,
+        6
+      ]
+    },
     "elements": {
       "earth": 20,
       "water": 80,
       "fire": 0,
       "wind": 0
     },
-    "tier": "常规",
-    "role": "高速先手",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "均衡伙伴"
   },
   {
     "id": "sa_048",
@@ -1702,6 +3396,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 4,
     "raceName": "凯比系",
     "imgId": 100857,
+    "initnum": 20,
     "stats": {
       "vit": 17,
       "str": 21,
@@ -1709,16 +3404,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 28,
       "total": 90
     },
+    "growth": {
+      "total": [
+        4.57,
+        5.32
+      ],
+      "hp": [
+        7.73,
+        9.23
+      ],
+      "atk": [
+        1.45,
+        1.72
+      ],
+      "def": [
+        1.6,
+        1.86
+      ],
+      "agi": [
+        1.52,
+        1.74
+      ]
+    },
+    "lv1": {
+      "hp": [
+        27,
+        36
+      ],
+      "atk": [
+        4,
+        6
+      ],
+      "def": [
+        5,
+        7
+      ],
+      "agi": [
+        5,
+        7
+      ]
+    },
     "elements": {
       "earth": 60,
       "water": 40,
       "fire": 0,
       "wind": 0
     },
-    "tier": "常规",
-    "role": "高速先手",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "均衡伙伴"
   },
   {
     "id": "sa_049",
@@ -1730,6 +3463,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 4,
     "raceName": "凯比系",
     "imgId": 100858,
+    "initnum": 21,
     "stats": {
       "vit": 19,
       "str": 20,
@@ -1737,16 +3471,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 26,
       "total": 88
     },
+    "growth": {
+      "total": [
+        4.36,
+        5.11
+      ],
+      "hp": [
+        7.94,
+        9.44
+      ],
+      "atk": [
+        1.4,
+        1.67
+      ],
+      "def": [
+        1.54,
+        1.81
+      ],
+      "agi": [
+        1.42,
+        1.63
+      ]
+    },
+    "lv1": {
+      "hp": [
+        29,
+        38
+      ],
+      "atk": [
+        4,
+        6
+      ],
+      "def": [
+        5,
+        7
+      ],
+      "agi": [
+        5,
+        6
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 0,
       "fire": 80,
       "wind": 20
     },
-    "tier": "常规",
-    "role": "高速先手",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "均衡伙伴"
   },
   {
     "id": "sa_050",
@@ -1758,6 +3530,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 4,
     "raceName": "凯比系",
     "imgId": 100859,
+    "initnum": 22,
     "stats": {
       "vit": 18,
       "str": 25,
@@ -1765,16 +3538,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 28,
       "total": 90
     },
+    "growth": {
+      "total": [
+        4.52,
+        5.27
+      ],
+      "hp": [
+        7.89,
+        9.39
+      ],
+      "atk": [
+        1.64,
+        1.91
+      ],
+      "def": [
+        1.35,
+        1.62
+      ],
+      "agi": [
+        1.52,
+        1.74
+      ]
+    },
+    "lv1": {
+      "hp": [
+        30,
+        40
+      ],
+      "atk": [
+        6,
+        8
+      ],
+      "def": [
+        4,
+        7
+      ],
+      "agi": [
+        5,
+        7
+      ]
+    },
     "elements": {
       "earth": 80,
       "water": 0,
       "fire": 0,
       "wind": 20
     },
-    "tier": "常规",
-    "role": "高速先手",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "均衡伙伴"
   },
   {
     "id": "sa_051",
@@ -1786,6 +3597,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 5,
     "raceName": "布克系",
     "imgId": 100319,
+    "initnum": 18,
     "stats": {
       "vit": 26,
       "str": 28,
@@ -1793,14 +3605,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 16,
       "total": 95
     },
+    "growth": {
+      "total": [
+        4.27,
+        4.99
+      ],
+      "hp": [
+        9.09,
+        10.53
+      ],
+      "atk": [
+        1.78,
+        2.04
+      ],
+      "def": [
+        1.64,
+        1.9
+      ],
+      "agi": [
+        0.85,
+        1.06
+      ]
+    },
+    "lv1": {
+      "hp": [
+        30,
+        38
+      ],
+      "atk": [
+        5,
+        7
+      ],
+      "def": [
+        5,
+        6
+      ],
+      "agi": [
+        2,
+        4
+      ]
+    },
     "elements": {
       "earth": 80,
       "water": 20,
       "fire": 0,
       "wind": 0
     },
-    "tier": "常规",
-    "role": "强力输出",
+    "obtainType": "野外捕捉",
+    "role": "血防肉盾",
     "origin": "加加村附近",
     "lore": "蹦蹦跳跳的小恐龙模样，表情憨萌讨喜。"
   },
@@ -1814,6 +3666,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 5,
     "raceName": "布克系",
     "imgId": 100320,
+    "initnum": 19,
     "stats": {
       "vit": 28,
       "str": 23,
@@ -1821,16 +3674,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 14,
       "total": 91
     },
+    "growth": {
+      "total": [
+        4.1,
+        4.85
+      ],
+      "hp": [
+        9.55,
+        11.05
+      ],
+      "atk": [
+        1.59,
+        1.86
+      ],
+      "def": [
+        1.73,
+        2
+      ],
+      "agi": [
+        0.78,
+        0.99
+      ]
+    },
+    "lv1": {
+      "hp": [
+        32,
+        40
+      ],
+      "atk": [
+        5,
+        6
+      ],
+      "def": [
+        5,
+        7
+      ],
+      "agi": [
+        2,
+        3
+      ]
+    },
     "elements": {
       "earth": 30,
       "water": 70,
       "fire": 0,
       "wind": 0
     },
-    "tier": "常规",
-    "role": "均衡发展",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "血防肉盾"
   },
   {
     "id": "sa_053",
@@ -1842,6 +3733,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 5,
     "raceName": "布克系",
     "imgId": 100321,
+    "initnum": 25,
     "stats": {
       "vit": 26,
       "str": 26,
@@ -1849,16 +3741,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 17,
       "total": 95
     },
+    "growth": {
+      "total": [
+        4.27,
+        4.99
+      ],
+      "hp": [
+        9.09,
+        10.53
+      ],
+      "atk": [
+        1.68,
+        1.94
+      ],
+      "def": [
+        1.68,
+        1.94
+      ],
+      "agi": [
+        0.9,
+        1.11
+      ]
+    },
+    "lv1": {
+      "hp": [
+        42,
+        53
+      ],
+      "atk": [
+        7,
+        9
+      ],
+      "def": [
+        7,
+        9
+      ],
+      "agi": [
+        3,
+        6
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 50,
       "fire": 50,
       "wind": 0
     },
-    "tier": "常规",
-    "role": "强力输出",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "血防肉盾"
   },
   {
     "id": "sa_054",
@@ -1870,6 +3800,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 5,
     "raceName": "布克系",
     "imgId": 100322,
+    "initnum": 21,
     "stats": {
       "vit": 25,
       "str": 26,
@@ -1877,16 +3808,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 16,
       "total": 92
     },
+    "growth": {
+      "total": [
+        4.3,
+        5.05
+      ],
+      "hp": [
+        9.12,
+        10.62
+      ],
+      "atk": [
+        1.73,
+        2
+      ],
+      "def": [
+        1.69,
+        1.95
+      ],
+      "agi": [
+        0.88,
+        1.1
+      ]
+    },
+    "lv1": {
+      "hp": [
+        34,
+        43
+      ],
+      "atk": [
+        6,
+        8
+      ],
+      "def": [
+        5,
+        8
+      ],
+      "agi": [
+        2,
+        4
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 30,
       "fire": 70,
       "wind": 0
     },
-    "tier": "常规",
-    "role": "强力输出",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "血防肉盾"
   },
   {
     "id": "sa_055",
@@ -1898,6 +3867,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 5,
     "raceName": "布克系",
     "imgId": 100395,
+    "initnum": 20,
     "stats": {
       "vit": 23,
       "str": 25,
@@ -1905,16 +3875,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 20,
       "total": 92
     },
+    "growth": {
+      "total": [
+        4.4,
+        5.15
+      ],
+      "hp": [
+        8.8,
+        10.3
+      ],
+      "atk": [
+        1.68,
+        1.94
+      ],
+      "def": [
+        1.63,
+        1.9
+      ],
+      "agi": [
+        1.1,
+        1.31
+      ]
+    },
+    "lv1": {
+      "hp": [
+        31,
+        40
+      ],
+      "atk": [
+        5,
+        7
+      ],
+      "def": [
+        5,
+        7
+      ],
+      "agi": [
+        3,
+        5
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 0,
       "fire": 40,
       "wind": 60
     },
-    "tier": "常规",
-    "role": "强力输出",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "血防肉盾"
   },
   {
     "id": "sa_056",
@@ -1926,6 +3934,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 5,
     "raceName": "布克系",
     "imgId": 100864,
+    "initnum": 23,
     "stats": {
       "vit": 33,
       "str": 27,
@@ -1933,16 +3942,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 17,
       "total": 103
     },
+    "growth": {
+      "total": [
+        4.22,
+        4.92
+      ],
+      "hp": [
+        10.17,
+        11.56
+      ],
+      "atk": [
+        1.7,
+        1.95
+      ],
+      "def": [
+        1.66,
+        1.9
+      ],
+      "agi": [
+        0.87,
+        1.06
+      ]
+    },
+    "lv1": {
+      "hp": [
+        45,
+        55
+      ],
+      "atk": [
+        7,
+        9
+      ],
+      "def": [
+        6,
+        9
+      ],
+      "agi": [
+        3,
+        5
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 100,
       "fire": 0,
       "wind": 0
     },
-    "tier": "精良",
-    "role": "血牛肉盾",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "血防肉盾"
   },
   {
     "id": "sa_057",
@@ -1954,6 +4001,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 5,
     "raceName": "布克系",
     "imgId": 100865,
+    "initnum": 25,
     "stats": {
       "vit": 28,
       "str": 33,
@@ -1961,16 +4009,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 18,
       "total": 106
     },
+    "growth": {
+      "total": [
+        4.61,
+        5.3
+      ],
+      "hp": [
+        9.58,
+        10.96
+      ],
+      "atk": [
+        1.98,
+        2.23
+      ],
+      "def": [
+        1.71,
+        1.96
+      ],
+      "agi": [
+        0.92,
+        1.11
+      ]
+    },
+    "lv1": {
+      "hp": [
+        46,
+        57
+      ],
+      "atk": [
+        9,
+        11
+      ],
+      "def": [
+        7,
+        10
+      ],
+      "agi": [
+        4,
+        6
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 0,
       "fire": 100,
       "wind": 0
     },
-    "tier": "精良",
-    "role": "强力输出",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "血防肉盾"
   },
   {
     "id": "sa_058",
@@ -1982,6 +4068,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 5,
     "raceName": "布克系",
     "imgId": 100866,
+    "initnum": 22,
     "stats": {
       "vit": 26,
       "str": 26,
@@ -1989,16 +4076,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 24,
       "total": 105
     },
+    "growth": {
+      "total": [
+        4.65,
+        5.34
+      ],
+      "hp": [
+        9.23,
+        10.62
+      ],
+      "atk": [
+        1.65,
+        1.9
+      ],
+      "def": [
+        1.78,
+        2.03
+      ],
+      "agi": [
+        1.21,
+        1.41
+      ]
+    },
+    "lv1": {
+      "hp": [
+        39,
+        48
+      ],
+      "atk": [
+        6,
+        8
+      ],
+      "def": [
+        7,
+        9
+      ],
+      "agi": [
+        4,
+        6
+      ]
+    },
     "elements": {
       "earth": 30,
       "water": 0,
       "fire": 0,
       "wind": 70
     },
-    "tier": "精良",
-    "role": "血牛肉盾",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "血防肉盾"
   },
   {
     "id": "sa_059",
@@ -2010,6 +4135,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 5,
     "raceName": "布克系",
     "imgId": 101550,
+    "initnum": 36,
     "stats": {
       "vit": 29,
       "str": 47,
@@ -2017,16 +4143,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 41,
       "total": 133
     },
+    "growth": {
+      "total": [
+        5.79,
+        6.46
+      ],
+      "hp": [
+        10.62,
+        11.95
+      ],
+      "atk": [
+        2.57,
+        2.81
+      ],
+      "def": [
+        1.25,
+        1.49
+      ],
+      "agi": [
+        1.97,
+        2.16
+      ]
+    },
+    "lv1": {
+      "hp": [
+        77,
+        93
+      ],
+      "atk": [
+        18,
+        21
+      ],
+      "def": [
+        8,
+        11
+      ],
+      "agi": [
+        14,
+        17
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 0,
       "fire": 90,
       "wind": 10
     },
-    "tier": "稀有",
-    "role": "敏攻爆发",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "攻敏双修"
   },
   {
     "id": "sa_060",
@@ -2038,6 +4202,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 5,
     "raceName": "布克系",
     "imgId": 101551,
+    "initnum": 36,
     "stats": {
       "vit": 31,
       "str": 45,
@@ -2045,16 +4210,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 40,
       "total": 136
     },
+    "growth": {
+      "total": [
+        5.86,
+        6.53
+      ],
+      "hp": [
+        11.04,
+        12.37
+      ],
+      "atk": [
+        2.5,
+        2.74
+      ],
+      "def": [
+        1.44,
+        1.67
+      ],
+      "agi": [
+        1.92,
+        2.11
+      ]
+    },
+    "lv1": {
+      "hp": [
+        81,
+        96
+      ],
+      "atk": [
+        17,
+        21
+      ],
+      "def": [
+        9,
+        13
+      ],
+      "agi": [
+        13,
+        16
+      ]
+    },
     "elements": {
       "earth": 90,
       "water": 10,
       "fire": 0,
       "wind": 0
     },
-    "tier": "传奇",
-    "role": "敏攻爆发",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "攻敏双修"
   },
   {
     "id": "sa_061",
@@ -2066,6 +4269,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 5,
     "raceName": "布克系",
     "imgId": 101715,
+    "initnum": 28,
     "stats": {
       "vit": 29,
       "str": 39,
@@ -2073,16 +4277,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 18,
       "total": 127
     },
+    "growth": {
+      "total": [
+        5.71,
+        6.4
+      ],
+      "hp": [
+        10.77,
+        12.15
+      ],
+      "atk": [
+        2.35,
+        2.6
+      ],
+      "def": [
+        2.44,
+        2.69
+      ],
+      "agi": [
+        0.92,
+        1.11
+      ]
+    },
+    "lv1": {
+      "hp": [
+        58,
+        70
+      ],
+      "atk": [
+        12,
+        15
+      ],
+      "def": [
+        12,
+        15
+      ],
+      "agi": [
+        4,
+        7
+      ]
+    },
     "elements": {
       "earth": 50,
       "water": 50,
       "fire": 0,
       "wind": 0
     },
-    "tier": "稀有",
-    "role": "血牛肉盾",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "高攻战宠"
   },
   {
     "id": "sa_062",
@@ -2094,6 +4336,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 5,
     "raceName": "布克系",
     "imgId": 101716,
+    "initnum": 28,
     "stats": {
       "vit": 26,
       "str": 41,
@@ -2101,16 +4344,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 22,
       "total": 127
     },
+    "growth": {
+      "total": [
+        5.84,
+        6.54
+      ],
+      "hp": [
+        10.32,
+        11.71
+      ],
+      "atk": [
+        2.43,
+        2.68
+      ],
+      "def": [
+        2.3,
+        2.55
+      ],
+      "agi": [
+        1.11,
+        1.31
+      ]
+    },
+    "lv1": {
+      "hp": [
+        56,
+        68
+      ],
+      "atk": [
+        12,
+        15
+      ],
+      "def": [
+        12,
+        14
+      ],
+      "agi": [
+        5,
+        8
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 0,
       "fire": 50,
       "wind": 50
     },
-    "tier": "稀有",
-    "role": "强力输出",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "高攻战宠"
   },
   {
     "id": "sa_063",
@@ -2122,6 +4403,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 6,
     "raceName": "加美系",
     "imgId": 100259,
+    "initnum": 22,
     "stats": {
       "vit": 22,
       "str": 23,
@@ -2129,14 +4411,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 23,
       "total": 87
     },
+    "growth": {
+      "total": [
+        4.15,
+        4.9
+      ],
+      "hp": [
+        8.37,
+        9.87
+      ],
+      "atk": [
+        1.54,
+        1.81
+      ],
+      "def": [
+        1.35,
+        1.62
+      ],
+      "agi": [
+        1.26,
+        1.47
+      ]
+    },
+    "lv1": {
+      "hp": [
+        32,
+        42
+      ],
+      "atk": [
+        5,
+        7
+      ],
+      "def": [
+        4,
+        7
+      ],
+      "agi": [
+        4,
+        6
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 0,
       "fire": 60,
       "wind": 40
     },
-    "tier": "常规",
-    "role": "强力输出",
+    "obtainType": "野外捕捉",
+    "role": "均衡伙伴",
     "origin": "加美航空",
     "lore": "老玩家最熟悉的免费航线代表，飞往各座村庄都离不开它的身影。"
   },
@@ -2150,6 +4472,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 6,
     "raceName": "加美系",
     "imgId": 100260,
+    "initnum": 20,
     "stats": {
       "vit": 21,
       "str": 22,
@@ -2157,14 +4480,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 28,
       "total": 89
     },
+    "growth": {
+      "total": [
+        4.32,
+        5.07
+      ],
+      "hp": [
+        8.32,
+        9.82
+      ],
+      "atk": [
+        1.49,
+        1.76
+      ],
+      "def": [
+        1.3,
+        1.57
+      ],
+      "agi": [
+        1.52,
+        1.74
+      ]
+    },
+    "lv1": {
+      "hp": [
+        29,
+        38
+      ],
+      "atk": [
+        4,
+        6
+      ],
+      "def": [
+        4,
+        6
+      ],
+      "agi": [
+        5,
+        7
+      ]
+    },
     "elements": {
       "earth": 50,
       "water": 0,
       "fire": 0,
       "wind": 50
     },
-    "tier": "常规",
-    "role": "高速先手",
+    "obtainType": "野外捕捉",
+    "role": "均衡伙伴",
     "origin": "天空岛附近",
     "lore": "蓝色羽翼轻盈灵动，传承了加美家族的飞行天赋。"
   },
@@ -2178,6 +4541,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 6,
     "raceName": "加美系",
     "imgId": 100261,
+    "initnum": 18,
     "stats": {
       "vit": 22,
       "str": 22,
@@ -2185,16 +4549,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 28,
       "total": 90
     },
+    "growth": {
+      "total": [
+        4.33,
+        5.08
+      ],
+      "hp": [
+        8.53,
+        10.03
+      ],
+      "atk": [
+        1.5,
+        1.77
+      ],
+      "def": [
+        1.31,
+        1.57
+      ],
+      "agi": [
+        1.52,
+        1.74
+      ]
+    },
+    "lv1": {
+      "hp": [
+        27,
+        35
+      ],
+      "atk": [
+        4,
+        6
+      ],
+      "def": [
+        3,
+        5
+      ],
+      "agi": [
+        4,
+        6
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 0,
       "fire": 0,
       "wind": 100
     },
-    "tier": "常规",
-    "role": "高速先手",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "均衡伙伴"
   },
   {
     "id": "sa_066",
@@ -2206,6 +4608,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 6,
     "raceName": "加美系",
     "imgId": 100262,
+    "initnum": 16,
     "stats": {
       "vit": 21,
       "str": 22,
@@ -2213,16 +4616,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 25,
       "total": 86
     },
+    "growth": {
+      "total": [
+        4.14,
+        4.89
+      ],
+      "hp": [
+        8.16,
+        9.66
+      ],
+      "atk": [
+        1.49,
+        1.75
+      ],
+      "def": [
+        1.29,
+        1.56
+      ],
+      "agi": [
+        1.36,
+        1.58
+      ]
+    },
+    "lv1": {
+      "hp": [
+        23,
+        30
+      ],
+      "atk": [
+        3,
+        5
+      ],
+      "def": [
+        3,
+        4
+      ],
+      "agi": [
+        3,
+        5
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 0,
       "fire": 30,
       "wind": 70
     },
-    "tier": "常规",
-    "role": "高速先手",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "均衡伙伴"
   },
   {
     "id": "sa_067",
@@ -2234,6 +4675,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 6,
     "raceName": "加美系",
     "imgId": 100826,
+    "initnum": 21,
     "stats": {
       "vit": 27,
       "str": 25,
@@ -2241,16 +4683,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 26,
       "total": 103
     },
+    "growth": {
+      "total": [
+        4.49,
+        5.19
+      ],
+      "hp": [
+        9.28,
+        10.67
+      ],
+      "atk": [
+        1.59,
+        1.84
+      ],
+      "def": [
+        1.59,
+        1.84
+      ],
+      "agi": [
+        1.31,
+        1.51
+      ]
+    },
+    "lv1": {
+      "hp": [
+        37,
+        46
+      ],
+      "atk": [
+        6,
+        8
+      ],
+      "def": [
+        6,
+        8
+      ],
+      "agi": [
+        5,
+        6
+      ]
+    },
     "elements": {
       "earth": 60,
       "water": 40,
       "fire": 0,
       "wind": 0
     },
-    "tier": "精良",
-    "role": "均衡发展",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "均衡伙伴"
   },
   {
     "id": "sa_068",
@@ -2262,6 +4742,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 6,
     "raceName": "加美系",
     "imgId": 100827,
+    "initnum": 23,
     "stats": {
       "vit": 24,
       "str": 31,
@@ -2269,16 +4750,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 28,
       "total": 104
     },
+    "growth": {
+      "total": [
+        4.68,
+        5.37
+      ],
+      "hp": [
+        8.89,
+        10.27
+      ],
+      "atk": [
+        1.86,
+        2.1
+      ],
+      "def": [
+        1.41,
+        1.66
+      ],
+      "agi": [
+        1.41,
+        1.61
+      ]
+    },
+    "lv1": {
+      "hp": [
+        39,
+        49
+      ],
+      "atk": [
+        7,
+        10
+      ],
+      "def": [
+        5,
+        8
+      ],
+      "agi": [
+        5,
+        8
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 0,
       "fire": 80,
       "wind": 20
     },
-    "tier": "精良",
-    "role": "敏攻爆发",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "均衡伙伴"
   },
   {
     "id": "sa_069",
@@ -2290,6 +4809,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 6,
     "raceName": "加美系",
     "imgId": 100828,
+    "initnum": 21,
     "stats": {
       "vit": 29,
       "str": 27,
@@ -2297,16 +4817,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 25,
       "total": 103
     },
+    "growth": {
+      "total": [
+        4.4,
+        5.1
+      ],
+      "hp": [
+        9.58,
+        10.96
+      ],
+      "atk": [
+        1.68,
+        1.93
+      ],
+      "def": [
+        1.46,
+        1.71
+      ],
+      "agi": [
+        1.26,
+        1.46
+      ]
+    },
+    "lv1": {
+      "hp": [
+        39,
+        48
+      ],
+      "atk": [
+        6,
+        8
+      ],
+      "def": [
+        5,
+        7
+      ],
+      "agi": [
+        4,
+        6
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 60,
       "fire": 40,
       "wind": 0
     },
-    "tier": "精良",
-    "role": "均衡发展",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "均衡伙伴"
   },
   {
     "id": "sa_070",
@@ -2318,6 +4876,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 6,
     "raceName": "加美系",
     "imgId": 100829,
+    "initnum": 22,
     "stats": {
       "vit": 29,
       "str": 25,
@@ -2325,16 +4884,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 26,
       "total": 104
     },
+    "growth": {
+      "total": [
+        4.46,
+        5.15
+      ],
+      "hp": [
+        9.63,
+        11.01
+      ],
+      "atk": [
+        1.6,
+        1.84
+      ],
+      "def": [
+        1.55,
+        1.8
+      ],
+      "agi": [
+        1.31,
+        1.51
+      ]
+    },
+    "lv1": {
+      "hp": [
+        41,
+        50
+      ],
+      "atk": [
+        6,
+        8
+      ],
+      "def": [
+        6,
+        8
+      ],
+      "agi": [
+        5,
+        7
+      ]
+    },
     "elements": {
       "earth": 40,
       "water": 60,
       "fire": 0,
       "wind": 0
     },
-    "tier": "精良",
-    "role": "均衡发展",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "均衡伙伴"
   },
   {
     "id": "sa_071",
@@ -2346,6 +4943,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 6,
     "raceName": "加美系",
     "imgId": 101709,
+    "initnum": 27,
     "stats": {
       "vit": 25,
       "str": 33,
@@ -2353,16 +4951,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 47,
       "total": 125
     },
+    "growth": {
+      "total": [
+        5.78,
+        6.47
+      ],
+      "hp": [
+        10.07,
+        11.46
+      ],
+      "atk": [
+        2,
+        2.25
+      ],
+      "def": [
+        1.42,
+        1.67
+      ],
+      "agi": [
+        2.35,
+        2.55
+      ]
+    },
+    "lv1": {
+      "hp": [
+        52,
+        64
+      ],
+      "atk": [
+        10,
+        12
+      ],
+      "def": [
+        6,
+        9
+      ],
+      "agi": [
+        12,
+        14
+      ]
+    },
     "elements": {
       "earth": 80,
       "water": 20,
       "fire": 0,
       "wind": 0
     },
-    "tier": "稀有",
-    "role": "高速先手",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "高敏先手"
   },
   {
     "id": "sa_072",
@@ -2374,6 +5010,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 6,
     "raceName": "加美系",
     "imgId": 101710,
+    "initnum": 27,
     "stats": {
       "vit": 20,
       "str": 36,
@@ -2381,16 +5018,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 50,
       "total": 122
     },
+    "growth": {
+      "total": [
+        5.84,
+        6.53
+      ],
+      "hp": [
+        9.18,
+        10.57
+      ],
+      "atk": [
+        2.11,
+        2.36
+      ],
+      "def": [
+        1.22,
+        1.47
+      ],
+      "agi": [
+        2.5,
+        2.7
+      ]
+    },
+    "lv1": {
+      "hp": [
+        48,
+        59
+      ],
+      "atk": [
+        10,
+        13
+      ],
+      "def": [
+        5,
+        8
+      ],
+      "agi": [
+        12,
+        15
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 0,
       "fire": 80,
       "wind": 20
     },
-    "tier": "稀有",
-    "role": "高速先手",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "高敏先手"
   },
   {
     "id": "sa_073",
@@ -2402,6 +5077,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 7,
     "raceName": "威威系",
     "imgId": 100263,
+    "initnum": 13,
     "stats": {
       "vit": 17,
       "str": 20,
@@ -2409,16 +5085,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 32,
       "total": 79
     },
+    "growth": {
+      "total": [
+        4.22,
+        5.02
+      ],
+      "hp": [
+        7.68,
+        9.29
+      ],
+      "atk": [
+        1.43,
+        1.72
+      ],
+      "def": [
+        0.92,
+        1.2
+      ],
+      "agi": [
+        1.87,
+        2.1
+      ]
+    },
+    "lv1": {
+      "hp": [
+        16,
+        21
+      ],
+      "atk": [
+        2,
+        4
+      ],
+      "def": [
+        1,
+        2
+      ],
+      "agi": [
+        3,
+        5
+      ]
+    },
     "elements": {
       "earth": 30,
       "water": 0,
       "fire": 0,
       "wind": 70
     },
-    "tier": "常规",
-    "role": "高速先手",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "高敏先手"
   },
   {
     "id": "sa_074",
@@ -2430,6 +5144,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 7,
     "raceName": "威威系",
     "imgId": 100264,
+    "initnum": 15,
     "stats": {
       "vit": 18,
       "str": 21,
@@ -2437,14 +5152,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 33,
       "total": 79
     },
+    "growth": {
+      "total": [
+        4.17,
+        4.97
+      ],
+      "hp": [
+        7.85,
+        9.46
+      ],
+      "atk": [
+        1.48,
+        1.77
+      ],
+      "def": [
+        0.76,
+        1.05
+      ],
+      "agi": [
+        1.93,
+        2.16
+      ]
+    },
+    "lv1": {
+      "hp": [
+        19,
+        25
+      ],
+      "atk": [
+        3,
+        4
+      ],
+      "def": [
+        1,
+        3
+      ],
+      "agi": [
+        4,
+        6
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 0,
       "fire": 60,
       "wind": 40
     },
-    "tier": "常规",
-    "role": "高速先手",
+    "obtainType": "野外捕捉",
+    "role": "高敏先手",
     "origin": "萨姆吉尔村外",
     "lore": "原始村落门口的常客，忠厚可爱的样子至今让人记忆犹新。"
   },
@@ -2458,6 +5213,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 7,
     "raceName": "威威系",
     "imgId": 100265,
+    "initnum": 17,
     "stats": {
       "vit": 23,
       "str": 19,
@@ -2465,16 +5221,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 26,
       "total": 79
     },
+    "growth": {
+      "total": [
+        3.91,
+        4.71
+      ],
+      "hp": [
+        8.71,
+        10.32
+      ],
+      "atk": [
+        1.4,
+        1.69
+      ],
+      "def": [
+        0.98,
+        1.27
+      ],
+      "agi": [
+        1.52,
+        1.75
+      ]
+    },
+    "lv1": {
+      "hp": [
+        24,
+        31
+      ],
+      "atk": [
+        3,
+        5
+      ],
+      "def": [
+        2,
+        4
+      ],
+      "agi": [
+        4,
+        5
+      ]
+    },
     "elements": {
       "earth": 30,
       "water": 70,
       "fire": 0,
       "wind": 0
     },
-    "tier": "常规",
-    "role": "高速先手",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "均衡伙伴"
   },
   {
     "id": "sa_076",
@@ -2486,6 +5280,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 7,
     "raceName": "威威系",
     "imgId": 100266,
+    "initnum": 20,
     "stats": {
       "vit": 17,
       "str": 18,
@@ -2493,16 +5288,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 29,
       "total": 79
     },
+    "growth": {
+      "total": [
+        4.22,
+        5.02
+      ],
+      "hp": [
+        7.68,
+        9.29
+      ],
+      "atk": [
+        1.34,
+        1.63
+      ],
+      "def": [
+        1.18,
+        1.47
+      ],
+      "agi": [
+        1.7,
+        1.93
+      ]
+    },
+    "lv1": {
+      "hp": [
+        25,
+        33
+      ],
+      "atk": [
+        4,
+        6
+      ],
+      "def": [
+        3,
+        5
+      ],
+      "agi": [
+        5,
+        7
+      ]
+    },
     "elements": {
       "earth": 60,
       "water": 0,
       "fire": 0,
       "wind": 40
     },
-    "tier": "常规",
-    "role": "高速先手",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "高敏先手"
   },
   {
     "id": "sa_077",
@@ -2514,6 +5347,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 7,
     "raceName": "威威系",
     "imgId": 100830,
+    "initnum": 18,
     "stats": {
       "vit": 23,
       "str": 28,
@@ -2521,16 +5355,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 35,
       "total": 99
     },
+    "growth": {
+      "total": [
+        4.63,
+        5.35
+      ],
+      "hp": [
+        8.83,
+        10.27
+      ],
+      "atk": [
+        1.75,
+        2.01
+      ],
+      "def": [
+        1.05,
+        1.31
+      ],
+      "agi": [
+        1.83,
+        2.03
+      ]
+    },
+    "lv1": {
+      "hp": [
+        29,
+        37
+      ],
+      "atk": [
+        5,
+        7
+      ],
+      "def": [
+        3,
+        4
+      ],
+      "agi": [
+        5,
+        7
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 0,
       "fire": 80,
       "wind": 20
     },
-    "tier": "常规",
-    "role": "高速先手",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "高敏先手"
   },
   {
     "id": "sa_078",
@@ -2542,6 +5414,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 7,
     "raceName": "威威系",
     "imgId": 100831,
+    "initnum": 17,
     "stats": {
       "vit": 29,
       "str": 23,
@@ -2549,16 +5422,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 31,
       "total": 97
     },
+    "growth": {
+      "total": [
+        4.24,
+        4.96
+      ],
+      "hp": [
+        9.66,
+        11.1
+      ],
+      "atk": [
+        1.52,
+        1.78
+      ],
+      "def": [
+        1.1,
+        1.36
+      ],
+      "agi": [
+        1.62,
+        1.83
+      ]
+    },
+    "lv1": {
+      "hp": [
+        30,
+        37
+      ],
+      "atk": [
+        4,
+        6
+      ],
+      "def": [
+        3,
+        4
+      ],
+      "agi": [
+        4,
+        6
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 80,
       "fire": 20,
       "wind": 0
     },
-    "tier": "常规",
-    "role": "血敏先手",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "均衡伙伴"
   },
   {
     "id": "sa_079",
@@ -2570,6 +5481,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 7,
     "raceName": "威威系",
     "imgId": 100832,
+    "initnum": 17,
     "stats": {
       "vit": 22,
       "str": 24,
@@ -2577,16 +5489,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 39,
       "total": 98
     },
+    "growth": {
+      "total": [
+        4.62,
+        5.34
+      ],
+      "hp": [
+        8.63,
+        10.07
+      ],
+      "atk": [
+        1.55,
+        1.81
+      ],
+      "def": [
+        1.04,
+        1.3
+      ],
+      "agi": [
+        2.03,
+        2.24
+      ]
+    },
+    "lv1": {
+      "hp": [
+        27,
+        34
+      ],
+      "atk": [
+        4,
+        6
+      ],
+      "def": [
+        2,
+        4
+      ],
+      "agi": [
+        6,
+        7
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 0,
       "fire": 30,
       "wind": 70
     },
-    "tier": "常规",
-    "role": "高速先手",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "高敏先手"
   },
   {
     "id": "sa_080",
@@ -2598,6 +5548,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 7,
     "raceName": "威威系",
     "imgId": 100833,
+    "initnum": 16,
     "stats": {
       "vit": 26,
       "str": 22,
@@ -2605,16 +5556,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 33,
       "total": 100
     },
+    "growth": {
+      "total": [
+        4.37,
+        5.07
+      ],
+      "hp": [
+        8.98,
+        10.37
+      ],
+      "atk": [
+        1.42,
+        1.67
+      ],
+      "def": [
+        1.29,
+        1.54
+      ],
+      "agi": [
+        1.66,
+        1.86
+      ]
+    },
+    "lv1": {
+      "hp": [
+        27,
+        34
+      ],
+      "atk": [
+        4,
+        5
+      ],
+      "def": [
+        3,
+        5
+      ],
+      "agi": [
+        4,
+        6
+      ]
+    },
     "elements": {
       "earth": 90,
       "water": 0,
       "fire": 0,
       "wind": 10
     },
-    "tier": "精良",
-    "role": "高速先手",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "高敏先手"
   },
   {
     "id": "sa_081",
@@ -2626,6 +5615,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 8,
     "raceName": "毒蛙系",
     "imgId": 100343,
+    "initnum": 28,
     "stats": {
       "vit": 28,
       "str": 29,
@@ -2633,16 +5623,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 18,
       "total": 105
     },
+    "growth": {
+      "total": [
+        4.56,
+        5.25
+      ],
+      "hp": [
+        9.53,
+        10.91
+      ],
+      "atk": [
+        1.8,
+        2.05
+      ],
+      "def": [
+        1.84,
+        2.09
+      ],
+      "agi": [
+        0.92,
+        1.11
+      ]
+    },
+    "lv1": {
+      "hp": [
+        51,
+        63
+      ],
+      "atk": [
+        9,
+        12
+      ],
+      "def": [
+        9,
+        12
+      ],
+      "agi": [
+        4,
+        7
+      ]
+    },
     "elements": {
       "earth": 30,
       "water": 0,
       "fire": 0,
       "wind": 70
     },
-    "tier": "精良",
-    "role": "血牛肉盾",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "血防肉盾"
   },
   {
     "id": "sa_082",
@@ -2654,6 +5682,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 8,
     "raceName": "毒蛙系",
     "imgId": 100344,
+    "initnum": 24,
     "stats": {
       "vit": 33,
       "str": 28,
@@ -2661,16 +5690,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 11,
       "total": 103
     },
+    "growth": {
+      "total": [
+        4.22,
+        4.92
+      ],
+      "hp": [
+        10.17,
+        11.56
+      ],
+      "atk": [
+        1.76,
+        2.01
+      ],
+      "def": [
+        1.89,
+        2.14
+      ],
+      "agi": [
+        0.57,
+        0.77
+      ]
+    },
+    "lv1": {
+      "hp": [
+        47,
+        57
+      ],
+      "atk": [
+        7,
+        10
+      ],
+      "def": [
+        8,
+        10
+      ],
+      "agi": [
+        2,
+        4
+      ]
+    },
     "elements": {
       "earth": 40,
       "water": 60,
       "fire": 0,
       "wind": 0
     },
-    "tier": "精良",
-    "role": "血牛肉盾",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "血防肉盾"
   },
   {
     "id": "sa_083",
@@ -2682,6 +5749,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 8,
     "raceName": "毒蛙系",
     "imgId": 100345,
+    "initnum": 25,
     "stats": {
       "vit": 28,
       "str": 33,
@@ -2689,16 +5757,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 14,
       "total": 103
     },
+    "growth": {
+      "total": [
+        4.45,
+        5.14
+      ],
+      "hp": [
+        9.43,
+        10.82
+      ],
+      "atk": [
+        1.98,
+        2.22
+      ],
+      "def": [
+        1.75,
+        2
+      ],
+      "agi": [
+        0.72,
+        0.92
+      ]
+    },
+    "lv1": {
+      "hp": [
+        45,
+        56
+      ],
+      "atk": [
+        9,
+        11
+      ],
+      "def": [
+        8,
+        10
+      ],
+      "agi": [
+        3,
+        5
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 0,
       "fire": 30,
       "wind": 70
     },
-    "tier": "精良",
-    "role": "强力输出",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "血防肉盾"
   },
   {
     "id": "sa_084",
@@ -2710,6 +5816,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 8,
     "raceName": "毒蛙系",
     "imgId": 100346,
+    "initnum": 26,
     "stats": {
       "vit": 30,
       "str": 33,
@@ -2717,16 +5824,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 12,
       "total": 105
     },
+    "growth": {
+      "total": [
+        4.47,
+        5.16
+      ],
+      "hp": [
+        9.83,
+        11.21
+      ],
+      "atk": [
+        1.99,
+        2.24
+      ],
+      "def": [
+        1.86,
+        2.1
+      ],
+      "agi": [
+        0.62,
+        0.82
+      ]
+    },
+    "lv1": {
+      "hp": [
+        49,
+        60
+      ],
+      "atk": [
+        9,
+        12
+      ],
+      "def": [
+        8,
+        11
+      ],
+      "agi": [
+        2,
+        4
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 20,
       "fire": 80,
       "wind": 0
     },
-    "tier": "精良",
-    "role": "强力输出",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "血防肉盾"
   },
   {
     "id": "sa_085",
@@ -2738,6 +5883,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 8,
     "raceName": "毒蛙系",
     "imgId": 100883,
+    "initnum": 23,
     "stats": {
       "vit": 36,
       "str": 30,
@@ -2745,16 +5891,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 13,
       "total": 113
     },
+    "growth": {
+      "total": [
+        4.64,
+        5.33
+      ],
+      "hp": [
+        11.11,
+        12.5
+      ],
+      "atk": [
+        1.89,
+        2.14
+      ],
+      "def": [
+        2.07,
+        2.32
+      ],
+      "agi": [
+        0.67,
+        0.87
+      ]
+    },
+    "lv1": {
+      "hp": [
+        49,
+        59
+      ],
+      "atk": [
+        8,
+        10
+      ],
+      "def": [
+        8,
+        11
+      ],
+      "agi": [
+        2,
+        4
+      ]
+    },
     "elements": {
       "earth": 70,
       "water": 30,
       "fire": 0,
       "wind": 0
     },
-    "tier": "精良",
-    "role": "血牛肉盾",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "血防肉盾"
   },
   {
     "id": "sa_086",
@@ -2766,6 +5950,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 8,
     "raceName": "毒蛙系",
     "imgId": 100884,
+    "initnum": 23,
     "stats": {
       "vit": 33,
       "str": 34,
@@ -2773,16 +5958,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 15,
       "total": 113
     },
+    "growth": {
+      "total": [
+        4.77,
+        5.46
+      ],
+      "hp": [
+        10.67,
+        12.05
+      ],
+      "atk": [
+        2.07,
+        2.32
+      ],
+      "def": [
+        1.93,
+        2.18
+      ],
+      "agi": [
+        0.77,
+        0.97
+      ]
+    },
+    "lv1": {
+      "hp": [
+        47,
+        57
+      ],
+      "atk": [
+        8,
+        11
+      ],
+      "def": [
+        8,
+        10
+      ],
+      "agi": [
+        2,
+        5
+      ]
+    },
     "elements": {
       "earth": 50,
       "water": 0,
       "fire": 0,
       "wind": 50
     },
-    "tier": "精良",
-    "role": "强力输出",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "高攻战宠"
   },
   {
     "id": "sa_087",
@@ -2794,6 +6017,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 8,
     "raceName": "毒蛙系",
     "imgId": 100885,
+    "initnum": 22,
     "stats": {
       "vit": 33,
       "str": 33,
@@ -2801,16 +6025,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 18,
       "total": 113
     },
+    "growth": {
+      "total": [
+        4.77,
+        5.46
+      ],
+      "hp": [
+        10.67,
+        12.05
+      ],
+      "atk": [
+        2.02,
+        2.26
+      ],
+      "def": [
+        1.84,
+        2.09
+      ],
+      "agi": [
+        0.92,
+        1.11
+      ]
+    },
+    "lv1": {
+      "hp": [
+        45,
+        55
+      ],
+      "atk": [
+        8,
+        10
+      ],
+      "def": [
+        7,
+        9
+      ],
+      "agi": [
+        3,
+        5
+      ]
+    },
     "elements": {
       "earth": 20,
       "water": 0,
       "fire": 0,
       "wind": 80
     },
-    "tier": "精良",
-    "role": "强力输出",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "血防肉盾"
   },
   {
     "id": "sa_088",
@@ -2822,6 +6084,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 8,
     "raceName": "毒蛙系",
     "imgId": 100886,
+    "initnum": 25,
     "stats": {
       "vit": 38,
       "str": 29,
@@ -2829,16 +6092,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 13,
       "total": 114
     },
+    "growth": {
+      "total": [
+        4.6,
+        5.29
+      ],
+      "hp": [
+        11.46,
+        12.85
+      ],
+      "atk": [
+        1.86,
+        2.1
+      ],
+      "def": [
+        2.08,
+        2.33
+      ],
+      "agi": [
+        0.67,
+        0.87
+      ]
+    },
+    "lv1": {
+      "hp": [
+        56,
+        66
+      ],
+      "atk": [
+        8,
+        11
+      ],
+      "def": [
+        9,
+        12
+      ],
+      "agi": [
+        2,
+        5
+      ]
+    },
     "elements": {
       "earth": 100,
       "water": 0,
       "fire": 0,
       "wind": 0
     },
-    "tier": "精良",
-    "role": "血牛肉盾",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "血防肉盾"
   },
   {
     "id": "sa_089",
@@ -2850,6 +6151,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 8,
     "raceName": "毒蛙系",
     "imgId": 101711,
+    "initnum": 27,
     "stats": {
       "vit": 29,
       "str": 44,
@@ -2857,16 +6159,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 27,
       "total": 131
     },
+    "growth": {
+      "total": [
+        5.69,
+        6.35
+      ],
+      "hp": [
+        10.52,
+        11.85
+      ],
+      "atk": [
+        2.47,
+        2.71
+      ],
+      "def": [
+        1.91,
+        2.15
+      ],
+      "agi": [
+        1.31,
+        1.5
+      ]
+    },
+    "lv1": {
+      "hp": [
+        57,
+        69
+      ],
+      "atk": [
+        13,
+        15
+      ],
+      "def": [
+        10,
+        12
+      ],
+      "agi": [
+        6,
+        9
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 80,
       "fire": 20,
       "wind": 0
     },
-    "tier": "稀有",
-    "role": "强力输出",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "高攻战宠"
   },
   {
     "id": "sa_090",
@@ -2878,6 +6218,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 8,
     "raceName": "毒蛙系",
     "imgId": 101712,
+    "initnum": 27,
     "stats": {
       "vit": 29,
       "str": 41,
@@ -2885,16 +6226,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 27,
       "total": 129
     },
+    "growth": {
+      "total": [
+        5.82,
+        6.51
+      ],
+      "hp": [
+        10.87,
+        12.25
+      ],
+      "atk": [
+        2.43,
+        2.68
+      ],
+      "def": [
+        2.03,
+        2.28
+      ],
+      "agi": [
+        1.36,
+        1.56
+      ]
+    },
+    "lv1": {
+      "hp": [
+        57,
+        68
+      ],
+      "atk": [
+        12,
+        15
+      ],
+      "def": [
+        10,
+        12
+      ],
+      "agi": [
+        6,
+        9
+      ]
+    },
     "elements": {
       "earth": 20,
       "water": 80,
       "fire": 0,
       "wind": 0
     },
-    "tier": "稀有",
-    "role": "强力输出",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "高攻战宠"
   },
   {
     "id": "sa_091",
@@ -2906,6 +6285,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 9,
     "raceName": "飞龙系",
     "imgId": 100359,
+    "initnum": 27,
     "stats": {
       "vit": 23,
       "str": 31,
@@ -2913,16 +6293,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 25,
       "total": 102
     },
+    "growth": {
+      "total": [
+        4.62,
+        5.31
+      ],
+      "hp": [
+        8.64,
+        10.02
+      ],
+      "atk": [
+        1.86,
+        2.1
+      ],
+      "def": [
+        1.5,
+        1.75
+      ],
+      "agi": [
+        1.26,
+        1.46
+      ]
+    },
+    "lv1": {
+      "hp": [
+        45,
+        56
+      ],
+      "atk": [
+        9,
+        11
+      ],
+      "def": [
+        7,
+        10
+      ],
+      "agi": [
+        6,
+        8
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 0,
       "fire": 20,
       "wind": 80
     },
-    "tier": "精良",
-    "role": "强力输出",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "均衡伙伴"
   },
   {
     "id": "sa_092",
@@ -2934,6 +6352,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 9,
     "raceName": "飞龙系",
     "imgId": 100360,
+    "initnum": 26,
     "stats": {
       "vit": 22,
       "str": 33,
@@ -2941,16 +6360,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 24,
       "total": 103
     },
+    "growth": {
+      "total": [
+        4.71,
+        5.41
+      ],
+      "hp": [
+        8.54,
+        9.92
+      ],
+      "atk": [
+        1.95,
+        2.2
+      ],
+      "def": [
+        1.55,
+        1.8
+      ],
+      "agi": [
+        1.21,
+        1.41
+      ]
+    },
+    "lv1": {
+      "hp": [
+        42,
+        54
+      ],
+      "atk": [
+        9,
+        12
+      ],
+      "def": [
+        7,
+        9
+      ],
+      "agi": [
+        5,
+        8
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 0,
       "fire": 80,
       "wind": 20
     },
-    "tier": "精良",
-    "role": "强力输出",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "均衡伙伴"
   },
   {
     "id": "sa_093",
@@ -2962,6 +6419,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 9,
     "raceName": "飞龙系",
     "imgId": 100361,
+    "initnum": 24,
     "stats": {
       "vit": 24,
       "str": 30,
@@ -2969,16 +6427,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 26,
       "total": 104
     },
+    "growth": {
+      "total": [
+        4.68,
+        5.37
+      ],
+      "hp": [
+        8.89,
+        10.27
+      ],
+      "atk": [
+        1.82,
+        2.07
+      ],
+      "def": [
+        1.55,
+        1.8
+      ],
+      "agi": [
+        1.31,
+        1.51
+      ]
+    },
+    "lv1": {
+      "hp": [
+        41,
+        51
+      ],
+      "atk": [
+        8,
+        10
+      ],
+      "def": [
+        6,
+        9
+      ],
+      "agi": [
+        5,
+        7
+      ]
+    },
     "elements": {
       "earth": 50,
       "water": 0,
       "fire": 0,
       "wind": 50
     },
-    "tier": "精良",
-    "role": "强力输出",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "均衡伙伴"
   },
   {
     "id": "sa_094",
@@ -2990,6 +6486,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 9,
     "raceName": "飞龙系",
     "imgId": 100362,
+    "initnum": 23,
     "stats": {
       "vit": 24,
       "str": 31,
@@ -2997,14 +6494,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 30,
       "total": 105
     },
+    "growth": {
+      "total": [
+        4.73,
+        5.43
+      ],
+      "hp": [
+        8.93,
+        10.32
+      ],
+      "atk": [
+        1.86,
+        2.1
+      ],
+      "def": [
+        1.37,
+        1.61
+      ],
+      "agi": [
+        1.51,
+        1.71
+      ]
+    },
+    "lv1": {
+      "hp": [
+        39,
+        49
+      ],
+      "atk": [
+        7,
+        10
+      ],
+      "def": [
+        5,
+        7
+      ],
+      "agi": [
+        6,
+        8
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 0,
       "fire": 0,
       "wind": 100
     },
-    "tier": "精良",
-    "role": "敏攻爆发",
+    "obtainType": "野外捕捉",
+    "role": "均衡伙伴",
     "origin": "奇努伊 / 抓捕宠",
     "lore": "帅气翼龙造型搭配高敏成长，是早期非常拉风的战宠。"
   },
@@ -3018,6 +6555,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 9,
     "raceName": "飞龙系",
     "imgId": 100898,
+    "initnum": 28,
     "stats": {
       "vit": 27,
       "str": 34,
@@ -3025,16 +6563,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 26,
       "total": 107
     },
+    "growth": {
+      "total": [
+        4.71,
+        5.4
+      ],
+      "hp": [
+        9.48,
+        10.87
+      ],
+      "atk": [
+        2.01,
+        2.26
+      ],
+      "def": [
+        1.39,
+        1.63
+      ],
+      "agi": [
+        1.31,
+        1.51
+      ]
+    },
+    "lv1": {
+      "hp": [
+        51,
+        63
+      ],
+      "atk": [
+        10,
+        13
+      ],
+      "def": [
+        6,
+        9
+      ],
+      "agi": [
+        6,
+        9
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 80,
       "fire": 20,
       "wind": 0
     },
-    "tier": "精良",
-    "role": "强力输出",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "均衡伙伴"
   },
   {
     "id": "sa_096",
@@ -3046,6 +6622,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 9,
     "raceName": "飞龙系",
     "imgId": 100899,
+    "initnum": 30,
     "stats": {
       "vit": 27,
       "str": 38,
@@ -3053,16 +6630,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 29,
       "total": 117
     },
+    "growth": {
+      "total": [
+        5.25,
+        5.95
+      ],
+      "hp": [
+        9.97,
+        11.36
+      ],
+      "atk": [
+        2.23,
+        2.48
+      ],
+      "def": [
+        1.56,
+        1.81
+      ],
+      "agi": [
+        1.46,
+        1.66
+      ]
+    },
+    "lv1": {
+      "hp": [
+        58,
+        71
+      ],
+      "atk": [
+        12,
+        15
+      ],
+      "def": [
+        8,
+        11
+      ],
+      "agi": [
+        8,
+        10
+      ]
+    },
     "elements": {
       "earth": 50,
       "water": 50,
       "fire": 0,
       "wind": 0
     },
-    "tier": "精良",
-    "role": "敏攻爆发",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "攻敏双修"
   },
   {
     "id": "sa_097",
@@ -3074,6 +6689,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 9,
     "raceName": "飞龙系",
     "imgId": 100900,
+    "initnum": 25,
     "stats": {
       "vit": 24,
       "str": 29,
@@ -3081,16 +6697,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 29,
       "total": 109
     },
+    "growth": {
+      "total": [
+        4.95,
+        5.65
+      ],
+      "hp": [
+        9.13,
+        10.52
+      ],
+      "atk": [
+        1.79,
+        2.04
+      ],
+      "def": [
+        1.7,
+        1.95
+      ],
+      "agi": [
+        1.46,
+        1.66
+      ]
+    },
+    "lv1": {
+      "hp": [
+        44,
+        55
+      ],
+      "atk": [
+        8,
+        10
+      ],
+      "def": [
+        7,
+        10
+      ],
+      "agi": [
+        6,
+        9
+      ]
+    },
     "elements": {
       "earth": 80,
       "water": 0,
       "fire": 0,
       "wind": 20
     },
-    "tier": "精良",
-    "role": "敏攻爆发",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "血防肉盾"
   },
   {
     "id": "sa_098",
@@ -3102,6 +6756,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 9,
     "raceName": "飞龙系",
     "imgId": 100901,
+    "initnum": 28,
     "stats": {
       "vit": 28,
       "str": 30,
@@ -3109,16 +6764,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 26,
       "total": 107
     },
+    "growth": {
+      "total": [
+        4.67,
+        5.36
+      ],
+      "hp": [
+        9.63,
+        11.01
+      ],
+      "atk": [
+        1.83,
+        2.08
+      ],
+      "def": [
+        1.52,
+        1.77
+      ],
+      "agi": [
+        1.31,
+        1.51
+      ]
+    },
+    "lv1": {
+      "hp": [
+        52,
+        64
+      ],
+      "atk": [
+        9,
+        12
+      ],
+      "def": [
+        7,
+        10
+      ],
+      "agi": [
+        6,
+        9
+      ]
+    },
     "elements": {
       "earth": 10,
       "water": 90,
       "fire": 0,
       "wind": 0
     },
-    "tier": "精良",
-    "role": "强力输出",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "均衡伙伴"
   },
   {
     "id": "sa_099",
@@ -3130,6 +6823,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 9,
     "raceName": "飞龙系",
     "imgId": 101767,
+    "initnum": 27,
     "stats": {
       "vit": 25,
       "str": 47,
@@ -3137,16 +6831,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 35,
       "total": 126
     },
+    "growth": {
+      "total": [
+        5.83,
+        6.53
+      ],
+      "hp": [
+        10.12,
+        11.51
+      ],
+      "atk": [
+        2.66,
+        2.91
+      ],
+      "def": [
+        1.41,
+        1.66
+      ],
+      "agi": [
+        1.76,
+        1.96
+      ]
+    },
+    "lv1": {
+      "hp": [
+        53,
+        64
+      ],
+      "atk": [
+        13,
+        16
+      ],
+      "def": [
+        6,
+        9
+      ],
+      "agi": [
+        8,
+        11
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 0,
       "fire": 90,
       "wind": 10
     },
-    "tier": "稀有",
-    "role": "敏攻爆发",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "攻敏双修"
   },
   {
     "id": "sa_100",
@@ -3158,6 +6890,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 9,
     "raceName": "飞龙系",
     "imgId": 101768,
+    "initnum": 27,
     "stats": {
       "vit": 28,
       "str": 42,
@@ -3165,16 +6898,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 33,
       "total": 127
     },
+    "growth": {
+      "total": [
+        5.75,
+        6.45
+      ],
+      "hp": [
+        10.62,
+        12
+      ],
+      "atk": [
+        2.45,
+        2.7
+      ],
+      "def": [
+        1.65,
+        1.89
+      ],
+      "agi": [
+        1.66,
+        1.86
+      ]
+    },
+    "lv1": {
+      "hp": [
+        55,
+        67
+      ],
+      "atk": [
+        12,
+        15
+      ],
+      "def": [
+        8,
+        10
+      ],
+      "agi": [
+        8,
+        10
+      ]
+    },
     "elements": {
       "earth": 90,
       "water": 10,
       "fire": 0,
       "wind": 0
     },
-    "tier": "稀有",
-    "role": "敏攻爆发",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "攻敏双修"
   },
   {
     "id": "sa_101",
@@ -3186,6 +6957,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 10,
     "raceName": "大舌头系",
     "imgId": 100267,
+    "initnum": 24,
     "stats": {
       "vit": 30,
       "str": 12,
@@ -3193,16 +6965,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 15,
       "total": 87
     },
+    "growth": {
+      "total": [
+        3.77,
+        4.52
+      ],
+      "hp": [
+        9.66,
+        11.15
+      ],
+      "atk": [
+        1.04,
+        1.3
+      ],
+      "def": [
+        1.9,
+        2.17
+      ],
+      "agi": [
+        0.83,
+        1.04
+      ]
+    },
+    "lv1": {
+      "hp": [
+        41,
+        51
+      ],
+      "atk": [
+        3,
+        6
+      ],
+      "def": [
+        7,
+        10
+      ],
+      "agi": [
+        3,
+        5
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 100,
       "fire": 0,
       "wind": 0
     },
-    "tier": "常规",
-    "role": "血牛肉盾",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "血防肉盾"
   },
   {
     "id": "sa_102",
@@ -3214,6 +7024,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 10,
     "raceName": "大舌头系",
     "imgId": 100268,
+    "initnum": 19,
     "stats": {
       "vit": 29,
       "str": 14,
@@ -3221,16 +7032,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 13,
       "total": 88
     },
+    "growth": {
+      "total": [
+        3.88,
+        4.63
+      ],
+      "hp": [
+        9.55,
+        11.05
+      ],
+      "atk": [
+        1.14,
+        1.41
+      ],
+      "def": [
+        2.01,
+        2.28
+      ],
+      "agi": [
+        0.72,
+        0.94
+      ]
+    },
+    "lv1": {
+      "hp": [
+        32,
+        40
+      ],
+      "atk": [
+        3,
+        5
+      ],
+      "def": [
+        6,
+        8
+      ],
+      "agi": [
+        2,
+        3
+      ]
+    },
     "elements": {
       "earth": 70,
       "water": 30,
       "fire": 0,
       "wind": 0
     },
-    "tier": "常规",
-    "role": "血牛肉盾",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "血防肉盾"
   },
   {
     "id": "sa_103",
@@ -3242,6 +7091,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 10,
     "raceName": "大舌头系",
     "imgId": 100269,
+    "initnum": 23,
     "stats": {
       "vit": 30,
       "str": 13,
@@ -3249,16 +7099,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 14,
       "total": 88
     },
+    "growth": {
+      "total": [
+        3.83,
+        4.58
+      ],
+      "hp": [
+        9.71,
+        11.21
+      ],
+      "atk": [
+        1.09,
+        1.36
+      ],
+      "def": [
+        1.96,
+        2.23
+      ],
+      "agi": [
+        0.78,
+        0.99
+      ]
+    },
+    "lv1": {
+      "hp": [
+        40,
+        49
+      ],
+      "atk": [
+        3,
+        6
+      ],
+      "def": [
+        7,
+        10
+      ],
+      "agi": [
+        2,
+        4
+      ]
+    },
     "elements": {
       "earth": 30,
       "water": 70,
       "fire": 0,
       "wind": 0
     },
-    "tier": "常规",
-    "role": "血牛肉盾",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "血防肉盾"
   },
   {
     "id": "sa_104",
@@ -3270,6 +7158,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 10,
     "raceName": "大舌头系",
     "imgId": 100270,
+    "initnum": 22,
     "stats": {
       "vit": 29,
       "str": 16,
@@ -3277,16 +7166,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 15,
       "total": 90
     },
+    "growth": {
+      "total": [
+        3.99,
+        4.74
+      ],
+      "hp": [
+        9.66,
+        11.15
+      ],
+      "atk": [
+        1.25,
+        1.51
+      ],
+      "def": [
+        1.92,
+        2.19
+      ],
+      "agi": [
+        0.83,
+        1.04
+      ]
+    },
+    "lv1": {
+      "hp": [
+        38,
+        47
+      ],
+      "atk": [
+        4,
+        6
+      ],
+      "def": [
+        7,
+        9
+      ],
+      "agi": [
+        2,
+        4
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 30,
       "fire": 70,
       "wind": 0
     },
-    "tier": "常规",
-    "role": "血牛肉盾",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "血防肉盾"
   },
   {
     "id": "sa_105",
@@ -3298,6 +7225,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 10,
     "raceName": "大舌头系",
     "imgId": 100834,
+    "initnum": 21,
     "stats": {
       "vit": 32,
       "str": 19,
@@ -3305,16 +7233,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 19,
       "total": 104
     },
+    "growth": {
+      "total": [
+        4.32,
+        5.02
+      ],
+      "hp": [
+        10.07,
+        11.46
+      ],
+      "atk": [
+        1.35,
+        1.59
+      ],
+      "def": [
+        2.01,
+        2.26
+      ],
+      "agi": [
+        0.97,
+        1.16
+      ]
+    },
+    "lv1": {
+      "hp": [
+        41,
+        50
+      ],
+      "atk": [
+        5,
+        7
+      ],
+      "def": [
+        7,
+        9
+      ],
+      "agi": [
+        3,
+        5
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 0,
       "fire": 40,
       "wind": 60
     },
-    "tier": "精良",
-    "role": "血牛肉盾",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "血防肉盾"
   },
   {
     "id": "sa_106",
@@ -3326,6 +7292,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 10,
     "raceName": "大舌头系",
     "imgId": 100835,
+    "initnum": 19,
     "stats": {
       "vit": 34,
       "str": 17,
@@ -3333,16 +7300,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 15,
       "total": 105
     },
+    "growth": {
+      "total": [
+        4.29,
+        4.98
+      ],
+      "hp": [
+        10.42,
+        11.81
+      ],
+      "atk": [
+        1.27,
+        1.52
+      ],
+      "def": [
+        2.25,
+        2.5
+      ],
+      "agi": [
+        0.77,
+        0.97
+      ]
+    },
+    "lv1": {
+      "hp": [
+        38,
+        46
+      ],
+      "atk": [
+        4,
+        6
+      ],
+      "def": [
+        8,
+        9
+      ],
+      "agi": [
+        2,
+        4
+      ]
+    },
     "elements": {
       "earth": 80,
       "water": 20,
       "fire": 0,
       "wind": 0
     },
-    "tier": "精良",
-    "role": "血牛肉盾",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "血防肉盾"
   },
   {
     "id": "sa_107",
@@ -3354,6 +7359,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 10,
     "raceName": "大舌头系",
     "imgId": 100836,
+    "initnum": 20,
     "stats": {
       "vit": 33,
       "str": 17,
@@ -3361,16 +7367,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 18,
       "total": 105
     },
+    "growth": {
+      "total": [
+        4.33,
+        5.03
+      ],
+      "hp": [
+        10.27,
+        11.66
+      ],
+      "atk": [
+        1.26,
+        1.51
+      ],
+      "def": [
+        2.15,
+        2.4
+      ],
+      "agi": [
+        0.92,
+        1.11
+      ]
+    },
+    "lv1": {
+      "hp": [
+        40,
+        48
+      ],
+      "atk": [
+        4,
+        6
+      ],
+      "def": [
+        8,
+        10
+      ],
+      "agi": [
+        3,
+        5
+      ]
+    },
     "elements": {
       "earth": 70,
       "water": 0,
       "fire": 0,
       "wind": 30
     },
-    "tier": "精良",
-    "role": "血牛肉盾",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "血防肉盾"
   },
   {
     "id": "sa_108",
@@ -3382,6 +7426,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 10,
     "raceName": "大舌头系",
     "imgId": 100837,
+    "initnum": 23,
     "stats": {
       "vit": 36,
       "str": 20,
@@ -3389,16 +7434,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 16,
       "total": 107
     },
+    "growth": {
+      "total": [
+        4.31,
+        5
+      ],
+      "hp": [
+        10.82,
+        12.2
+      ],
+      "atk": [
+        1.41,
+        1.66
+      ],
+      "def": [
+        2.08,
+        2.33
+      ],
+      "agi": [
+        0.82,
+        1.01
+      ]
+    },
+    "lv1": {
+      "hp": [
+        48,
+        58
+      ],
+      "atk": [
+        5,
+        8
+      ],
+      "def": [
+        8,
+        11
+      ],
+      "agi": [
+        3,
+        5
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 50,
       "fire": 50,
       "wind": 0
     },
-    "tier": "精良",
-    "role": "血牛肉盾",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "血防肉盾"
   },
   {
     "id": "sa_109",
@@ -3410,6 +7493,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 11,
     "raceName": "乌龟系",
     "imgId": 100271,
+    "initnum": 14,
     "stats": {
       "vit": 20,
       "str": 18,
@@ -3417,16 +7501,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 9,
       "total": 81
     },
+    "growth": {
+      "total": [
+        4.04,
+        4.82
+      ],
+      "hp": [
+        8.02,
+        9.57
+      ],
+      "atk": [
+        1.36,
+        1.64
+      ],
+      "def": [
+        2.16,
+        2.44
+      ],
+      "agi": [
+        0.53,
+        0.75
+      ]
+    },
+    "lv1": {
+      "hp": [
+        19,
+        25
+      ],
+      "atk": [
+        2,
+        4
+      ],
+      "def": [
+        5,
+        6
+      ],
+      "agi": [
+        1,
+        2
+      ]
+    },
     "elements": {
       "earth": 30,
       "water": 0,
       "fire": 0,
       "wind": 70
     },
-    "tier": "常规",
-    "role": "血牛肉盾",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "血防肉盾"
   },
   {
     "id": "sa_110",
@@ -3438,6 +7560,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 11,
     "raceName": "乌龟系",
     "imgId": 100272,
+    "initnum": 14,
     "stats": {
       "vit": 19,
       "str": 19,
@@ -3445,14 +7568,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 8,
       "total": 81
     },
+    "growth": {
+      "total": [
+        4.09,
+        4.87
+      ],
+      "hp": [
+        7.85,
+        9.41
+      ],
+      "atk": [
+        1.41,
+        1.69
+      ],
+      "def": [
+        2.21,
+        2.49
+      ],
+      "agi": [
+        0.47,
+        0.69
+      ]
+    },
+    "lv1": {
+      "hp": [
+        18,
+        24
+      ],
+      "atk": [
+        3,
+        4
+      ],
+      "def": [
+        5,
+        6
+      ],
+      "agi": [
+        1,
+        2
+      ]
+    },
     "elements": {
       "earth": 60,
       "water": 0,
       "fire": 0,
       "wind": 40
     },
-    "tier": "常规",
-    "role": "血牛肉盾",
+    "obtainType": "野外捕捉",
+    "role": "血防肉盾",
     "origin": "北岛海边",
     "lore": "朴实耐打的防御型好手，是新手学会忠犬战术的经典教材。"
   },
@@ -3466,6 +7629,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 11,
     "raceName": "乌龟系",
     "imgId": 100273,
+    "initnum": 12,
     "stats": {
       "vit": 20,
       "str": 21,
@@ -3473,14 +7637,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 10,
       "total": 84
     },
+    "growth": {
+      "total": [
+        4.23,
+        5
+      ],
+      "hp": [
+        8.19,
+        9.74
+      ],
+      "atk": [
+        1.52,
+        1.8
+      ],
+      "def": [
+        2.12,
+        2.4
+      ],
+      "agi": [
+        0.58,
+        0.8
+      ]
+    },
+    "lv1": {
+      "hp": [
+        16,
+        21
+      ],
+      "atk": [
+        2,
+        4
+      ],
+      "def": [
+        4,
+        5
+      ],
+      "agi": [
+        1,
+        2
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 0,
       "fire": 80,
       "wind": 20
     },
-    "tier": "常规",
-    "role": "血牛肉盾",
+    "obtainType": "野外捕捉",
+    "role": "血防肉盾",
     "origin": "卡鲁它那村附近",
     "lore": "龟族中少见的火系战将，外表憨厚内心滚烫。"
   },
@@ -3494,6 +7698,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 11,
     "raceName": "乌龟系",
     "imgId": 100274,
+    "initnum": 20,
     "stats": {
       "vit": 21,
       "str": 19,
@@ -3501,14 +7706,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 8,
       "total": 89
     },
+    "growth": {
+      "total": [
+        4.32,
+        5.07
+      ],
+      "hp": [
+        8.32,
+        9.82
+      ],
+      "atk": [
+        1.4,
+        1.67
+      ],
+      "def": [
+        2.46,
+        2.73
+      ],
+      "agi": [
+        0.45,
+        0.67
+      ]
+    },
+    "lv1": {
+      "hp": [
+        29,
+        38
+      ],
+      "atk": [
+        4,
+        6
+      ],
+      "def": [
+        8,
+        10
+      ],
+      "agi": [
+        1,
+        3
+      ]
+    },
     "elements": {
       "earth": 90,
       "water": 0,
       "fire": 0,
       "wind": 10
     },
-    "tier": "常规",
-    "role": "血牛肉盾",
+    "obtainType": "野外捕捉",
+    "role": "血防肉盾",
     "origin": "阿鲁姆山",
     "lore": "早年龟壳盾牌般的存在，血厚防高，站前排令人无比安心。"
   },
@@ -3522,6 +7767,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 11,
     "raceName": "乌龟系",
     "imgId": 100838,
+    "initnum": 15,
     "stats": {
       "vit": 31,
       "str": 24,
@@ -3529,16 +7775,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 10,
       "total": 103
     },
+    "growth": {
+      "total": [
+        4.31,
+        5.01
+      ],
+      "hp": [
+        9.88,
+        11.26
+      ],
+      "atk": [
+        1.59,
+        1.83
+      ],
+      "def": [
+        2.21,
+        2.46
+      ],
+      "agi": [
+        0.52,
+        0.72
+      ]
+    },
+    "lv1": {
+      "hp": [
+        28,
+        35
+      ],
+      "atk": [
+        4,
+        5
+      ],
+      "def": [
+        6,
+        7
+      ],
+      "agi": [
+        1,
+        2
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 100,
       "fire": 0,
       "wind": 0
     },
-    "tier": "精良",
-    "role": "血牛肉盾",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "血防肉盾"
   },
   {
     "id": "sa_114",
@@ -3550,6 +7834,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 11,
     "raceName": "乌龟系",
     "imgId": 100839,
+    "initnum": 16,
     "stats": {
       "vit": 22,
       "str": 22,
@@ -3557,16 +7842,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 13,
       "total": 98
     },
+    "growth": {
+      "total": [
+        4.62,
+        5.34
+      ],
+      "hp": [
+        8.63,
+        10.07
+      ],
+      "atk": [
+        1.52,
+        1.78
+      ],
+      "def": [
+        2.4,
+        2.66
+      ],
+      "agi": [
+        0.7,
+        0.9
+      ]
+    },
+    "lv1": {
+      "hp": [
+        25,
+        32
+      ],
+      "atk": [
+        4,
+        5
+      ],
+      "def": [
+        6,
+        8
+      ],
+      "agi": [
+        1,
+        3
+      ]
+    },
     "elements": {
       "earth": 70,
       "water": 0,
       "fire": 0,
       "wind": 30
     },
-    "tier": "常规",
-    "role": "血牛肉盾",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "血防肉盾"
   },
   {
     "id": "sa_115",
@@ -3578,6 +7901,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 11,
     "raceName": "乌龟系",
     "imgId": 100840,
+    "initnum": 13,
     "stats": {
       "vit": 23,
       "str": 25,
@@ -3585,16 +7909,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 13,
       "total": 96
     },
+    "growth": {
+      "total": [
+        4.46,
+        5.18
+      ],
+      "hp": [
+        8.68,
+        10.12
+      ],
+      "atk": [
+        1.65,
+        1.91
+      ],
+      "def": [
+        2.12,
+        2.37
+      ],
+      "agi": [
+        0.7,
+        0.9
+      ]
+    },
+    "lv1": {
+      "hp": [
+        20,
+        26
+      ],
+      "atk": [
+        3,
+        5
+      ],
+      "def": [
+        4,
+        6
+      ],
+      "agi": [
+        1,
+        2
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 0,
       "fire": 40,
       "wind": 60
     },
-    "tier": "常规",
-    "role": "血牛肉盾",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "血防肉盾"
   },
   {
     "id": "sa_116",
@@ -3606,6 +7968,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 11,
     "raceName": "乌龟系",
     "imgId": 100841,
+    "initnum": 15,
     "stats": {
       "vit": 28,
       "str": 21,
@@ -3613,27 +7976,66 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 10,
       "total": 98
     },
+    "growth": {
+      "total": [
+        4.34,
+        5.07
+      ],
+      "hp": [
+        9.55,
+        11
+      ],
+      "atk": [
+        1.48,
+        1.74
+      ],
+      "def": [
+        2.32,
+        2.58
+      ],
+      "agi": [
+        0.54,
+        0.75
+      ]
+    },
+    "lv1": {
+      "hp": [
+        26,
+        33
+      ],
+      "atk": [
+        3,
+        5
+      ],
+      "def": [
+        6,
+        7
+      ],
+      "agi": [
+        1,
+        2
+      ]
+    },
     "elements": {
       "earth": 40,
       "water": 60,
       "fire": 0,
       "wind": 0
     },
-    "tier": "常规",
-    "role": "血牛肉盾",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "血防肉盾"
   },
   {
     "id": "sa_117",
     "order": 117,
     "gameId": 1140,
     "name": "美拉",
-    "alias": "",
+    "alias": "玄武",
     "version": "v70",
     "raceId": 11,
     "raceName": "乌龟系",
     "imgId": 101760,
+    "initnum": 35,
     "stats": {
       "vit": 20,
       "str": 38,
@@ -3641,16 +8043,56 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 24,
       "total": 135
     },
+    "growth": {
+      "total": [
+        6.28,
+        6.95
+      ],
+      "hp": [
+        9.43,
+        10.76
+      ],
+      "atk": [
+        2.24,
+        2.48
+      ],
+      "def": [
+        2.88,
+        3.12
+      ],
+      "agi": [
+        1.16,
+        1.35
+      ]
+    },
+    "lv1": {
+      "hp": [
+        66,
+        81
+      ],
+      "atk": [
+        15,
+        18
+      ],
+      "def": [
+        20,
+        23
+      ],
+      "agi": [
+        7,
+        10
+      ]
+    },
     "elements": {
       "earth": 100,
       "water": 0,
       "fire": 0,
       "wind": 0
     },
-    "tier": "传奇",
-    "role": "血牛肉盾",
-    "origin": "",
-    "lore": ""
+    "obtainType": "商业珍宠",
+    "role": "高攻战宠",
+    "origin": "7.0 四圣兽之一",
+    "lore": "纯地属性四圣兽之一，龟甲巍峨如山，拥有令人安心的血防成长。"
   },
   {
     "id": "sa_118",
@@ -3662,6 +8104,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 12,
     "raceName": "鲨鱼系",
     "imgId": 100339,
+    "initnum": 18,
     "stats": {
       "vit": 27,
       "str": 27,
@@ -3669,16 +8112,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 14,
       "total": 84
     },
+    "growth": {
+      "total": [
+        3.88,
+        4.65
+      ],
+      "hp": [
+        9.35,
+        10.91
+      ],
+      "atk": [
+        1.81,
+        2.09
+      ],
+      "def": [
+        1.26,
+        1.54
+      ],
+      "agi": [
+        0.8,
+        1.03
+      ]
+    },
+    "lv1": {
+      "hp": [
+        28,
+        36
+      ],
+      "atk": [
+        5,
+        7
+      ],
+      "def": [
+        3,
+        5
+      ],
+      "agi": [
+        2,
+        3
+      ]
+    },
     "elements": {
       "earth": 40,
       "water": 60,
       "fire": 0,
       "wind": 0
     },
-    "tier": "常规",
-    "role": "强力输出",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "均衡伙伴"
   },
   {
     "id": "sa_119",
@@ -3690,6 +8171,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 12,
     "raceName": "鲨鱼系",
     "imgId": 100340,
+    "initnum": 22,
     "stats": {
       "vit": 26,
       "str": 30,
@@ -3697,16 +8179,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 16,
       "total": 86
     },
+    "growth": {
+      "total": [
+        3.9,
+        4.65
+      ],
+      "hp": [
+        8.96,
+        10.46
+      ],
+      "atk": [
+        1.9,
+        2.16
+      ],
+      "def": [
+        1.12,
+        1.39
+      ],
+      "agi": [
+        0.88,
+        1.1
+      ]
+    },
+    "lv1": {
+      "hp": [
+        35,
+        44
+      ],
+      "atk": [
+        7,
+        9
+      ],
+      "def": [
+        3,
+        6
+      ],
+      "agi": [
+        3,
+        5
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 50,
       "fire": 50,
       "wind": 0
     },
-    "tier": "常规",
-    "role": "强力输出",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "均衡伙伴"
   },
   {
     "id": "sa_120",
@@ -3718,6 +8238,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 12,
     "raceName": "鲨鱼系",
     "imgId": 100341,
+    "initnum": 23,
     "stats": {
       "vit": 30,
       "str": 27,
@@ -3725,16 +8246,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 16,
       "total": 86
     },
+    "growth": {
+      "total": [
+        3.71,
+        4.46
+      ],
+      "hp": [
+        9.6,
+        11.1
+      ],
+      "atk": [
+        1.75,
+        2.02
+      ],
+      "def": [
+        1.08,
+        1.34
+      ],
+      "agi": [
+        0.88,
+        1.1
+      ]
+    },
+    "lv1": {
+      "hp": [
+        39,
+        49
+      ],
+      "atk": [
+        6,
+        9
+      ],
+      "def": [
+        3,
+        6
+      ],
+      "agi": [
+        3,
+        5
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 100,
       "fire": 0,
       "wind": 0
     },
-    "tier": "常规",
-    "role": "均衡发展",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "均衡伙伴"
   },
   {
     "id": "sa_121",
@@ -3746,6 +8305,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 12,
     "raceName": "鲨鱼系",
     "imgId": 100342,
+    "initnum": 16,
     "stats": {
       "vit": 28,
       "str": 26,
@@ -3753,16 +8313,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 14,
       "total": 83
     },
+    "growth": {
+      "total": [
+        3.77,
+        4.54
+      ],
+      "hp": [
+        9.46,
+        11.02
+      ],
+      "atk": [
+        1.76,
+        2.03
+      ],
+      "def": [
+        1.21,
+        1.48
+      ],
+      "agi": [
+        0.8,
+        1.03
+      ]
+    },
+    "lv1": {
+      "hp": [
+        26,
+        32
+      ],
+      "atk": [
+        4,
+        6
+      ],
+      "def": [
+        2,
+        4
+      ],
+      "agi": [
+        1,
+        3
+      ]
+    },
     "elements": {
       "earth": 20,
       "water": 80,
       "fire": 0,
       "wind": 0
     },
-    "tier": "常规",
-    "role": "均衡发展",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "均衡伙伴"
   },
   {
     "id": "sa_122",
@@ -3774,6 +8372,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 12,
     "raceName": "鲨鱼系",
     "imgId": 100879,
+    "initnum": 20,
     "stats": {
       "vit": 38,
       "str": 32,
@@ -3781,16 +8380,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 18,
       "total": 103
     },
+    "growth": {
+      "total": [
+        4,
+        4.7
+      ],
+      "hp": [
+        10.91,
+        12.3
+      ],
+      "atk": [
+        1.92,
+        2.17
+      ],
+      "def": [
+        1.16,
+        1.41
+      ],
+      "agi": [
+        0.92,
+        1.11
+      ]
+    },
+    "lv1": {
+      "hp": [
+        42,
+        51
+      ],
+      "atk": [
+        7,
+        9
+      ],
+      "def": [
+        4,
+        6
+      ],
+      "agi": [
+        3,
+        5
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 80,
       "fire": 20,
       "wind": 0
     },
-    "tier": "精良",
-    "role": "均衡发展",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "血防肉盾"
   },
   {
     "id": "sa_123",
@@ -3802,6 +8439,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 12,
     "raceName": "鲨鱼系",
     "imgId": 100880,
+    "initnum": 20,
     "stats": {
       "vit": 33,
       "str": 36,
@@ -3809,16 +8447,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 18,
       "total": 103
     },
+    "growth": {
+      "total": [
+        4.22,
+        4.92
+      ],
+      "hp": [
+        10.17,
+        11.56
+      ],
+      "atk": [
+        2.1,
+        2.35
+      ],
+      "def": [
+        1.21,
+        1.46
+      ],
+      "agi": [
+        0.92,
+        1.11
+      ]
+    },
+    "lv1": {
+      "hp": [
+        39,
+        48
+      ],
+      "atk": [
+        7,
+        9
+      ],
+      "def": [
+        4,
+        6
+      ],
+      "agi": [
+        3,
+        5
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 20,
       "fire": 80,
       "wind": 0
     },
-    "tier": "精良",
-    "role": "强力输出",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "高攻战宠"
   },
   {
     "id": "sa_124",
@@ -3830,6 +8506,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 12,
     "raceName": "鲨鱼系",
     "imgId": 100881,
+    "initnum": 19,
     "stats": {
       "vit": 33,
       "str": 30,
@@ -3837,16 +8514,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 17,
       "total": 99
     },
+    "growth": {
+      "total": [
+        4.17,
+        4.89
+      ],
+      "hp": [
+        10.38,
+        11.82
+      ],
+      "atk": [
+        1.89,
+        2.15
+      ],
+      "def": [
+        1.38,
+        1.64
+      ],
+      "agi": [
+        0.9,
+        1.11
+      ]
+    },
+    "lv1": {
+      "hp": [
+        36,
+        45
+      ],
+      "atk": [
+        6,
+        8
+      ],
+      "def": [
+        4,
+        6
+      ],
+      "agi": [
+        2,
+        4
+      ]
+    },
     "elements": {
       "earth": 80,
       "water": 20,
       "fire": 0,
       "wind": 0
     },
-    "tier": "常规",
-    "role": "均衡发展",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "血防肉盾"
   },
   {
     "id": "sa_125",
@@ -3858,6 +8573,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 12,
     "raceName": "鲨鱼系",
     "imgId": 100882,
+    "initnum": 30,
     "stats": {
       "vit": 30,
       "str": 41,
@@ -3865,16 +8581,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 25,
       "total": 116
     },
+    "growth": {
+      "total": [
+        5.07,
+        5.76
+      ],
+      "hp": [
+        10.37,
+        11.76
+      ],
+      "atk": [
+        2.37,
+        2.62
+      ],
+      "def": [
+        1.43,
+        1.68
+      ],
+      "agi": [
+        1.26,
+        1.46
+      ]
+    },
+    "lv1": {
+      "hp": [
+        60,
+        73
+      ],
+      "atk": [
+        13,
+        16
+      ],
+      "def": [
+        7,
+        10
+      ],
+      "agi": [
+        6,
+        9
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 0,
       "fire": 20,
       "wind": 80
     },
-    "tier": "精良",
-    "role": "强力输出",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "高攻战宠"
   },
   {
     "id": "sa_126",
@@ -3886,6 +8640,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 12,
     "raceName": "鲨鱼系",
     "imgId": 101705,
+    "initnum": 40,
     "stats": {
       "vit": 31,
       "str": 40,
@@ -3893,16 +8648,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 27,
       "total": 124
     },
+    "growth": {
+      "total": [
+        5.46,
+        6.15
+      ],
+      "hp": [
+        10.91,
+        12.3
+      ],
+      "atk": [
+        2.36,
+        2.61
+      ],
+      "def": [
+        1.74,
+        1.98
+      ],
+      "agi": [
+        1.36,
+        1.56
+      ]
+    },
+    "lv1": {
+      "hp": [
+        85,
+        102
+      ],
+      "atk": [
+        17,
+        21
+      ],
+      "def": [
+        12,
+        16
+      ],
+      "agi": [
+        10,
+        13
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 90,
       "fire": 10,
       "wind": 0
     },
-    "tier": "稀有",
-    "role": "强力输出",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "高攻战宠"
   },
   {
     "id": "sa_127",
@@ -3914,6 +8707,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 12,
     "raceName": "鲨鱼系",
     "imgId": 101706,
+    "initnum": 40,
     "stats": {
       "vit": 29,
       "str": 38,
@@ -3921,16 +8715,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 30,
       "total": 121
     },
+    "growth": {
+      "total": [
+        5.38,
+        6.08
+      ],
+      "hp": [
+        10.47,
+        11.86
+      ],
+      "atk": [
+        2.25,
+        2.5
+      ],
+      "def": [
+        1.62,
+        1.87
+      ],
+      "agi": [
+        1.51,
+        1.71
+      ]
+    },
+    "lv1": {
+      "hp": [
+        81,
+        98
+      ],
+      "atk": [
+        16,
+        20
+      ],
+      "def": [
+        11,
+        15
+      ],
+      "agi": [
+        11,
+        14
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 0,
       "fire": 0,
       "wind": 100
     },
-    "tier": "稀有",
-    "role": "敏攻爆发",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "攻敏双修"
   },
   {
     "id": "sa_128",
@@ -3942,6 +8774,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 13,
     "raceName": "海主人系",
     "imgId": 100347,
+    "initnum": 22,
     "stats": {
       "vit": 34,
       "str": 20,
@@ -3949,16 +8782,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 10,
       "total": 88
     },
+    "growth": {
+      "total": [
+        3.64,
+        4.38
+      ],
+      "hp": [
+        10.35,
+        11.85
+      ],
+      "atk": [
+        1.44,
+        1.71
+      ],
+      "def": [
+        1.63,
+        1.9
+      ],
+      "agi": [
+        0.56,
+        0.78
+      ]
+    },
+    "lv1": {
+      "hp": [
+        40,
+        50
+      ],
+      "atk": [
+        5,
+        7
+      ],
+      "def": [
+        6,
+        8
+      ],
+      "agi": [
+        1,
+        3
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 80,
       "fire": 20,
       "wind": 0
     },
-    "tier": "常规",
-    "role": "均衡发展",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "血防肉盾"
   },
   {
     "id": "sa_129",
@@ -3970,6 +8841,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 13,
     "raceName": "海主人系",
     "imgId": 100348,
+    "initnum": 20,
     "stats": {
       "vit": 36,
       "str": 19,
@@ -3977,16 +8849,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 10,
       "total": 87
     },
+    "growth": {
+      "total": [
+        3.48,
+        4.23
+      ],
+      "hp": [
+        10.62,
+        12.12
+      ],
+      "atk": [
+        1.39,
+        1.65
+      ],
+      "def": [
+        1.53,
+        1.8
+      ],
+      "agi": [
+        0.56,
+        0.78
+      ]
+    },
+    "lv1": {
+      "hp": [
+        38,
+        46
+      ],
+      "atk": [
+        4,
+        6
+      ],
+      "def": [
+        5,
+        7
+      ],
+      "agi": [
+        1,
+        3
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 100,
       "fire": 0,
       "wind": 0
     },
-    "tier": "常规",
-    "role": "均衡发展",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "血防肉盾"
   },
   {
     "id": "sa_130",
@@ -3998,6 +8908,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 13,
     "raceName": "海主人系",
     "imgId": 100349,
+    "initnum": 21,
     "stats": {
       "vit": 34,
       "str": 19,
@@ -4005,14 +8916,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 9,
       "total": 88
     },
+    "growth": {
+      "total": [
+        3.64,
+        4.38
+      ],
+      "hp": [
+        10.35,
+        11.85
+      ],
+      "atk": [
+        1.4,
+        1.66
+      ],
+      "def": [
+        1.73,
+        2
+      ],
+      "agi": [
+        0.51,
+        0.72
+      ]
+    },
+    "lv1": {
+      "hp": [
+        39,
+        48
+      ],
+      "atk": [
+        4,
+        6
+      ],
+      "def": [
+        6,
+        8
+      ],
+      "agi": [
+        1,
+        3
+      ]
+    },
     "elements": {
       "earth": 20,
       "water": 80,
       "fire": 0,
       "wind": 0
     },
-    "tier": "常规",
-    "role": "血牛肉盾",
+    "obtainType": "野外捕捉",
+    "role": "血防肉盾",
     "origin": "海底通道",
     "lore": "早期海底地图的标志性宠物，圆润可爱又带有神秘海洋气息。"
   },
@@ -4026,6 +8977,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 13,
     "raceName": "海主人系",
     "imgId": 100350,
+    "initnum": 24,
     "stats": {
       "vit": 33,
       "str": 23,
@@ -4033,16 +8985,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 10,
       "total": 90
     },
+    "growth": {
+      "total": [
+        3.8,
+        4.55
+      ],
+      "hp": [
+        10.3,
+        11.8
+      ],
+      "atk": [
+        1.6,
+        1.86
+      ],
+      "def": [
+        1.64,
+        1.91
+      ],
+      "agi": [
+        0.56,
+        0.78
+      ]
+    },
+    "lv1": {
+      "hp": [
+        44,
+        54
+      ],
+      "atk": [
+        6,
+        8
+      ],
+      "def": [
+        6,
+        9
+      ],
+      "agi": [
+        1,
+        4
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 50,
       "fire": 50,
       "wind": 0
     },
-    "tier": "常规",
-    "role": "均衡发展",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "血防肉盾"
   },
   {
     "id": "sa_132",
@@ -4054,6 +9044,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 13,
     "raceName": "海主人系",
     "imgId": 100887,
+    "initnum": 21,
     "stats": {
       "vit": 35,
       "str": 23,
@@ -4061,16 +9052,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 14,
       "total": 105
     },
+    "growth": {
+      "total": [
+        4.24,
+        4.94
+      ],
+      "hp": [
+        10.57,
+        11.95
+      ],
+      "atk": [
+        1.54,
+        1.79
+      ],
+      "def": [
+        1.99,
+        2.23
+      ],
+      "agi": [
+        0.72,
+        0.92
+      ]
+    },
+    "lv1": {
+      "hp": [
+        43,
+        52
+      ],
+      "atk": [
+        5,
+        7
+      ],
+      "def": [
+        7,
+        9
+      ],
+      "agi": [
+        2,
+        4
+      ]
+    },
     "elements": {
       "earth": 80,
       "water": 0,
       "fire": 0,
       "wind": 20
     },
-    "tier": "精良",
-    "role": "血牛肉盾",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "血防肉盾"
   },
   {
     "id": "sa_133",
@@ -4082,6 +9111,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 13,
     "raceName": "海主人系",
     "imgId": 100888,
+    "initnum": 22,
     "stats": {
       "vit": 39,
       "str": 26,
@@ -4089,16 +9119,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 12,
       "total": 104
     },
+    "growth": {
+      "total": [
+        4.01,
+        4.7
+      ],
+      "hp": [
+        11.11,
+        12.5
+      ],
+      "atk": [
+        1.67,
+        1.92
+      ],
+      "def": [
+        1.72,
+        1.97
+      ],
+      "agi": [
+        0.62,
+        0.82
+      ]
+    },
+    "lv1": {
+      "hp": [
+        47,
+        57
+      ],
+      "atk": [
+        6,
+        8
+      ],
+      "def": [
+        6,
+        9
+      ],
+      "agi": [
+        2,
+        4
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 70,
       "fire": 30,
       "wind": 0
     },
-    "tier": "精良",
-    "role": "血牛肉盾",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "血防肉盾"
   },
   {
     "id": "sa_134",
@@ -4110,6 +9178,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 13,
     "raceName": "海主人系",
     "imgId": 100889,
+    "initnum": 21,
     "stats": {
       "vit": 37,
       "str": 23,
@@ -4117,16 +9186,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 12,
       "total": 104
     },
+    "growth": {
+      "total": [
+        4.1,
+        4.79
+      ],
+      "hp": [
+        10.82,
+        12.2
+      ],
+      "atk": [
+        1.54,
+        1.79
+      ],
+      "def": [
+        1.94,
+        2.19
+      ],
+      "agi": [
+        0.62,
+        0.82
+      ]
+    },
+    "lv1": {
+      "hp": [
+        44,
+        53
+      ],
+      "atk": [
+        5,
+        7
+      ],
+      "def": [
+        7,
+        9
+      ],
+      "agi": [
+        2,
+        3
+      ]
+    },
     "elements": {
       "earth": 70,
       "water": 30,
       "fire": 0,
       "wind": 0
     },
-    "tier": "精良",
-    "role": "血牛肉盾",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "血防肉盾"
   },
   {
     "id": "sa_135",
@@ -4138,6 +9245,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 13,
     "raceName": "海主人系",
     "imgId": 100890,
+    "initnum": 24,
     "stats": {
       "vit": 35,
       "str": 28,
@@ -4145,16 +9253,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 15,
       "total": 105
     },
+    "growth": {
+      "total": [
+        4.24,
+        4.94
+      ],
+      "hp": [
+        10.57,
+        11.95
+      ],
+      "atk": [
+        1.76,
+        2.01
+      ],
+      "def": [
+        1.72,
+        1.96
+      ],
+      "agi": [
+        0.77,
+        0.97
+      ]
+    },
+    "lv1": {
+      "hp": [
+        49,
+        59
+      ],
+      "atk": [
+        7,
+        10
+      ],
+      "def": [
+        7,
+        9
+      ],
+      "agi": [
+        3,
+        5
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 0,
       "fire": 60,
       "wind": 40
     },
-    "tier": "精良",
-    "role": "血牛肉盾",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "血防肉盾"
   },
   {
     "id": "sa_136",
@@ -4166,6 +9312,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 14,
     "raceName": "猪头鱼系",
     "imgId": 100379,
+    "initnum": 21,
     "stats": {
       "vit": 34,
       "str": 19,
@@ -4173,16 +9320,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 19,
       "total": 95
     },
+    "growth": {
+      "total": [
+        3.9,
+        4.62
+      ],
+      "hp": [
+        10.33,
+        11.77
+      ],
+      "atk": [
+        1.35,
+        1.61
+      ],
+      "def": [
+        1.54,
+        1.8
+      ],
+      "agi": [
+        1,
+        1.21
+      ]
+    },
+    "lv1": {
+      "hp": [
+        40,
+        49
+      ],
+      "atk": [
+        4,
+        6
+      ],
+      "def": [
+        5,
+        7
+      ],
+      "agi": [
+        3,
+        5
+      ]
+    },
     "elements": {
       "earth": 20,
       "water": 80,
       "fire": 0,
       "wind": 0
     },
-    "tier": "常规",
-    "role": "均衡发展",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "血防肉盾"
   },
   {
     "id": "sa_137",
@@ -4194,6 +9379,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 14,
     "raceName": "猪头鱼系",
     "imgId": 100380,
+    "initnum": 20,
     "stats": {
       "vit": 36,
       "str": 20,
@@ -4201,16 +9387,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 21,
       "total": 100
     },
+    "growth": {
+      "total": [
+        3.93,
+        4.62
+      ],
+      "hp": [
+        10.47,
+        11.86
+      ],
+      "atk": [
+        1.36,
+        1.61
+      ],
+      "def": [
+        1.5,
+        1.75
+      ],
+      "agi": [
+        1.06,
+        1.26
+      ]
+    },
+    "lv1": {
+      "hp": [
+        40,
+        49
+      ],
+      "atk": [
+        4,
+        6
+      ],
+      "def": [
+        5,
+        7
+      ],
+      "agi": [
+        3,
+        5
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 100,
       "fire": 0,
       "wind": 0
     },
-    "tier": "精良",
-    "role": "均衡发展",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "血防肉盾"
   },
   {
     "id": "sa_138",
@@ -4222,6 +9446,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 14,
     "raceName": "猪头鱼系",
     "imgId": 100381,
+    "initnum": 26,
     "stats": {
       "vit": 33,
       "str": 19,
@@ -4229,16 +9454,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 18,
       "total": 95
     },
+    "growth": {
+      "total": [
+        3.94,
+        4.66
+      ],
+      "hp": [
+        10.17,
+        11.61
+      ],
+      "atk": [
+        1.36,
+        1.61
+      ],
+      "def": [
+        1.63,
+        1.89
+      ],
+      "agi": [
+        0.95,
+        1.16
+      ]
+    },
+    "lv1": {
+      "hp": [
+        49,
+        60
+      ],
+      "atk": [
+        6,
+        8
+      ],
+      "def": [
+        7,
+        10
+      ],
+      "agi": [
+        4,
+        6
+      ]
+    },
     "elements": {
       "earth": 50,
       "water": 50,
       "fire": 0,
       "wind": 0
     },
-    "tier": "常规",
-    "role": "均衡发展",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "血防肉盾"
   },
   {
     "id": "sa_139",
@@ -4250,6 +9513,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 14,
     "raceName": "猪头鱼系",
     "imgId": 100382,
+    "initnum": 24,
     "stats": {
       "vit": 33,
       "str": 23,
@@ -4257,16 +9521,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 22,
       "total": 100
     },
+    "growth": {
+      "total": [
+        4.06,
+        4.75
+      ],
+      "hp": [
+        10.02,
+        11.41
+      ],
+      "atk": [
+        1.5,
+        1.74
+      ],
+      "def": [
+        1.45,
+        1.7
+      ],
+      "agi": [
+        1.11,
+        1.31
+      ]
+    },
+    "lv1": {
+      "hp": [
+        46,
+        57
+      ],
+      "atk": [
+        6,
+        8
+      ],
+      "def": [
+        6,
+        8
+      ],
+      "agi": [
+        4,
+        6
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 50,
       "fire": 50,
       "wind": 0
     },
-    "tier": "精良",
-    "role": "均衡发展",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "血防肉盾"
   },
   {
     "id": "sa_140",
@@ -4278,6 +9580,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 14,
     "raceName": "猪头鱼系",
     "imgId": 100383,
+    "initnum": 23,
     "stats": {
       "vit": 34,
       "str": 21,
@@ -4285,16 +9588,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 20,
       "total": 97
     },
+    "growth": {
+      "total": [
+        4.01,
+        4.73
+      ],
+      "hp": [
+        10.43,
+        11.87
+      ],
+      "atk": [
+        1.45,
+        1.71
+      ],
+      "def": [
+        1.5,
+        1.76
+      ],
+      "agi": [
+        1.06,
+        1.26
+      ]
+    },
+    "lv1": {
+      "hp": [
+        44,
+        54
+      ],
+      "atk": [
+        5,
+        8
+      ],
+      "def": [
+        5,
+        8
+      ],
+      "agi": [
+        4,
+        6
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 70,
       "fire": 30,
       "wind": 0
     },
-    "tier": "常规",
-    "role": "均衡发展",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "血防肉盾"
   },
   {
     "id": "sa_141",
@@ -4306,6 +9647,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 14,
     "raceName": "猪头鱼系",
     "imgId": 100913,
+    "initnum": 23,
     "stats": {
       "vit": 34,
       "str": 22,
@@ -4313,16 +9655,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 23,
       "total": 107
     },
+    "growth": {
+      "total": [
+        4.4,
+        5.09
+      ],
+      "hp": [
+        10.52,
+        11.9
+      ],
+      "atk": [
+        1.48,
+        1.73
+      ],
+      "def": [
+        1.75,
+        2
+      ],
+      "agi": [
+        1.16,
+        1.36
+      ]
+    },
+    "lv1": {
+      "hp": [
+        47,
+        57
+      ],
+      "atk": [
+        6,
+        8
+      ],
+      "def": [
+        7,
+        9
+      ],
+      "agi": [
+        4,
+        6
+      ]
+    },
     "elements": {
       "earth": 60,
       "water": 0,
       "fire": 0,
       "wind": 40
     },
-    "tier": "精良",
-    "role": "血牛肉盾",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "血防肉盾"
   },
   {
     "id": "sa_142",
@@ -4334,6 +9714,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 14,
     "raceName": "猪头鱼系",
     "imgId": 100914,
+    "initnum": 23,
     "stats": {
       "vit": 38,
       "str": 21,
@@ -4341,16 +9722,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 20,
       "total": 108
     },
+    "growth": {
+      "total": [
+        4.27,
+        4.97
+      ],
+      "hp": [
+        11.16,
+        12.55
+      ],
+      "atk": [
+        1.45,
+        1.7
+      ],
+      "def": [
+        1.81,
+        2.06
+      ],
+      "agi": [
+        1.01,
+        1.21
+      ]
+    },
+    "lv1": {
+      "hp": [
+        50,
+        60
+      ],
+      "atk": [
+        6,
+        8
+      ],
+      "def": [
+        7,
+        9
+      ],
+      "agi": [
+        4,
+        6
+      ]
+    },
     "elements": {
       "earth": 70,
       "water": 30,
       "fire": 0,
       "wind": 0
     },
-    "tier": "精良",
-    "role": "血牛肉盾",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "血防肉盾"
   },
   {
     "id": "sa_143",
@@ -4362,6 +9781,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 14,
     "raceName": "猪头鱼系",
     "imgId": 100915,
+    "initnum": 26,
     "stats": {
       "vit": 30,
       "str": 39,
@@ -4369,16 +9789,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 28,
       "total": 125
     },
+    "growth": {
+      "total": [
+        5.56,
+        6.25
+      ],
+      "hp": [
+        10.82,
+        12.2
+      ],
+      "atk": [
+        2.32,
+        2.57
+      ],
+      "def": [
+        1.83,
+        2.08
+      ],
+      "agi": [
+        1.41,
+        1.61
+      ]
+    },
+    "lv1": {
+      "hp": [
+        54,
+        66
+      ],
+      "atk": [
+        11,
+        13
+      ],
+      "def": [
+        8,
+        11
+      ],
+      "agi": [
+        6,
+        9
+      ]
+    },
     "elements": {
       "earth": 10,
       "water": 90,
       "fire": 0,
       "wind": 0
     },
-    "tier": "稀有",
-    "role": "敏攻爆发",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "高攻战宠"
   },
   {
     "id": "sa_144",
@@ -4390,6 +9848,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 15,
     "raceName": "呼拔拔系",
     "imgId": 100279,
+    "initnum": 23,
     "stats": {
       "vit": 22,
       "str": 26,
@@ -4397,16 +9856,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 26,
       "total": 94
     },
+    "growth": {
+      "total": [
+        4.57,
+        5.32
+      ],
+      "hp": [
+        8.75,
+        10.25
+      ],
+      "atk": [
+        1.72,
+        1.99
+      ],
+      "def": [
+        1.43,
+        1.7
+      ],
+      "agi": [
+        1.42,
+        1.63
+      ]
+    },
+    "lv1": {
+      "hp": [
+        35,
+        45
+      ],
+      "atk": [
+        6,
+        8
+      ],
+      "def": [
+        5,
+        7
+      ],
+      "agi": [
+        5,
+        7
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 0,
       "fire": 100,
       "wind": 0
     },
-    "tier": "常规",
-    "role": "强力输出",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "均衡伙伴"
   },
   {
     "id": "sa_145",
@@ -4418,6 +9915,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 15,
     "raceName": "呼拔拔系",
     "imgId": 100280,
+    "initnum": 24,
     "stats": {
       "vit": 22,
       "str": 24,
@@ -4425,14 +9923,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 27,
       "total": 92
     },
+    "growth": {
+      "total": [
+        4.45,
+        5.2
+      ],
+      "hp": [
+        8.64,
+        10.14
+      ],
+      "atk": [
+        1.61,
+        1.88
+      ],
+      "def": [
+        1.37,
+        1.64
+      ],
+      "agi": [
+        1.47,
+        1.69
+      ]
+    },
+    "lv1": {
+      "hp": [
+        36,
+        47
+      ],
+      "atk": [
+        6,
+        8
+      ],
+      "def": [
+        5,
+        7
+      ],
+      "agi": [
+        6,
+        8
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 0,
       "fire": 60,
       "wind": 40
     },
-    "tier": "常规",
-    "role": "高速先手",
+    "obtainType": "野外捕捉",
+    "role": "均衡伙伴",
     "origin": "库鲁村附近",
     "lore": "圆鼓鼓的火系小胖子，动作诙谐幽默，是老石器里的快乐源泉。"
   },
@@ -4446,6 +9984,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 15,
     "raceName": "呼拔拔系",
     "imgId": 100281,
+    "initnum": 19,
     "stats": {
       "vit": 23,
       "str": 24,
@@ -4453,16 +9992,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 25,
       "total": 95
     },
+    "growth": {
+      "total": [
+        4.41,
+        5.13
+      ],
+      "hp": [
+        8.63,
+        10.07
+      ],
+      "atk": [
+        1.57,
+        1.83
+      ],
+      "def": [
+        1.52,
+        1.78
+      ],
+      "agi": [
+        1.31,
+        1.52
+      ]
+    },
+    "lv1": {
+      "hp": [
+        30,
+        38
+      ],
+      "atk": [
+        5,
+        7
+      ],
+      "def": [
+        5,
+        6
+      ],
+      "agi": [
+        4,
+        6
+      ]
+    },
     "elements": {
       "earth": 60,
       "water": 0,
       "fire": 0,
       "wind": 40
     },
-    "tier": "常规",
-    "role": "高速先手",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "均衡伙伴"
   },
   {
     "id": "sa_147",
@@ -4474,6 +10051,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 15,
     "raceName": "呼拔拔系",
     "imgId": 100282,
+    "initnum": 22,
     "stats": {
       "vit": 23,
       "str": 23,
@@ -4481,16 +10059,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 22,
       "total": 93
     },
+    "growth": {
+      "total": [
+        4.46,
+        5.21
+      ],
+      "hp": [
+        8.85,
+        10.35
+      ],
+      "atk": [
+        1.58,
+        1.85
+      ],
+      "def": [
+        1.68,
+        1.94
+      ],
+      "agi": [
+        1.2,
+        1.42
+      ]
+    },
+    "lv1": {
+      "hp": [
+        34,
+        44
+      ],
+      "atk": [
+        5,
+        8
+      ],
+      "def": [
+        6,
+        8
+      ],
+      "agi": [
+        4,
+        6
+      ]
+    },
     "elements": {
       "earth": 100,
       "water": 0,
       "fire": 0,
       "wind": 0
     },
-    "tier": "常规",
-    "role": "血牛肉盾",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "血防肉盾"
   },
   {
     "id": "sa_148",
@@ -4502,6 +10118,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 15,
     "raceName": "呼拔拔系",
     "imgId": 100845,
+    "initnum": 26,
     "stats": {
       "vit": 31,
       "str": 27,
@@ -4509,16 +10126,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 28,
       "total": 109
     },
+    "growth": {
+      "total": [
+        4.64,
+        5.33
+      ],
+      "hp": [
+        10.17,
+        11.56
+      ],
+      "atk": [
+        1.7,
+        1.95
+      ],
+      "def": [
+        1.53,
+        1.77
+      ],
+      "agi": [
+        1.41,
+        1.61
+      ]
+    },
+    "lv1": {
+      "hp": [
+        51,
+        62
+      ],
+      "atk": [
+        8,
+        10
+      ],
+      "def": [
+        7,
+        9
+      ],
+      "agi": [
+        6,
+        9
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 80,
       "fire": 20,
       "wind": 0
     },
-    "tier": "精良",
-    "role": "均衡发展",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "血防肉盾"
   },
   {
     "id": "sa_149",
@@ -4530,6 +10185,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 15,
     "raceName": "呼拔拔系",
     "imgId": 100846,
+    "initnum": 24,
     "stats": {
       "vit": 25,
       "str": 28,
@@ -4537,16 +10193,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 31,
       "total": 107
     },
+    "growth": {
+      "total": [
+        4.8,
+        5.49
+      ],
+      "hp": [
+        9.18,
+        10.57
+      ],
+      "atk": [
+        1.73,
+        1.98
+      ],
+      "def": [
+        1.51,
+        1.76
+      ],
+      "agi": [
+        1.56,
+        1.76
+      ]
+    },
+    "lv1": {
+      "hp": [
+        42,
+        53
+      ],
+      "atk": [
+        7,
+        10
+      ],
+      "def": [
+        6,
+        8
+      ],
+      "agi": [
+        6,
+        9
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 0,
       "fire": 30,
       "wind": 70
     },
-    "tier": "精良",
-    "role": "高速先手",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "均衡伙伴"
   },
   {
     "id": "sa_150",
@@ -4558,6 +10252,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 15,
     "raceName": "呼拔拔系",
     "imgId": 100847,
+    "initnum": 23,
     "stats": {
       "vit": 27,
       "str": 25,
@@ -4565,16 +10260,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 26,
       "total": 106
     },
+    "growth": {
+      "total": [
+        4.66,
+        5.35
+      ],
+      "hp": [
+        9.43,
+        10.82
+      ],
+      "atk": [
+        1.61,
+        1.85
+      ],
+      "def": [
+        1.74,
+        1.99
+      ],
+      "agi": [
+        1.31,
+        1.51
+      ]
+    },
+    "lv1": {
+      "hp": [
+        42,
+        51
+      ],
+      "atk": [
+        6,
+        9
+      ],
+      "def": [
+        7,
+        9
+      ],
+      "agi": [
+        5,
+        7
+      ]
+    },
     "elements": {
       "earth": 80,
       "water": 20,
       "fire": 0,
       "wind": 0
     },
-    "tier": "精良",
-    "role": "血牛肉盾",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "血防肉盾"
   },
   {
     "id": "sa_151",
@@ -4586,6 +10319,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 15,
     "raceName": "呼拔拔系",
     "imgId": 100848,
+    "initnum": 23,
     "stats": {
       "vit": 26,
       "str": 24,
@@ -4593,16 +10327,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 30,
       "total": 106
     },
+    "growth": {
+      "total": [
+        4.7,
+        5.39
+      ],
+      "hp": [
+        9.28,
+        10.67
+      ],
+      "atk": [
+        1.55,
+        1.8
+      ],
+      "def": [
+        1.64,
+        1.89
+      ],
+      "agi": [
+        1.51,
+        1.71
+      ]
+    },
+    "lv1": {
+      "hp": [
+        41,
+        51
+      ],
+      "atk": [
+        6,
+        8
+      ],
+      "def": [
+        6,
+        9
+      ],
+      "agi": [
+        6,
+        8
+      ]
+    },
     "elements": {
       "earth": 30,
       "water": 0,
       "fire": 0,
       "wind": 70
     },
-    "tier": "精良",
-    "role": "高速先手",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "血防肉盾"
   },
   {
     "id": "sa_152",
@@ -4614,6 +10386,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 15,
     "raceName": "呼拔拔系",
     "imgId": 101619,
+    "initnum": 26,
     "stats": {
       "vit": 27,
       "str": 47,
@@ -4621,16 +10394,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 34,
       "total": 131
     },
+    "growth": {
+      "total": [
+        5.77,
+        6.44
+      ],
+      "hp": [
+        10.24,
+        11.57
+      ],
+      "atk": [
+        2.58,
+        2.82
+      ],
+      "def": [
+        1.55,
+        1.79
+      ],
+      "agi": [
+        1.64,
+        1.83
+      ]
+    },
+    "lv1": {
+      "hp": [
+        54,
+        65
+      ],
+      "atk": [
+        13,
+        15
+      ],
+      "def": [
+        7,
+        10
+      ],
+      "agi": [
+        8,
+        10
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 20,
       "fire": 80,
       "wind": 0
     },
-    "tier": "稀有",
-    "role": "敏攻爆发",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "攻敏双修"
   },
   {
     "id": "sa_153",
@@ -4642,6 +10453,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 15,
     "raceName": "呼拔拔系",
     "imgId": 101620,
+    "initnum": 26,
     "stats": {
       "vit": 23,
       "str": 44,
@@ -4649,16 +10461,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 38,
       "total": 132
     },
+    "growth": {
+      "total": [
+        6,
+        6.66
+      ],
+      "hp": [
+        9.71,
+        11.04
+      ],
+      "atk": [
+        2.45,
+        2.68
+      ],
+      "def": [
+        1.72,
+        1.96
+      ],
+      "agi": [
+        1.83,
+        2.02
+      ]
+    },
+    "lv1": {
+      "hp": [
+        51,
+        62
+      ],
+      "atk": [
+        12,
+        15
+      ],
+      "def": [
+        8,
+        11
+      ],
+      "agi": [
+        9,
+        11
+      ]
+    },
     "elements": {
       "earth": 80,
       "water": 0,
       "fire": 0,
       "wind": 20
     },
-    "tier": "稀有",
-    "role": "敏攻爆发",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "攻敏双修"
   },
   {
     "id": "sa_154",
@@ -4670,6 +10520,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 15,
     "raceName": "呼拔拔系",
     "imgId": 101622,
+    "initnum": 27,
     "stats": {
       "vit": 27,
       "str": 42,
@@ -4677,16 +10528,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 32,
       "total": 121
     },
+    "growth": {
+      "total": [
+        5.47,
+        6.17
+      ],
+      "hp": [
+        10.17,
+        11.56
+      ],
+      "atk": [
+        2.42,
+        2.67
+      ],
+      "def": [
+        1.44,
+        1.69
+      ],
+      "agi": [
+        1.61,
+        1.81
+      ]
+    },
+    "lv1": {
+      "hp": [
+        53,
+        65
+      ],
+      "atk": [
+        12,
+        15
+      ],
+      "def": [
+        7,
+        9
+      ],
+      "agi": [
+        8,
+        10
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 0,
       "fire": 90,
       "wind": 10
     },
-    "tier": "稀有",
-    "role": "敏攻爆发",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "攻敏双修"
   },
   {
     "id": "sa_155",
@@ -4698,6 +10587,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 15,
     "raceName": "呼拔拔系",
     "imgId": 101723,
+    "initnum": 30,
     "stats": {
       "vit": 27,
       "str": 35,
@@ -4705,16 +10595,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 36,
       "total": 119
     },
+    "growth": {
+      "total": [
+        5.36,
+        6.06
+      ],
+      "hp": [
+        10.07,
+        11.46
+      ],
+      "atk": [
+        2.09,
+        2.34
+      ],
+      "def": [
+        1.47,
+        1.71
+      ],
+      "agi": [
+        1.81,
+        2
+      ]
+    },
+    "lv1": {
+      "hp": [
+        58,
+        71
+      ],
+      "atk": [
+        11,
+        14
+      ],
+      "def": [
+        7,
+        10
+      ],
+      "agi": [
+        10,
+        12
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 0,
       "fire": 20,
       "wind": 80
     },
-    "tier": "稀有",
-    "role": "高速先手",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "高敏先手"
   },
   {
     "id": "sa_156",
@@ -4726,6 +10654,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 15,
     "raceName": "呼拔拔系",
     "imgId": 101724,
+    "initnum": 30,
     "stats": {
       "vit": 30,
       "str": 33,
@@ -4733,27 +10662,66 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 30,
       "total": 118
     },
+    "growth": {
+      "total": [
+        5.18,
+        5.87
+      ],
+      "hp": [
+        10.47,
+        11.86
+      ],
+      "atk": [
+        2.01,
+        2.26
+      ],
+      "def": [
+        1.65,
+        1.9
+      ],
+      "agi": [
+        1.51,
+        1.71
+      ]
+    },
+    "lv1": {
+      "hp": [
+        61,
+        74
+      ],
+      "atk": [
+        11,
+        14
+      ],
+      "def": [
+        9,
+        12
+      ],
+      "agi": [
+        8,
+        11
+      ]
+    },
     "elements": {
       "earth": 20,
       "water": 80,
       "fire": 0,
       "wind": 0
     },
-    "tier": "稀有",
-    "role": "敏攻爆发",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "血防肉盾"
   },
   {
     "id": "sa_157",
     "order": 157,
     "gameId": 91,
     "name": "利则诺顿",
-    "alias": "蓝人龙",
+    "alias": "绿人龙",
     "version": "v25",
     "raceId": 16,
     "raceName": "人龙系",
     "imgId": 100287,
+    "initnum": 22,
     "stats": {
       "vit": 27,
       "str": 37,
@@ -4761,27 +10729,68 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 17,
       "total": 100
     },
+    "growth": {
+      "total": [
+        4.33,
+        5.02
+      ],
+      "hp": [
+        9.13,
+        10.52
+      ],
+      "atk": [
+        2.13,
+        2.38
+      ],
+      "def": [
+        1.33,
+        1.58
+      ],
+      "agi": [
+        0.87,
+        1.06
+      ]
+    },
+    "lv1": {
+      "hp": [
+        38,
+        48
+      ],
+      "atk": [
+        8,
+        10
+      ],
+      "def": [
+        5,
+        7
+      ],
+      "agi": [
+        3,
+        5
+      ]
+    },
     "elements": {
       "earth": 100,
       "water": 0,
       "fire": 0,
       "wind": 0
     },
-    "tier": "精良",
-    "role": "强力输出",
+    "obtainType": "野外捕捉",
+    "role": "高攻战宠",
     "origin": "玄黄洞窟",
-    "lore": "攻防均衡的沉稳战力，蓝色皮肤辨识度拉满，陪伴练级最省心。"
+    "lore": "纯地属性的绿人龙，攻防扎实的经典主力，早期陪伴无数玩家稳步闯关。"
   },
   {
     "id": "sa_158",
     "order": 158,
     "gameId": 92,
     "name": "扬奇洛斯",
-    "alias": "红人龙变种 / 龙人",
+    "alias": "蓝人龙",
     "version": "v25",
     "raceId": 16,
     "raceName": "人龙系",
     "imgId": 100288,
+    "initnum": 29,
     "stats": {
       "vit": 27,
       "str": 36,
@@ -4789,16 +10798,56 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 20,
       "total": 99
     },
+    "growth": {
+      "total": [
+        4.45,
+        5.17
+      ],
+      "hp": [
+        9.45,
+        10.89
+      ],
+      "atk": [
+        2.16,
+        2.42
+      ],
+      "def": [
+        1.23,
+        1.49
+      ],
+      "agi": [
+        1.06,
+        1.26
+      ]
+    },
+    "lv1": {
+      "hp": [
+        51,
+        63
+      ],
+      "atk": [
+        11,
+        14
+      ],
+      "def": [
+        6,
+        8
+      ],
+      "agi": [
+        5,
+        7
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 30,
       "fire": 70,
       "wind": 0
     },
-    "tier": "常规",
-    "role": "强力输出",
-    "origin": "经典任务宠",
-    "lore": "当年非常稀有的强力战宠，一出现就能吸引全村玩家围观。"
+    "obtainType": "野外捕捉",
+    "role": "高攻战宠",
+    "origin": "奇努伊海域 / 野外抓捕",
+    "lore": "五色人龙里的经典蓝人龙，皮实耐打兼顾高攻，也是当年人手一只的人气战宠。"
   },
   {
     "id": "sa_159",
@@ -4810,6 +10859,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 16,
     "raceName": "人龙系",
     "imgId": 100289,
+    "initnum": 27,
     "stats": {
       "vit": 25,
       "str": 37,
@@ -4817,14 +10867,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 21,
       "total": 98
     },
+    "growth": {
+      "total": [
+        4.48,
+        5.2
+      ],
+      "hp": [
+        9.09,
+        10.53
+      ],
+      "atk": [
+        2.2,
+        2.46
+      ],
+      "def": [
+        1.18,
+        1.44
+      ],
+      "agi": [
+        1.11,
+        1.31
+      ]
+    },
+    "lv1": {
+      "hp": [
+        45,
+        57
+      ],
+      "atk": [
+        10,
+        13
+      ],
+      "def": [
+        5,
+        8
+      ],
+      "agi": [
+        5,
+        7
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 0,
       "fire": 50,
       "wind": 50
     },
-    "tier": "常规",
-    "role": "强力输出",
+    "obtainType": "野外捕捉",
+    "role": "高攻战宠",
     "origin": "漆黑洞窟",
     "lore": "耐打又稳重的灰系人龙，五色人龙集齐那一刻成就感爆棚。"
   },
@@ -4838,6 +10928,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 16,
     "raceName": "人龙系",
     "imgId": 100290,
+    "initnum": 26,
     "stats": {
       "vit": 24,
       "str": 38,
@@ -4845,16 +10936,56 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 20,
       "total": 98
     },
+    "growth": {
+      "total": [
+        4.53,
+        5.25
+      ],
+      "hp": [
+        8.94,
+        10.38
+      ],
+      "atk": [
+        2.25,
+        2.5
+      ],
+      "def": [
+        1.23,
+        1.48
+      ],
+      "agi": [
+        1.06,
+        1.26
+      ]
+    },
+    "lv1": {
+      "hp": [
+        43,
+        54
+      ],
+      "atk": [
+        10,
+        13
+      ],
+      "def": [
+        5,
+        7
+      ],
+      "agi": [
+        4,
+        7
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 0,
       "fire": 100,
       "wind": 0
     },
-    "tier": "常规",
-    "role": "强力输出",
+    "obtainType": "野外捕捉",
+    "role": "高攻战宠",
     "origin": "达那 / 英雄岛",
-    "lore": "人龙家族的暴力之王，一记背水一战的打击感刻在老玩家 DNA 里。"
+    "lore": "人龙家族的暴力之王，超高攻击成长让无数老玩家练级抓宠第一选择就是它。"
   },
   {
     "id": "sa_161",
@@ -4866,6 +10997,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 16,
     "raceName": "人龙系",
     "imgId": 100394,
+    "initnum": 25,
     "stats": {
       "vit": 25,
       "str": 35,
@@ -4873,14 +11005,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 24,
       "total": 98
     },
+    "growth": {
+      "total": [
+        4.48,
+        5.2
+      ],
+      "hp": [
+        9.09,
+        10.53
+      ],
+      "atk": [
+        2.1,
+        2.35
+      ],
+      "def": [
+        1.12,
+        1.38
+      ],
+      "agi": [
+        1.26,
+        1.47
+      ]
+    },
+    "lv1": {
+      "hp": [
+        42,
+        53
+      ],
+      "atk": [
+        9,
+        11
+      ],
+      "def": [
+        4,
+        7
+      ],
+      "agi": [
+        5,
+        7
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 0,
       "fire": 20,
       "wind": 80
     },
-    "tier": "常规",
-    "role": "强力输出",
+    "obtainType": "野外捕捉",
+    "role": "高攻战宠",
     "origin": "琉璃洞窟",
     "lore": "高敏先手的黄色人龙，早期 PK 场上经常抢到关键先机。"
   },
@@ -4889,11 +11061,12 @@ window.UNICORN_DATA.stoneAgePets = [
     "order": 162,
     "gameId": 754,
     "name": "邦诺斯娜",
-    "alias": "",
+    "alias": "狂人龙",
     "version": "v30",
     "raceId": 16,
     "raceName": "人龙系",
     "imgId": 100849,
+    "initnum": 33,
     "stats": {
       "vit": 27,
       "str": 47,
@@ -4901,16 +11074,56 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 28,
       "total": 122
     },
+    "growth": {
+      "total": [
+        5.53,
+        6.22
+      ],
+      "hp": [
+        10.22,
+        11.61
+      ],
+      "atk": [
+        2.66,
+        2.91
+      ],
+      "def": [
+        1.46,
+        1.7
+      ],
+      "agi": [
+        1.41,
+        1.61
+      ]
+    },
+    "lv1": {
+      "hp": [
+        65,
+        79
+      ],
+      "atk": [
+        16,
+        19
+      ],
+      "def": [
+        8,
+        11
+      ],
+      "agi": [
+        8,
+        11
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 0,
       "fire": 80,
       "wind": 20
     },
-    "tier": "稀有",
-    "role": "敏攻爆发",
-    "origin": "",
-    "lore": ""
+    "obtainType": "商业珍宠",
+    "role": "高攻战宠",
+    "origin": "3.0 伊甸新大陆",
+    "lore": "3.0 登场的凶猛火风系人龙，气场和爆发都极具压迫感。"
   },
   {
     "id": "sa_163",
@@ -4922,6 +11135,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 16,
     "raceName": "人龙系",
     "imgId": 100850,
+    "initnum": 27,
     "stats": {
       "vit": 27,
       "str": 50,
@@ -4929,15 +11143,55 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 32,
       "total": 127
     },
+    "growth": {
+      "total": [
+        5.8,
+        6.49
+      ],
+      "hp": [
+        10.47,
+        11.86
+      ],
+      "atk": [
+        2.81,
+        3.06
+      ],
+      "def": [
+        1.38,
+        1.63
+      ],
+      "agi": [
+        1.61,
+        1.81
+      ]
+    },
+    "lv1": {
+      "hp": [
+        55,
+        66
+      ],
+      "atk": [
+        14,
+        17
+      ],
+      "def": [
+        6,
+        9
+      ],
+      "agi": [
+        8,
+        10
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 0,
       "fire": 80,
       "wind": 20
     },
-    "tier": "稀有",
-    "role": "敏攻爆发",
-    "origin": "深红洞窟",
+    "obtainType": "商业珍宠",
+    "role": "攻敏双修",
+    "origin": "深红洞窟 / 3.0 珍宠",
     "lore": "帅气暗黑配色的力量担当，很多老玩家心里最酷的人龙没有之一。"
   },
   {
@@ -4950,6 +11204,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 16,
     "raceName": "人龙系",
     "imgId": 100851,
+    "initnum": 26,
     "stats": {
       "vit": 31,
       "str": 37,
@@ -4957,16 +11212,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 22,
       "total": 108
     },
+    "growth": {
+      "total": [
+        4.59,
+        5.28
+      ],
+      "hp": [
+        10.12,
+        11.51
+      ],
+      "atk": [
+        2.16,
+        2.41
+      ],
+      "def": [
+        1.31,
+        1.56
+      ],
+      "agi": [
+        1.11,
+        1.31
+      ]
+    },
+    "lv1": {
+      "hp": [
+        51,
+        62
+      ],
+      "atk": [
+        10,
+        13
+      ],
+      "def": [
+        6,
+        8
+      ],
+      "agi": [
+        5,
+        7
+      ]
+    },
     "elements": {
       "earth": 20,
       "water": 80,
       "fire": 0,
       "wind": 0
     },
-    "tier": "精良",
-    "role": "强力输出",
-    "origin": "",
-    "lore": ""
+    "obtainType": "任务名宠",
+    "role": "高攻战宠"
   },
   {
     "id": "sa_165",
@@ -4978,6 +11271,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 16,
     "raceName": "人龙系",
     "imgId": 101717,
+    "initnum": 21,
     "stats": {
       "vit": 29,
       "str": 51,
@@ -4985,16 +11279,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 29,
       "total": 128
     },
+    "growth": {
+      "total": [
+        5.76,
+        6.46
+      ],
+      "hp": [
+        10.82,
+        12.2
+      ],
+      "atk": [
+        2.86,
+        3.11
+      ],
+      "def": [
+        1.44,
+        1.69
+      ],
+      "agi": [
+        1.46,
+        1.66
+      ]
+    },
+    "lv1": {
+      "hp": [
+        44,
+        53
+      ],
+      "atk": [
+        11,
+        13
+      ],
+      "def": [
+        5,
+        7
+      ],
+      "agi": [
+        5,
+        7
+      ]
+    },
     "elements": {
       "earth": 80,
       "water": 0,
       "fire": 0,
       "wind": 20
     },
-    "tier": "稀有",
-    "role": "敏攻爆发",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "攻敏双修"
   },
   {
     "id": "sa_166",
@@ -5006,6 +11338,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 16,
     "raceName": "人龙系",
     "imgId": 101718,
+    "initnum": 21,
     "stats": {
       "vit": 25,
       "str": 43,
@@ -5013,16 +11346,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 30,
       "total": 125
     },
+    "growth": {
+      "total": [
+        5.78,
+        6.47
+      ],
+      "hp": [
+        10.07,
+        11.46
+      ],
+      "atk": [
+        2.49,
+        2.74
+      ],
+      "def": [
+        1.78,
+        2.03
+      ],
+      "agi": [
+        1.51,
+        1.71
+      ]
+    },
+    "lv1": {
+      "hp": [
+        41,
+        50
+      ],
+      "atk": [
+        9,
+        12
+      ],
+      "def": [
+        6,
+        8
+      ],
+      "agi": [
+        5,
+        7
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 100,
       "fire": 0,
       "wind": 0
     },
-    "tier": "稀有",
-    "role": "敏攻爆发",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "攻敏双修"
   },
   {
     "id": "sa_167",
@@ -5034,6 +11405,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 16,
     "raceName": "人龙系",
     "imgId": 101729,
+    "initnum": 33,
     "stats": {
       "vit": 26,
       "str": 44,
@@ -5041,16 +11413,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 38,
       "total": 126
     },
+    "growth": {
+      "total": [
+        5.79,
+        6.48
+      ],
+      "hp": [
+        10.27,
+        11.66
+      ],
+      "atk": [
+        2.52,
+        2.77
+      ],
+      "def": [
+        1.36,
+        1.61
+      ],
+      "agi": [
+        1.91,
+        2.1
+      ]
+    },
+    "lv1": {
+      "hp": [
+        66,
+        80
+      ],
+      "atk": [
+        15,
+        19
+      ],
+      "def": [
+        8,
+        11
+      ],
+      "agi": [
+        11,
+        14
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 0,
       "fire": 70,
       "wind": 30
     },
-    "tier": "稀有",
-    "role": "敏攻爆发",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "攻敏双修"
   },
   {
     "id": "sa_168",
@@ -5062,6 +11472,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 16,
     "raceName": "人龙系",
     "imgId": 101819,
+    "initnum": 36,
     "stats": {
       "vit": 26,
       "str": 45,
@@ -5069,16 +11480,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 35,
       "total": 129
     },
+    "growth": {
+      "total": [
+        5.95,
+        6.65
+      ],
+      "hp": [
+        10.42,
+        11.81
+      ],
+      "atk": [
+        2.59,
+        2.84
+      ],
+      "def": [
+        1.61,
+        1.86
+      ],
+      "agi": [
+        1.76,
+        1.96
+      ]
+    },
+    "lv1": {
+      "hp": [
+        73,
+        88
+      ],
+      "atk": [
+        17,
+        21
+      ],
+      "def": [
+        10,
+        14
+      ],
+      "agi": [
+        11,
+        15
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 0,
       "fire": 50,
       "wind": 50
     },
-    "tier": "稀有",
-    "role": "敏攻爆发",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "攻敏双修"
   },
   {
     "id": "sa_169",
@@ -5090,6 +11539,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 16,
     "raceName": "人龙系",
     "imgId": 101906,
+    "initnum": 32,
     "stats": {
       "vit": 28,
       "str": 46,
@@ -5097,16 +11547,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 37,
       "total": 133
     },
+    "growth": {
+      "total": [
+        5.84,
+        6.5
+      ],
+      "hp": [
+        10.47,
+        11.8
+      ],
+      "atk": [
+        2.54,
+        2.78
+      ],
+      "def": [
+        1.51,
+        1.75
+      ],
+      "agi": [
+        1.78,
+        1.97
+      ]
+    },
+    "lv1": {
+      "hp": [
+        68,
+        81
+      ],
+      "atk": [
+        16,
+        19
+      ],
+      "def": [
+        9,
+        12
+      ],
+      "agi": [
+        11,
+        14
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 80,
       "fire": 20,
       "wind": 0
     },
-    "tier": "稀有",
-    "role": "敏攻爆发",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "攻敏双修"
   },
   {
     "id": "sa_170",
@@ -5118,6 +11606,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 16,
     "raceName": "人龙系",
     "imgId": 101907,
+    "initnum": 32,
     "stats": {
       "vit": 26,
       "str": 48,
@@ -5125,16 +11614,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 36,
       "total": 134
     },
+    "growth": {
+      "total": [
+        5.97,
+        6.64
+      ],
+      "hp": [
+        10.24,
+        11.57
+      ],
+      "atk": [
+        2.63,
+        2.87
+      ],
+      "def": [
+        1.61,
+        1.84
+      ],
+      "agi": [
+        1.73,
+        1.92
+      ]
+    },
+    "lv1": {
+      "hp": [
+        66,
+        80
+      ],
+      "atk": [
+        16,
+        19
+      ],
+      "def": [
+        9,
+        13
+      ],
+      "agi": [
+        10,
+        13
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 0,
       "fire": 80,
       "wind": 20
     },
-    "tier": "稀有",
-    "role": "敏攻爆发",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "攻敏双修"
   },
   {
     "id": "sa_171",
@@ -5146,6 +11673,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 16,
     "raceName": "人龙系",
     "imgId": 101908,
+    "initnum": 32,
     "stats": {
       "vit": 25,
       "str": 44,
@@ -5153,16 +11681,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 43,
       "total": 132
     },
+    "growth": {
+      "total": [
+        5.91,
+        6.58
+      ],
+      "hp": [
+        10,
+        11.33
+      ],
+      "atk": [
+        2.44,
+        2.67
+      ],
+      "def": [
+        1.41,
+        1.65
+      ],
+      "agi": [
+        2.07,
+        2.26
+      ]
+    },
+    "lv1": {
+      "hp": [
+        64,
+        78
+      ],
+      "atk": [
+        15,
+        18
+      ],
+      "def": [
+        8,
+        11
+      ],
+      "agi": [
+        13,
+        16
+      ]
+    },
     "elements": {
       "earth": 20,
       "water": 0,
       "fire": 0,
       "wind": 80
     },
-    "tier": "稀有",
-    "role": "敏攻爆发",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "攻敏双修"
   },
   {
     "id": "sa_172",
@@ -5174,6 +11740,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 16,
     "raceName": "人龙系",
     "imgId": 101909,
+    "initnum": 32,
     "stats": {
       "vit": 27,
       "str": 44,
@@ -5181,16 +11748,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 35,
       "total": 132
     },
+    "growth": {
+      "total": [
+        5.83,
+        6.49
+      ],
+      "hp": [
+        10.28,
+        11.61
+      ],
+      "atk": [
+        2.45,
+        2.69
+      ],
+      "def": [
+        1.69,
+        1.92
+      ],
+      "agi": [
+        1.69,
+        1.88
+      ]
+    },
+    "lv1": {
+      "hp": [
+        66,
+        80
+      ],
+      "atk": [
+        15,
+        18
+      ],
+      "def": [
+        10,
+        13
+      ],
+      "agi": [
+        10,
+        13
+      ]
+    },
     "elements": {
       "earth": 80,
       "water": 20,
       "fire": 0,
       "wind": 0
     },
-    "tier": "稀有",
-    "role": "敏攻爆发",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "攻敏双修"
   },
   {
     "id": "sa_173",
@@ -5202,6 +11807,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 17,
     "raceName": "犀牛系",
     "imgId": 100335,
+    "initnum": 12,
     "stats": {
       "vit": 26,
       "str": 21,
@@ -5209,16 +11815,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 12,
       "total": 85
     },
+    "growth": {
+      "total": [
+        3.84,
+        4.59
+      ],
+      "hp": [
+        8.91,
+        10.41
+      ],
+      "atk": [
+        1.47,
+        1.73
+      ],
+      "def": [
+        1.71,
+        1.98
+      ],
+      "agi": [
+        0.67,
+        0.88
+      ]
+    },
+    "lv1": {
+      "hp": [
+        19,
+        24
+      ],
+      "atk": [
+        2,
+        4
+      ],
+      "def": [
+        3,
+        4
+      ],
+      "agi": [
+        1,
+        2
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 30,
       "fire": 70,
       "wind": 0
     },
-    "tier": "常规",
-    "role": "血牛肉盾",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "血防肉盾"
   },
   {
     "id": "sa_174",
@@ -5230,6 +11874,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 17,
     "raceName": "犀牛系",
     "imgId": 100336,
+    "initnum": 16,
     "stats": {
       "vit": 28,
       "str": 17,
@@ -5237,16 +11882,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 11,
       "total": 84
     },
+    "growth": {
+      "total": [
+        3.83,
+        4.6
+      ],
+      "hp": [
+        9.52,
+        11.07
+      ],
+      "atk": [
+        1.32,
+        1.6
+      ],
+      "def": [
+        1.87,
+        2.15
+      ],
+      "agi": [
+        0.64,
+        0.86
+      ]
+    },
+    "lv1": {
+      "hp": [
+        26,
+        33
+      ],
+      "atk": [
+        3,
+        4
+      ],
+      "def": [
+        4,
+        6
+      ],
+      "agi": [
+        1,
+        2
+      ]
+    },
     "elements": {
       "earth": 20,
       "water": 80,
       "fire": 0,
       "wind": 0
     },
-    "tier": "常规",
-    "role": "血牛肉盾",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "血防肉盾"
   },
   {
     "id": "sa_175",
@@ -5258,6 +11941,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 17,
     "raceName": "犀牛系",
     "imgId": 100337,
+    "initnum": 18,
     "stats": {
       "vit": 27,
       "str": 18,
@@ -5265,16 +11949,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 10,
       "total": 83
     },
+    "growth": {
+      "total": [
+        3.82,
+        4.59
+      ],
+      "hp": [
+        9.3,
+        10.85
+      ],
+      "atk": [
+        1.37,
+        1.64
+      ],
+      "def": [
+        1.87,
+        2.14
+      ],
+      "agi": [
+        0.58,
+        0.8
+      ]
+    },
+    "lv1": {
+      "hp": [
+        28,
+        36
+      ],
+      "atk": [
+        3,
+        5
+      ],
+      "def": [
+        5,
+        7
+      ],
+      "agi": [
+        1,
+        3
+      ]
+    },
     "elements": {
       "earth": 70,
       "water": 30,
       "fire": 0,
       "wind": 0
     },
-    "tier": "常规",
-    "role": "血牛肉盾",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "血防肉盾"
   },
   {
     "id": "sa_176",
@@ -5286,6 +12008,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 17,
     "raceName": "犀牛系",
     "imgId": 100338,
+    "initnum": 14,
     "stats": {
       "vit": 26,
       "str": 19,
@@ -5293,16 +12016,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 9,
       "total": 83
     },
+    "growth": {
+      "total": [
+        3.87,
+        4.64
+      ],
+      "hp": [
+        9.13,
+        10.68
+      ],
+      "atk": [
+        1.42,
+        1.7
+      ],
+      "def": [
+        1.92,
+        2.2
+      ],
+      "agi": [
+        0.53,
+        0.75
+      ]
+    },
+    "lv1": {
+      "hp": [
+        21,
+        28
+      ],
+      "atk": [
+        3,
+        4
+      ],
+      "def": [
+        4,
+        5
+      ],
+      "agi": [
+        1,
+        2
+      ]
+    },
     "elements": {
       "earth": 100,
       "water": 0,
       "fire": 0,
       "wind": 0
     },
-    "tier": "常规",
-    "role": "血牛肉盾",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "血防肉盾"
   },
   {
     "id": "sa_177",
@@ -5314,6 +12075,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 17,
     "raceName": "犀牛系",
     "imgId": 100875,
+    "initnum": 19,
     "stats": {
       "vit": 34,
       "str": 25,
@@ -5321,16 +12083,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 14,
       "total": 101
     },
+    "growth": {
+      "total": [
+        4.07,
+        4.76
+      ],
+      "hp": [
+        10.22,
+        11.61
+      ],
+      "atk": [
+        1.61,
+        1.86
+      ],
+      "def": [
+        1.74,
+        1.99
+      ],
+      "agi": [
+        0.72,
+        0.92
+      ]
+    },
+    "lv1": {
+      "hp": [
+        37,
+        45
+      ],
+      "atk": [
+        5,
+        7
+      ],
+      "def": [
+        6,
+        7
+      ],
+      "agi": [
+        2,
+        3
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 50,
       "fire": 50,
       "wind": 0
     },
-    "tier": "精良",
-    "role": "血牛肉盾",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "血防肉盾"
   },
   {
     "id": "sa_178",
@@ -5342,6 +12142,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 17,
     "raceName": "犀牛系",
     "imgId": 100876,
+    "initnum": 17,
     "stats": {
       "vit": 29,
       "str": 22,
@@ -5349,16 +12150,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 19,
       "total": 97
     },
+    "growth": {
+      "total": [
+        4.24,
+        4.96
+      ],
+      "hp": [
+        9.66,
+        11.1
+      ],
+      "atk": [
+        1.5,
+        1.76
+      ],
+      "def": [
+        1.73,
+        1.99
+      ],
+      "agi": [
+        1,
+        1.21
+      ]
+    },
+    "lv1": {
+      "hp": [
+        30,
+        37
+      ],
+      "atk": [
+        4,
+        6
+      ],
+      "def": [
+        5,
+        6
+      ],
+      "agi": [
+        2,
+        4
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 0,
       "fire": 0,
       "wind": 100
     },
-    "tier": "常规",
-    "role": "均衡发展",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "血防肉盾"
   },
   {
     "id": "sa_179",
@@ -5370,6 +12209,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 17,
     "raceName": "犀牛系",
     "imgId": 100877,
+    "initnum": 17,
     "stats": {
       "vit": 34,
       "str": 21,
@@ -5377,16 +12217,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 13,
       "total": 99
     },
+    "growth": {
+      "total": [
+        4.12,
+        4.84
+      ],
+      "hp": [
+        10.53,
+        11.97
+      ],
+      "atk": [
+        1.48,
+        1.74
+      ],
+      "def": [
+        1.95,
+        2.2
+      ],
+      "agi": [
+        0.7,
+        0.9
+      ]
+    },
+    "lv1": {
+      "hp": [
+        33,
+        40
+      ],
+      "atk": [
+        4,
+        6
+      ],
+      "def": [
+        5,
+        7
+      ],
+      "agi": [
+        1,
+        3
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 100,
       "fire": 0,
       "wind": 0
     },
-    "tier": "常规",
-    "role": "血牛肉盾",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "血防肉盾"
   },
   {
     "id": "sa_180",
@@ -5398,6 +12276,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 17,
     "raceName": "犀牛系",
     "imgId": 100878,
+    "initnum": 16,
     "stats": {
       "vit": 29,
       "str": 20,
@@ -5405,27 +12284,66 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 16,
       "total": 98
     },
+    "growth": {
+      "total": [
+        4.3,
+        5.02
+      ],
+      "hp": [
+        9.71,
+        11.15
+      ],
+      "atk": [
+        1.42,
+        1.68
+      ],
+      "def": [
+        2.03,
+        2.28
+      ],
+      "agi": [
+        0.85,
+        1.06
+      ]
+    },
+    "lv1": {
+      "hp": [
+        28,
+        35
+      ],
+      "atk": [
+        3,
+        5
+      ],
+      "def": [
+        5,
+        7
+      ],
+      "agi": [
+        2,
+        3
+      ]
+    },
     "elements": {
       "earth": 60,
       "water": 0,
       "fire": 0,
       "wind": 40
     },
-    "tier": "常规",
-    "role": "血牛肉盾",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "血防肉盾"
   },
   {
     "id": "sa_181",
     "order": 181,
     "gameId": 251,
     "name": "布洛多斯",
-    "alias": "红雷龙",
+    "alias": "绿雷龙",
     "version": "v25",
     "raceId": 18,
     "raceName": "雷龙系",
     "imgId": 100351,
+    "initnum": 25,
     "stats": {
       "vit": 37,
       "str": 27,
@@ -5433,27 +12351,68 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 6,
       "total": 103
     },
+    "growth": {
+      "total": [
+        4.05,
+        4.74
+      ],
+      "hp": [
+        10.77,
+        12.15
+      ],
+      "atk": [
+        1.73,
+        1.98
+      ],
+      "def": [
+        2,
+        2.24
+      ],
+      "agi": [
+        0.32,
+        0.52
+      ]
+    },
+    "lv1": {
+      "hp": [
+        52,
+        63
+      ],
+      "atk": [
+        7,
+        10
+      ],
+      "def": [
+        9,
+        11
+      ],
+      "agi": [
+        1,
+        3
+      ]
+    },
     "elements": {
       "earth": 90,
       "water": 10,
       "fire": 0,
       "wind": 0
     },
-    "tier": "精良",
-    "role": "血牛肉盾",
-    "origin": "经典高阶宠",
-    "lore": "攻守兼备的火系巨兽，昔日庄园守卫战常客。"
+    "obtainType": "野外捕捉",
+    "role": "血防肉盾",
+    "origin": "卡鲁它那 / 野外抓捕",
+    "lore": "地属性厚血雷龙，稳重敦实的经典肉盾型巨兽。"
   },
   {
     "id": "sa_182",
     "order": 182,
     "gameId": 252,
     "name": "布林帖斯",
-    "alias": "风雷龙",
+    "alias": "蓝雷龙",
     "version": "v25",
     "raceId": 18,
     "raceName": "雷龙系",
     "imgId": 100352,
+    "initnum": 26,
     "stats": {
       "vit": 40,
       "str": 23,
@@ -5461,27 +12420,68 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 7,
       "total": 102
     },
+    "growth": {
+      "total": [
+        3.86,
+        4.55
+      ],
+      "hp": [
+        11.16,
+        12.55
+      ],
+      "atk": [
+        1.54,
+        1.79
+      ],
+      "def": [
+        1.94,
+        2.19
+      ],
+      "agi": [
+        0.37,
+        0.57
+      ]
+    },
+    "lv1": {
+      "hp": [
+        56,
+        67
+      ],
+      "atk": [
+        7,
+        9
+      ],
+      "def": [
+        9,
+        11
+      ],
+      "agi": [
+        1,
+        3
+      ]
+    },
     "elements": {
       "earth": 30,
       "water": 70,
       "fire": 0,
       "wind": 0
     },
-    "tier": "精良",
-    "role": "血牛肉盾",
+    "obtainType": "野外捕捉",
+    "role": "血防肉盾",
     "origin": "萨伊那斯",
-    "lore": "体型庞大的风系雷龙，兼具血量与先手灵活性。"
+    "lore": "水地配比的蓝色雷龙，血量充沛，是早年非常可靠的护卫与骑宠。"
   },
   {
     "id": "sa_183",
     "order": 183,
     "gameId": 253,
     "name": "布拉奇多斯",
-    "alias": "蓝雷龙",
+    "alias": "红雷龙",
     "version": "v25",
     "raceId": 18,
     "raceName": "雷龙系",
     "imgId": 100353,
+    "initnum": 24,
     "stats": {
       "vit": 35,
       "str": 35,
@@ -5489,27 +12489,68 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 6,
       "total": 104
     },
+    "growth": {
+      "total": [
+        4.19,
+        4.88
+      ],
+      "hp": [
+        10.52,
+        11.9
+      ],
+      "atk": [
+        2.09,
+        2.34
+      ],
+      "def": [
+        1.78,
+        2.03
+      ],
+      "agi": [
+        0.32,
+        0.52
+      ]
+    },
+    "lv1": {
+      "hp": [
+        49,
+        59
+      ],
+      "atk": [
+        9,
+        11
+      ],
+      "def": [
+        7,
+        10
+      ],
+      "agi": [
+        1,
+        3
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 20,
       "fire": 80,
       "wind": 0
     },
-    "tier": "精良",
-    "role": "强力输出",
-    "origin": "大象/雷龙区域",
-    "lore": "沉稳大气的蓝色雷龙，往阵地前一放就气场十足。"
+    "obtainType": "野外捕捉",
+    "role": "高攻战宠",
+    "origin": "高阶练级区",
+    "lore": "火水配比的红色雷龙，往阵地前一放气场十足。"
   },
   {
     "id": "sa_184",
     "order": 184,
     "gameId": 254,
     "name": "斯天多斯",
-    "alias": "水雷龙",
+    "alias": "水地雷龙",
     "version": "v25",
     "raceId": 18,
     "raceName": "雷龙系",
     "imgId": 100354,
+    "initnum": 28,
     "stats": {
       "vit": 40,
       "str": 25,
@@ -5517,16 +12558,56 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 5,
       "total": 105
     },
+    "growth": {
+      "total": [
+        4.02,
+        4.71
+      ],
+      "hp": [
+        11.31,
+        12.7
+      ],
+      "atk": [
+        1.65,
+        1.9
+      ],
+      "def": [
+        2.1,
+        2.35
+      ],
+      "agi": [
+        0.27,
+        0.47
+      ]
+    },
+    "lv1": {
+      "hp": [
+        61,
+        73
+      ],
+      "atk": [
+        8,
+        11
+      ],
+      "def": [
+        10,
+        13
+      ],
+      "agi": [
+        1,
+        3
+      ]
+    },
     "elements": {
       "earth": 50,
       "water": 50,
       "fire": 0,
       "wind": 0
     },
-    "tier": "精良",
-    "role": "血牛肉盾",
+    "obtainType": "野外捕捉",
+    "role": "血防肉盾",
     "origin": "卡鲁它那村附近",
-    "lore": "水系血牛代表，也是早期医生玩家最爱骑乘的安心搭档。"
+    "lore": "水地均衡的血牛代表，也是早期医生玩家最爱骑乘的安心搭档。"
   },
   {
     "id": "sa_185",
@@ -5538,6 +12619,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 18,
     "raceName": "雷龙系",
     "imgId": 100396,
+    "initnum": 28,
     "stats": {
       "vit": 37,
       "str": 30,
@@ -5545,16 +12627,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 10,
       "total": 104
     },
+    "growth": {
+      "total": [
+        4.1,
+        4.79
+      ],
+      "hp": [
+        10.82,
+        12.2
+      ],
+      "atk": [
+        1.86,
+        2.1
+      ],
+      "def": [
+        1.72,
+        1.97
+      ],
+      "agi": [
+        0.52,
+        0.72
+      ]
+    },
+    "lv1": {
+      "hp": [
+        59,
+        71
+      ],
+      "atk": [
+        9,
+        12
+      ],
+      "def": [
+        8,
+        11
+      ],
+      "agi": [
+        2,
+        4
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 0,
       "fire": 20,
       "wind": 80
     },
-    "tier": "精良",
-    "role": "血牛肉盾",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "血防肉盾"
   },
   {
     "id": "sa_186",
@@ -5566,6 +12686,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 18,
     "raceName": "雷龙系",
     "imgId": 100891,
+    "initnum": 28,
     "stats": {
       "vit": 27,
       "str": 36,
@@ -5573,16 +12694,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 13,
       "total": 118
     },
+    "growth": {
+      "total": [
+        5.31,
+        6
+      ],
+      "hp": [
+        10.02,
+        11.41
+      ],
+      "atk": [
+        2.19,
+        2.43
+      ],
+      "def": [
+        2.45,
+        2.7
+      ],
+      "agi": [
+        0.67,
+        0.87
+      ]
+    },
+    "lv1": {
+      "hp": [
+        54,
+        66
+      ],
+      "atk": [
+        11,
+        14
+      ],
+      "def": [
+        13,
+        15
+      ],
+      "agi": [
+        3,
+        5
+      ]
+    },
     "elements": {
       "earth": 50,
       "water": 50,
       "fire": 0,
       "wind": 0
     },
-    "tier": "稀有",
-    "role": "血牛肉盾",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "高攻战宠"
   },
   {
     "id": "sa_187",
@@ -5594,6 +12753,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 18,
     "raceName": "雷龙系",
     "imgId": 100892,
+    "initnum": 25,
     "stats": {
       "vit": 39,
       "str": 30,
@@ -5601,16 +12761,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 10,
       "total": 115
     },
+    "growth": {
+      "total": [
+        4.61,
+        5.3
+      ],
+      "hp": [
+        11.66,
+        13.04
+      ],
+      "atk": [
+        1.91,
+        2.16
+      ],
+      "def": [
+        2.18,
+        2.43
+      ],
+      "agi": [
+        0.52,
+        0.72
+      ]
+    },
+    "lv1": {
+      "hp": [
+        57,
+        67
+      ],
+      "atk": [
+        8,
+        11
+      ],
+      "def": [
+        10,
+        12
+      ],
+      "agi": [
+        2,
+        4
+      ]
+    },
     "elements": {
       "earth": 80,
       "water": 0,
       "fire": 0,
       "wind": 20
     },
-    "tier": "精良",
-    "role": "血牛肉盾",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "血防肉盾"
   },
   {
     "id": "sa_188",
@@ -5622,6 +12820,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 18,
     "raceName": "雷龙系",
     "imgId": 100893,
+    "initnum": 26,
     "stats": {
       "vit": 39,
       "str": 30,
@@ -5629,16 +12828,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 11,
       "total": 114
     },
+    "growth": {
+      "total": [
+        4.56,
+        5.25
+      ],
+      "hp": [
+        11.61,
+        12.99
+      ],
+      "atk": [
+        1.9,
+        2.15
+      ],
+      "def": [
+        2.08,
+        2.33
+      ],
+      "agi": [
+        0.57,
+        0.77
+      ]
+    },
+    "lv1": {
+      "hp": [
+        59,
+        70
+      ],
+      "atk": [
+        9,
+        11
+      ],
+      "def": [
+        10,
+        12
+      ],
+      "agi": [
+        2,
+        4
+      ]
+    },
     "elements": {
       "earth": 50,
       "water": 0,
       "fire": 0,
       "wind": 50
     },
-    "tier": "精良",
-    "role": "血牛肉盾",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "血防肉盾"
   },
   {
     "id": "sa_189",
@@ -5650,6 +12887,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 18,
     "raceName": "雷龙系",
     "imgId": 101576,
+    "initnum": 26,
     "stats": {
       "vit": 27,
       "str": 20,
@@ -5657,16 +12895,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 32,
       "total": 123
     },
+    "growth": {
+      "total": [
+        5.58,
+        6.27
+      ],
+      "hp": [
+        10.27,
+        11.66
+      ],
+      "atk": [
+        1.45,
+        1.7
+      ],
+      "def": [
+        2.52,
+        2.77
+      ],
+      "agi": [
+        1.61,
+        1.81
+      ]
+    },
+    "lv1": {
+      "hp": [
+        52,
+        63
+      ],
+      "atk": [
+        6,
+        9
+      ],
+      "def": [
+        12,
+        15
+      ],
+      "agi": [
+        7,
+        10
+      ]
+    },
     "elements": {
       "earth": 80,
       "water": 0,
       "fire": 0,
       "wind": 20
     },
-    "tier": "稀有",
-    "role": "血牛肉盾",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "血防肉盾"
   },
   {
     "id": "sa_190",
@@ -5678,6 +12954,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 18,
     "raceName": "雷龙系",
     "imgId": 101577,
+    "initnum": 25,
     "stats": {
       "vit": 33,
       "str": 37,
@@ -5685,16 +12962,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 18,
       "total": 129
     },
+    "growth": {
+      "total": [
+        5.64,
+        6.33
+      ],
+      "hp": [
+        11.46,
+        12.85
+      ],
+      "atk": [
+        2.27,
+        2.52
+      ],
+      "def": [
+        2.45,
+        2.7
+      ],
+      "agi": [
+        0.92,
+        1.11
+      ]
+    },
+    "lv1": {
+      "hp": [
+        56,
+        66
+      ],
+      "atk": [
+        10,
+        13
+      ],
+      "def": [
+        11,
+        14
+      ],
+      "agi": [
+        4,
+        6
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 100,
       "fire": 0,
       "wind": 0
     },
-    "tier": "稀有",
-    "role": "血牛肉盾",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "高攻战宠"
   },
   {
     "id": "sa_191",
@@ -5706,6 +13021,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 19,
     "raceName": "暴龙系",
     "imgId": 100371,
+    "initnum": 25,
     "stats": {
       "vit": 26,
       "str": 29,
@@ -5713,15 +13029,55 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 20,
       "total": 103
     },
+    "growth": {
+      "total": [
+        4.54,
+        5.23
+      ],
+      "hp": [
+        9.13,
+        10.52
+      ],
+      "atk": [
+        1.78,
+        2.03
+      ],
+      "def": [
+        1.74,
+        1.99
+      ],
+      "agi": [
+        1.01,
+        1.21
+      ]
+    },
+    "lv1": {
+      "hp": [
+        44,
+        55
+      ],
+      "atk": [
+        8,
+        10
+      ],
+      "def": [
+        8,
+        10
+      ],
+      "agi": [
+        4,
+        6
+      ]
+    },
     "elements": {
       "earth": 60,
       "water": 40,
       "fire": 0,
       "wind": 0
     },
-    "tier": "精良",
-    "role": "强力输出",
-    "origin": "卡鲁它那 / 抓捕",
+    "obtainType": "野外捕捉",
+    "role": "血防肉盾",
+    "origin": "卡鲁它那 / 野外抓捕",
     "lore": "暴龙系中的经典常驻代表，绿皮霸王龙造型是多少人的童年梦想。"
   },
   {
@@ -5734,6 +13090,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 19,
     "raceName": "暴龙系",
     "imgId": 100372,
+    "initnum": 26,
     "stats": {
       "vit": 28,
       "str": 30,
@@ -5741,15 +13098,55 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 22,
       "total": 102
     },
+    "growth": {
+      "total": [
+        4.39,
+        5.09
+      ],
+      "hp": [
+        9.38,
+        10.77
+      ],
+      "atk": [
+        1.82,
+        2.07
+      ],
+      "def": [
+        1.46,
+        1.71
+      ],
+      "agi": [
+        1.11,
+        1.31
+      ]
+    },
+    "lv1": {
+      "hp": [
+        47,
+        58
+      ],
+      "atk": [
+        8,
+        11
+      ],
+      "def": [
+        6,
+        9
+      ],
+      "agi": [
+        5,
+        7
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 80,
       "fire": 20,
       "wind": 0
     },
-    "tier": "精良",
-    "role": "强力输出",
-    "origin": "北岛高阶洞窟",
+    "obtainType": "野外捕捉",
+    "role": "均衡伙伴",
+    "origin": "北岛高阶洞窟 / 野外抓捕",
     "lore": "冷冽蓝光配暴龙体魄，水属性克制让它实战极具价值。"
   },
   {
@@ -5762,6 +13159,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 19,
     "raceName": "暴龙系",
     "imgId": 100373,
+    "initnum": 27,
     "stats": {
       "vit": 23,
       "str": 37,
@@ -5769,14 +13167,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 25,
       "total": 105
     },
+    "growth": {
+      "total": [
+        4.78,
+        5.47
+      ],
+      "hp": [
+        8.79,
+        10.17
+      ],
+      "atk": [
+        2.14,
+        2.38
+      ],
+      "def": [
+        1.38,
+        1.63
+      ],
+      "agi": [
+        1.26,
+        1.46
+      ]
+    },
+    "lv1": {
+      "hp": [
+        45,
+        57
+      ],
+      "atk": [
+        10,
+        13
+      ],
+      "def": [
+        6,
+        9
+      ],
+      "agi": [
+        6,
+        8
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 20,
       "fire": 80,
       "wind": 0
     },
-    "tier": "传奇",
-    "role": "强力输出",
+    "obtainType": "任务名宠",
+    "role": "高攻战宠",
     "origin": "英雄岛转生任务",
     "lore": "当年冲上 100 级去英雄岛换红暴，是无数石器玩家最热血的记忆。"
   },
@@ -5790,6 +13228,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 19,
     "raceName": "暴龙系",
     "imgId": 100374,
+    "initnum": 28,
     "stats": {
       "vit": 23,
       "str": 35,
@@ -5797,16 +13236,60 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 21,
       "total": 104
     },
+    "growth": {
+      "total": [
+        4.72,
+        5.42
+      ],
+      "hp": [
+        8.74,
+        10.12
+      ],
+      "atk": [
+        2.05,
+        2.3
+      ],
+      "def": [
+        1.61,
+        1.86
+      ],
+      "agi": [
+        1.06,
+        1.26
+      ]
+    },
+    "lv1": {
+      "hp": [
+        47,
+        59
+      ],
+      "atk": [
+        10,
+        13
+      ],
+      "def": [
+        8,
+        11
+      ],
+      "agi": [
+        5,
+        7
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 0,
       "fire": 50,
       "wind": 50
     },
-    "tier": "传奇",
-    "role": "强力输出",
-    "origin": "五转 / 机械文明",
-    "lore": "石器时代版本之巅，骑上机暴放一记 T 字一击，站村口就是全场焦点。"
+    "obtainType": "任务名宠",
+    "role": "高攻战宠",
+    "exclusiveSkill": {
+      "name": "一击必杀改（T 字技）",
+      "desc": "机暴专属招牌技，牺牲部分防御打出极高爆发，命中时呈标志性 T 字特效。"
+    },
+    "origin": "五转 / 机械文明任务",
+    "lore": "石器时代版本之巅，带上机暴放一记 T 字一击，站村口就是全场焦点。"
   },
   {
     "id": "sa_195",
@@ -5818,6 +13301,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 19,
     "raceName": "暴龙系",
     "imgId": 100906,
+    "initnum": 27,
     "stats": {
       "vit": 27,
       "str": 40,
@@ -5825,16 +13309,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 27,
       "total": 118
     },
+    "growth": {
+      "total": [
+        5.31,
+        6
+      ],
+      "hp": [
+        10.02,
+        11.41
+      ],
+      "atk": [
+        2.33,
+        2.58
+      ],
+      "def": [
+        1.62,
+        1.86
+      ],
+      "agi": [
+        1.36,
+        1.56
+      ]
+    },
+    "lv1": {
+      "hp": [
+        52,
+        64
+      ],
+      "atk": [
+        11,
+        14
+      ],
+      "def": [
+        7,
+        10
+      ],
+      "agi": [
+        6,
+        9
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 0,
       "fire": 40,
       "wind": 60
     },
-    "tier": "稀有",
-    "role": "强力输出",
-    "origin": "",
-    "lore": ""
+    "obtainType": "商业珍宠",
+    "role": "高攻战宠"
   },
   {
     "id": "sa_196",
@@ -5846,6 +13368,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 19,
     "raceName": "暴龙系",
     "imgId": 100907,
+    "initnum": 30,
     "stats": {
       "vit": 26,
       "str": 48,
@@ -5853,16 +13376,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 29,
       "total": 124
     },
+    "growth": {
+      "total": [
+        5.68,
+        6.37
+      ],
+      "hp": [
+        10.17,
+        11.56
+      ],
+      "atk": [
+        2.71,
+        2.96
+      ],
+      "def": [
+        1.51,
+        1.76
+      ],
+      "agi": [
+        1.46,
+        1.66
+      ]
+    },
+    "lv1": {
+      "hp": [
+        59,
+        72
+      ],
+      "atk": [
+        15,
+        18
+      ],
+      "def": [
+        8,
+        11
+      ],
+      "agi": [
+        8,
+        10
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 0,
       "fire": 10,
       "wind": 90
     },
-    "tier": "稀有",
-    "role": "敏攻爆发",
-    "origin": "",
-    "lore": ""
+    "obtainType": "商业珍宠",
+    "role": "攻敏双修"
   },
   {
     "id": "sa_197",
@@ -5874,6 +13435,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 19,
     "raceName": "暴龙系",
     "imgId": 100908,
+    "initnum": 27,
     "stats": {
       "vit": 26,
       "str": 34,
@@ -5881,27 +13443,66 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 26,
       "total": 115
     },
+    "growth": {
+      "total": [
+        5.19,
+        5.88
+      ],
+      "hp": [
+        9.73,
+        11.11
+      ],
+      "atk": [
+        2.05,
+        2.3
+      ],
+      "def": [
+        1.83,
+        2.08
+      ],
+      "agi": [
+        1.31,
+        1.51
+      ]
+    },
+    "lv1": {
+      "hp": [
+        51,
+        62
+      ],
+      "atk": [
+        10,
+        13
+      ],
+      "def": [
+        9,
+        11
+      ],
+      "agi": [
+        6,
+        8
+      ]
+    },
     "elements": {
       "earth": 40,
       "water": 0,
       "fire": 0,
       "wind": 60
     },
-    "tier": "精良",
-    "role": "强力输出",
-    "origin": "",
-    "lore": ""
+    "obtainType": "任务名宠",
+    "role": "高攻战宠"
   },
   {
     "id": "sa_198",
     "order": 198,
     "gameId": 814,
     "name": "邦司凉朵",
-    "alias": "地雷龙",
+    "alias": "水暴龙",
     "version": "v30",
     "raceId": 19,
     "raceName": "暴龙系",
     "imgId": 100909,
+    "initnum": 29,
     "stats": {
       "vit": 31,
       "str": 42,
@@ -5909,16 +13510,56 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 26,
       "total": 125
     },
+    "growth": {
+      "total": [
+        5.51,
+        6.2
+      ],
+      "hp": [
+        10.96,
+        12.35
+      ],
+      "atk": [
+        2.46,
+        2.7
+      ],
+      "def": [
+        1.74,
+        1.99
+      ],
+      "agi": [
+        1.31,
+        1.51
+      ]
+    },
+    "lv1": {
+      "hp": [
+        62,
+        74
+      ],
+      "atk": [
+        13,
+        16
+      ],
+      "def": [
+        9,
+        12
+      ],
+      "agi": [
+        6,
+        9
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 100,
       "fire": 0,
       "wind": 0
     },
-    "tier": "稀有",
-    "role": "强力输出",
-    "origin": "福尔德村附近",
-    "lore": "移动的防御堡垒，血量成长惊人，稳坐一代肉盾骑宠交椅。"
+    "obtainType": "商业珍宠",
+    "role": "高攻战宠",
+    "origin": "3.0 伊甸新大陆",
+    "lore": "纯水 100 的高阶暴龙，防御与血量俱佳，是 3.0 时代极受追捧的水系重战宠。"
   },
   {
     "id": "sa_199",
@@ -5930,6 +13571,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 20,
     "raceName": "水龙系",
     "imgId": 100384,
+    "initnum": 22,
     "stats": {
       "vit": 24,
       "str": 19,
@@ -5937,16 +13579,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 18,
       "total": 85
     },
+    "growth": {
+      "total": [
+        3.94,
+        4.69
+      ],
+      "hp": [
+        8.59,
+        10.08
+      ],
+      "atk": [
+        1.35,
+        1.62
+      ],
+      "def": [
+        1.6,
+        1.86
+      ],
+      "agi": [
+        0.99,
+        1.2
+      ]
+    },
+    "lv1": {
+      "hp": [
+        33,
+        43
+      ],
+      "atk": [
+        4,
+        7
+      ],
+      "def": [
+        5,
+        8
+      ],
+      "agi": [
+        3,
+        5
+      ]
+    },
     "elements": {
       "earth": 40,
       "water": 60,
       "fire": 0,
       "wind": 0
     },
-    "tier": "常规",
-    "role": "血牛肉盾",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "均衡伙伴"
   },
   {
     "id": "sa_200",
@@ -5958,6 +13638,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 20,
     "raceName": "水龙系",
     "imgId": 100385,
+    "initnum": 21,
     "stats": {
       "vit": 26,
       "str": 21,
@@ -5965,16 +13646,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 22,
       "total": 90
     },
+    "growth": {
+      "total": [
+        4.14,
+        4.89
+      ],
+      "hp": [
+        9.18,
+        10.67
+      ],
+      "atk": [
+        1.47,
+        1.73
+      ],
+      "def": [
+        1.47,
+        1.73
+      ],
+      "agi": [
+        1.2,
+        1.42
+      ]
+    },
+    "lv1": {
+      "hp": [
+        34,
+        43
+      ],
+      "atk": [
+        5,
+        7
+      ],
+      "def": [
+        5,
+        7
+      ],
+      "agi": [
+        4,
+        6
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 70,
       "fire": 30,
       "wind": 0
     },
-    "tier": "常规",
-    "role": "均衡发展",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "均衡伙伴"
   },
   {
     "id": "sa_201",
@@ -5986,6 +13705,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 20,
     "raceName": "水龙系",
     "imgId": 100386,
+    "initnum": 19,
     "stats": {
       "vit": 24,
       "str": 20,
@@ -5993,16 +13713,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 20,
       "total": 86
     },
+    "growth": {
+      "total": [
+        4,
+        4.75
+      ],
+      "hp": [
+        8.64,
+        10.14
+      ],
+      "atk": [
+        1.4,
+        1.67
+      ],
+      "def": [
+        1.5,
+        1.77
+      ],
+      "agi": [
+        1.1,
+        1.31
+      ]
+    },
+    "lv1": {
+      "hp": [
+        29,
+        37
+      ],
+      "atk": [
+        4,
+        6
+      ],
+      "def": [
+        4,
+        6
+      ],
+      "agi": [
+        3,
+        5
+      ]
+    },
     "elements": {
       "earth": 70,
       "water": 30,
       "fire": 0,
       "wind": 0
     },
-    "tier": "常规",
-    "role": "均衡发展",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "均衡伙伴"
   },
   {
     "id": "sa_202",
@@ -6014,6 +13772,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 20,
     "raceName": "水龙系",
     "imgId": 100387,
+    "initnum": 24,
     "stats": {
       "vit": 21,
       "str": 24,
@@ -6021,16 +13780,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 23,
       "total": 87
     },
+    "growth": {
+      "total": [
+        4.2,
+        4.95
+      ],
+      "hp": [
+        8.21,
+        9.71
+      ],
+      "atk": [
+        1.59,
+        1.86
+      ],
+      "def": [
+        1.35,
+        1.62
+      ],
+      "agi": [
+        1.26,
+        1.47
+      ]
+    },
+    "lv1": {
+      "hp": [
+        35,
+        45
+      ],
+      "atk": [
+        6,
+        8
+      ],
+      "def": [
+        5,
+        7
+      ],
+      "agi": [
+        5,
+        7
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 0,
       "fire": 90,
       "wind": 10
     },
-    "tier": "常规",
-    "role": "强力输出",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "均衡伙伴"
   },
   {
     "id": "sa_203",
@@ -6042,6 +13839,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 20,
     "raceName": "水龙系",
     "imgId": 100916,
+    "initnum": 23,
     "stats": {
       "vit": 26,
       "str": 22,
@@ -6049,16 +13847,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 26,
       "total": 101
     },
+    "growth": {
+      "total": [
+        4.43,
+        5.12
+      ],
+      "hp": [
+        9.03,
+        10.42
+      ],
+      "atk": [
+        1.45,
+        1.69
+      ],
+      "def": [
+        1.67,
+        1.92
+      ],
+      "agi": [
+        1.31,
+        1.51
+      ]
+    },
+    "lv1": {
+      "hp": [
+        40,
+        50
+      ],
+      "atk": [
+        6,
+        8
+      ],
+      "def": [
+        7,
+        9
+      ],
+      "agi": [
+        5,
+        7
+      ]
+    },
     "elements": {
       "earth": 50,
       "water": 0,
       "fire": 0,
       "wind": 50
     },
-    "tier": "精良",
-    "role": "血牛肉盾",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "血防肉盾"
   },
   {
     "id": "sa_204",
@@ -6070,6 +13906,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 20,
     "raceName": "水龙系",
     "imgId": 100917,
+    "initnum": 25,
     "stats": {
       "vit": 30,
       "str": 28,
@@ -6077,16 +13914,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 24,
       "total": 106
     },
+    "growth": {
+      "total": [
+        4.52,
+        5.21
+      ],
+      "hp": [
+        9.88,
+        11.26
+      ],
+      "atk": [
+        1.74,
+        1.99
+      ],
+      "def": [
+        1.57,
+        1.81
+      ],
+      "agi": [
+        1.21,
+        1.41
+      ]
+    },
+    "lv1": {
+      "hp": [
+        48,
+        58
+      ],
+      "atk": [
+        8,
+        10
+      ],
+      "def": [
+        7,
+        9
+      ],
+      "agi": [
+        5,
+        7
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 50,
       "fire": 50,
       "wind": 0
     },
-    "tier": "精良",
-    "role": "均衡发展",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "均衡伙伴"
   },
   {
     "id": "sa_205",
@@ -6098,6 +13973,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 20,
     "raceName": "水龙系",
     "imgId": 100918,
+    "initnum": 24,
     "stats": {
       "vit": 25,
       "str": 25,
@@ -6105,16 +13981,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 28,
       "total": 101
     },
+    "growth": {
+      "total": [
+        4.47,
+        5.17
+      ],
+      "hp": [
+        8.89,
+        10.27
+      ],
+      "atk": [
+        1.58,
+        1.82
+      ],
+      "def": [
+        1.49,
+        1.73
+      ],
+      "agi": [
+        1.41,
+        1.61
+      ]
+    },
+    "lv1": {
+      "hp": [
+        41,
+        51
+      ],
+      "atk": [
+        6,
+        9
+      ],
+      "def": [
+        6,
+        8
+      ],
+      "agi": [
+        6,
+        8
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 0,
       "fire": 30,
       "wind": 70
     },
-    "tier": "精良",
-    "role": "高速先手",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "均衡伙伴"
   },
   {
     "id": "sa_206",
@@ -6126,6 +14040,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 20,
     "raceName": "水龙系",
     "imgId": 100919,
+    "initnum": 23,
     "stats": {
       "vit": 30,
       "str": 22,
@@ -6133,27 +14048,66 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 23,
       "total": 102
     },
+    "growth": {
+      "total": [
+        4.3,
+        5
+      ],
+      "hp": [
+        9.68,
+        11.06
+      ],
+      "atk": [
+        1.46,
+        1.71
+      ],
+      "def": [
+        1.68,
+        1.93
+      ],
+      "agi": [
+        1.16,
+        1.36
+      ]
+    },
+    "lv1": {
+      "hp": [
+        43,
+        53
+      ],
+      "atk": [
+        6,
+        8
+      ],
+      "def": [
+        7,
+        9
+      ],
+      "agi": [
+        4,
+        6
+      ]
+    },
     "elements": {
       "earth": 50,
       "water": 50,
       "fire": 0,
       "wind": 0
     },
-    "tier": "精良",
-    "role": "均衡发展",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "血防肉盾"
   },
   {
     "id": "sa_207",
     "order": 207,
     "gameId": 141,
     "name": "格尔顿",
-    "alias": "红猩猩",
+    "alias": "绿猩猩",
     "version": "v25",
     "raceId": 21,
     "raceName": "猩猩系",
     "imgId": 100307,
+    "initnum": 28,
     "stats": {
       "vit": 28,
       "str": 28,
@@ -6161,16 +14115,56 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 18,
       "total": 100
     },
+    "growth": {
+      "total": [
+        4.28,
+        4.98
+      ],
+      "hp": [
+        9.28,
+        10.67
+      ],
+      "atk": [
+        1.73,
+        1.98
+      ],
+      "def": [
+        1.64,
+        1.89
+      ],
+      "agi": [
+        0.92,
+        1.11
+      ]
+    },
+    "lv1": {
+      "hp": [
+        50,
+        62
+      ],
+      "atk": [
+        8,
+        11
+      ],
+      "def": [
+        8,
+        11
+      ],
+      "agi": [
+        4,
+        7
+      ]
+    },
     "elements": {
       "earth": 100,
       "water": 0,
       "fire": 0,
       "wind": 0
     },
-    "tier": "精良",
-    "role": "强力输出",
+    "obtainType": "野外捕捉",
+    "role": "血防肉盾",
     "origin": "南岛山谷",
-    "lore": "高攻暴力的猩猩兄弟，出手干脆利落，拳拳到肉。"
+    "lore": "纯地属性的猩猩兄弟，出手干脆利落，拳拳到肉。"
   },
   {
     "id": "sa_208",
@@ -6182,6 +14176,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 21,
     "raceName": "猩猩系",
     "imgId": 100308,
+    "initnum": 23,
     "stats": {
       "vit": 28,
       "str": 27,
@@ -6189,16 +14184,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 19,
       "total": 97
     },
+    "growth": {
+      "total": [
+        4.29,
+        5.01
+      ],
+      "hp": [
+        9.5,
+        10.94
+      ],
+      "atk": [
+        1.73,
+        1.99
+      ],
+      "def": [
+        1.55,
+        1.81
+      ],
+      "agi": [
+        1,
+        1.21
+      ]
+    },
+    "lv1": {
+      "hp": [
+        40,
+        50
+      ],
+      "atk": [
+        7,
+        9
+      ],
+      "def": [
+        6,
+        8
+      ],
+      "agi": [
+        3,
+        5
+      ]
+    },
     "elements": {
       "earth": 80,
       "water": 20,
       "fire": 0,
       "wind": 0
     },
-    "tier": "常规",
-    "role": "均衡发展",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "均衡伙伴"
   },
   {
     "id": "sa_209",
@@ -6210,6 +14243,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 21,
     "raceName": "猩猩系",
     "imgId": 100309,
+    "initnum": 27,
     "stats": {
       "vit": 28,
       "str": 29,
@@ -6217,27 +14251,66 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 20,
       "total": 98
     },
+    "growth": {
+      "total": [
+        4.34,
+        5.07
+      ],
+      "hp": [
+        9.55,
+        11
+      ],
+      "atk": [
+        1.83,
+        2.09
+      ],
+      "def": [
+        1.46,
+        1.72
+      ],
+      "agi": [
+        1.06,
+        1.26
+      ]
+    },
+    "lv1": {
+      "hp": [
+        48,
+        59
+      ],
+      "atk": [
+        8,
+        11
+      ],
+      "def": [
+        6,
+        9
+      ],
+      "agi": [
+        4,
+        7
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 30,
       "fire": 70,
       "wind": 0
     },
-    "tier": "常规",
-    "role": "强力输出",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "均衡伙伴"
   },
   {
     "id": "sa_210",
     "order": 210,
     "gameId": 144,
     "name": "格尔格",
-    "alias": "黄猩猩",
+    "alias": "红猩猩",
     "version": "v25",
     "raceId": 21,
     "raceName": "猩猩系",
     "imgId": 100310,
+    "initnum": 27,
     "stats": {
       "vit": 25,
       "str": 30,
@@ -6245,16 +14318,56 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 21,
       "total": 96
     },
+    "growth": {
+      "total": [
+        4.37,
+        5.09
+      ],
+      "hp": [
+        8.99,
+        10.43
+      ],
+      "atk": [
+        1.86,
+        2.12
+      ],
+      "def": [
+        1.4,
+        1.66
+      ],
+      "agi": [
+        1.11,
+        1.31
+      ]
+    },
+    "lv1": {
+      "hp": [
+        45,
+        56
+      ],
+      "atk": [
+        8,
+        11
+      ],
+      "def": [
+        6,
+        9
+      ],
+      "agi": [
+        5,
+        7
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 0,
       "fire": 90,
       "wind": 10
     },
-    "tier": "常规",
-    "role": "强力输出",
+    "obtainType": "野外捕捉",
+    "role": "均衡伙伴",
     "origin": "深林地带",
-    "lore": "充满活力的草原战士，攻敏均衡。"
+    "lore": "火风配比的草原战士，攻击与敏捷都十分亮眼。"
   },
   {
     "id": "sa_211",
@@ -6266,6 +14379,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 21,
     "raceName": "猩猩系",
     "imgId": 100860,
+    "initnum": 25,
     "stats": {
       "vit": 31,
       "str": 30,
@@ -6273,16 +14387,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 21,
       "total": 110
     },
+    "growth": {
+      "total": [
+        4.7,
+        5.39
+      ],
+      "hp": [
+        10.22,
+        11.61
+      ],
+      "atk": [
+        1.86,
+        2.11
+      ],
+      "def": [
+        1.77,
+        2.02
+      ],
+      "agi": [
+        1.06,
+        1.26
+      ]
+    },
+    "lv1": {
+      "hp": [
+        49,
+        60
+      ],
+      "atk": [
+        8,
+        11
+      ],
+      "def": [
+        8,
+        10
+      ],
+      "agi": [
+        4,
+        7
+      ]
+    },
     "elements": {
       "earth": 70,
       "water": 30,
       "fire": 0,
       "wind": 0
     },
-    "tier": "精良",
-    "role": "均衡发展",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "血防肉盾"
   },
   {
     "id": "sa_212",
@@ -6294,6 +14446,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 21,
     "raceName": "猩猩系",
     "imgId": 100861,
+    "initnum": 27,
     "stats": {
       "vit": 26,
       "str": 42,
@@ -6301,16 +14454,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 21,
       "total": 117
     },
+    "growth": {
+      "total": [
+        5.3,
+        5.99
+      ],
+      "hp": [
+        9.83,
+        11.21
+      ],
+      "atk": [
+        2.43,
+        2.68
+      ],
+      "def": [
+        1.81,
+        2.05
+      ],
+      "agi": [
+        1.06,
+        1.26
+      ]
+    },
+    "lv1": {
+      "hp": [
+        51,
+        63
+      ],
+      "atk": [
+        12,
+        15
+      ],
+      "def": [
+        9,
+        11
+      ],
+      "agi": [
+        5,
+        7
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 80,
       "fire": 20,
       "wind": 0
     },
-    "tier": "精良",
-    "role": "强力输出",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "高攻战宠"
   },
   {
     "id": "sa_213",
@@ -6322,6 +14513,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 21,
     "raceName": "猩猩系",
     "imgId": 100862,
+    "initnum": 25,
     "stats": {
       "vit": 32,
       "str": 30,
@@ -6329,16 +14521,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 21,
       "total": 110
     },
+    "growth": {
+      "total": [
+        4.65,
+        5.34
+      ],
+      "hp": [
+        10.37,
+        11.76
+      ],
+      "atk": [
+        1.86,
+        2.11
+      ],
+      "def": [
+        1.73,
+        1.97
+      ],
+      "agi": [
+        1.06,
+        1.26
+      ]
+    },
+    "lv1": {
+      "hp": [
+        50,
+        61
+      ],
+      "atk": [
+        8,
+        11
+      ],
+      "def": [
+        7,
+        10
+      ],
+      "agi": [
+        4,
+        7
+      ]
+    },
     "elements": {
       "earth": 100,
       "water": 0,
       "fire": 0,
       "wind": 0
     },
-    "tier": "精良",
-    "role": "血牛肉盾",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "血防肉盾"
   },
   {
     "id": "sa_214",
@@ -6350,6 +14580,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 21,
     "raceName": "猩猩系",
     "imgId": 100863,
+    "initnum": 28,
     "stats": {
       "vit": 26,
       "str": 46,
@@ -6357,16 +14588,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 29,
       "total": 125
     },
+    "growth": {
+      "total": [
+        5.73,
+        6.43
+      ],
+      "hp": [
+        10.22,
+        11.61
+      ],
+      "atk": [
+        2.63,
+        2.87
+      ],
+      "def": [
+        1.65,
+        1.89
+      ],
+      "agi": [
+        1.46,
+        1.66
+      ]
+    },
+    "lv1": {
+      "hp": [
+        55,
+        67
+      ],
+      "atk": [
+        13,
+        16
+      ],
+      "def": [
+        8,
+        11
+      ],
+      "agi": [
+        7,
+        10
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 0,
       "fire": 20,
       "wind": 80
     },
-    "tier": "稀有",
-    "role": "敏攻爆发",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "攻敏双修"
   },
   {
     "id": "sa_215",
@@ -6378,6 +14647,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 22,
     "raceName": "茄子系",
     "imgId": 100323,
+    "initnum": 18,
     "stats": {
       "vit": 20,
       "str": 21,
@@ -6385,16 +14655,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 24,
       "total": 86
     },
+    "growth": {
+      "total": [
+        4.19,
+        4.94
+      ],
+      "hp": [
+        8,
+        9.5
+      ],
+      "atk": [
+        1.44,
+        1.71
+      ],
+      "def": [
+        1.44,
+        1.71
+      ],
+      "agi": [
+        1.31,
+        1.52
+      ]
+    },
+    "lv1": {
+      "hp": [
+        25,
+        33
+      ],
+      "atk": [
+        4,
+        6
+      ],
+      "def": [
+        4,
+        6
+      ],
+      "agi": [
+        3,
+        5
+      ]
+    },
     "elements": {
       "earth": 30,
       "water": 70,
       "fire": 0,
       "wind": 0
     },
-    "tier": "常规",
-    "role": "高速先手",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "均衡伙伴"
   },
   {
     "id": "sa_216",
@@ -6406,6 +14714,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 22,
     "raceName": "茄子系",
     "imgId": 100324,
+    "initnum": 20,
     "stats": {
       "vit": 17,
       "str": 26,
@@ -6413,14 +14722,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 27,
       "total": 89
     },
+    "growth": {
+      "total": [
+        4.51,
+        5.26
+      ],
+      "hp": [
+        7.68,
+        9.18
+      ],
+      "atk": [
+        1.69,
+        1.96
+      ],
+      "def": [
+        1.35,
+        1.62
+      ],
+      "agi": [
+        1.47,
+        1.69
+      ]
+    },
+    "lv1": {
+      "hp": [
+        27,
+        35
+      ],
+      "atk": [
+        5,
+        7
+      ],
+      "def": [
+        4,
+        6
+      ],
+      "agi": [
+        5,
+        6
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 0,
       "fire": 40,
       "wind": 60
     },
-    "tier": "常规",
-    "role": "高速先手",
+    "obtainType": "野外捕捉",
+    "role": "均衡伙伴",
     "origin": "经典趣味宠",
     "lore": "圆润俏皮的小家伙，充满早期石器时代的轻松幽默感。"
   },
@@ -6434,6 +14783,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 22,
     "raceName": "茄子系",
     "imgId": 100325,
+    "initnum": 17,
     "stats": {
       "vit": 16,
       "str": 23,
@@ -6441,16 +14791,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 28,
       "total": 87
     },
+    "growth": {
+      "total": [
+        4.44,
+        5.19
+      ],
+      "hp": [
+        7.41,
+        8.91
+      ],
+      "atk": [
+        1.53,
+        1.8
+      ],
+      "def": [
+        1.39,
+        1.65
+      ],
+      "agi": [
+        1.52,
+        1.74
+      ]
+    },
+    "lv1": {
+      "hp": [
+        22,
+        29
+      ],
+      "atk": [
+        4,
+        6
+      ],
+      "def": [
+        3,
+        5
+      ],
+      "agi": [
+        4,
+        5
+      ]
+    },
     "elements": {
       "earth": 20,
       "water": 0,
       "fire": 0,
       "wind": 80
     },
-    "tier": "常规",
-    "role": "高速先手",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "均衡伙伴"
   },
   {
     "id": "sa_218",
@@ -6462,6 +14850,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 22,
     "raceName": "茄子系",
     "imgId": 100326,
+    "initnum": 17,
     "stats": {
       "vit": 15,
       "str": 23,
@@ -6469,16 +14858,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 26,
       "total": 87
     },
+    "growth": {
+      "total": [
+        4.49,
+        5.24
+      ],
+      "hp": [
+        7.25,
+        8.75
+      ],
+      "atk": [
+        1.54,
+        1.8
+      ],
+      "def": [
+        1.54,
+        1.8
+      ],
+      "agi": [
+        1.42,
+        1.63
+      ]
+    },
+    "lv1": {
+      "hp": [
+        21,
+        29
+      ],
+      "atk": [
+        4,
+        6
+      ],
+      "def": [
+        4,
+        6
+      ],
+      "agi": [
+        4,
+        5
+      ]
+    },
     "elements": {
       "earth": 70,
       "water": 0,
       "fire": 0,
       "wind": 30
     },
-    "tier": "常规",
-    "role": "高速先手",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "均衡伙伴"
   },
   {
     "id": "sa_219",
@@ -6490,6 +14917,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 22,
     "raceName": "茄子系",
     "imgId": 100867,
+    "initnum": 19,
     "stats": {
       "vit": 19,
       "str": 30,
@@ -6497,16 +14925,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 31,
       "total": 102
     },
+    "growth": {
+      "total": [
+        4.79,
+        5.49
+      ],
+      "hp": [
+        8.04,
+        9.43
+      ],
+      "atk": [
+        1.8,
+        2.04
+      ],
+      "def": [
+        1.44,
+        1.69
+      ],
+      "agi": [
+        1.56,
+        1.76
+      ]
+    },
+    "lv1": {
+      "hp": [
+        29,
+        37
+      ],
+      "atk": [
+        6,
+        8
+      ],
+      "def": [
+        4,
+        6
+      ],
+      "agi": [
+        5,
+        7
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 0,
       "fire": 60,
       "wind": 40
     },
-    "tier": "精良",
-    "role": "高速先手",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "均衡伙伴"
   },
   {
     "id": "sa_220",
@@ -6518,6 +14984,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 22,
     "raceName": "茄子系",
     "imgId": 100868,
+    "initnum": 20,
     "stats": {
       "vit": 26,
       "str": 26,
@@ -6525,16 +14992,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 27,
       "total": 103
     },
+    "growth": {
+      "total": [
+        4.54,
+        5.23
+      ],
+      "hp": [
+        9.13,
+        10.52
+      ],
+      "atk": [
+        1.63,
+        1.88
+      ],
+      "def": [
+        1.54,
+        1.79
+      ],
+      "agi": [
+        1.36,
+        1.56
+      ]
+    },
+    "lv1": {
+      "hp": [
+        35,
+        44
+      ],
+      "atk": [
+        5,
+        7
+      ],
+      "def": [
+        5,
+        7
+      ],
+      "agi": [
+        5,
+        6
+      ]
+    },
     "elements": {
       "earth": 50,
       "water": 50,
       "fire": 0,
       "wind": 0
     },
-    "tier": "精良",
-    "role": "高速先手",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "均衡伙伴"
   },
   {
     "id": "sa_221",
@@ -6546,6 +15051,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 22,
     "raceName": "茄子系",
     "imgId": 100869,
+    "initnum": 19,
     "stats": {
       "vit": 20,
       "str": 32,
@@ -6553,16 +15059,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 28,
       "total": 102
     },
+    "growth": {
+      "total": [
+        4.75,
+        5.44
+      ],
+      "hp": [
+        8.19,
+        9.58
+      ],
+      "atk": [
+        1.89,
+        2.14
+      ],
+      "def": [
+        1.45,
+        1.69
+      ],
+      "agi": [
+        1.41,
+        1.61
+      ]
+    },
+    "lv1": {
+      "hp": [
+        30,
+        38
+      ],
+      "atk": [
+        6,
+        8
+      ],
+      "def": [
+        4,
+        6
+      ],
+      "agi": [
+        4,
+        6
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 0,
       "fire": 100,
       "wind": 0
     },
-    "tier": "精良",
-    "role": "敏攻爆发",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "均衡伙伴"
   },
   {
     "id": "sa_222",
@@ -6574,6 +15118,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 22,
     "raceName": "茄子系",
     "imgId": 100870,
+    "initnum": 19,
     "stats": {
       "vit": 21,
       "str": 26,
@@ -6581,16 +15126,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 27,
       "total": 101
     },
+    "growth": {
+      "total": [
+        4.65,
+        5.34
+      ],
+      "hp": [
+        8.29,
+        9.68
+      ],
+      "atk": [
+        1.62,
+        1.87
+      ],
+      "def": [
+        1.67,
+        1.91
+      ],
+      "agi": [
+        1.36,
+        1.56
+      ]
+    },
+    "lv1": {
+      "hp": [
+        30,
+        38
+      ],
+      "atk": [
+        5,
+        7
+      ],
+      "def": [
+        5,
+        7
+      ],
+      "agi": [
+        4,
+        6
+      ]
+    },
     "elements": {
       "earth": 90,
       "water": 10,
       "fire": 0,
       "wind": 0
     },
-    "tier": "精良",
-    "role": "高速先手",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "血防肉盾"
   },
   {
     "id": "sa_223",
@@ -6602,6 +15185,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 23,
     "raceName": "老虎系",
     "imgId": 100327,
+    "initnum": 24,
     "stats": {
       "vit": 23,
       "str": 28,
@@ -6609,14 +15193,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 25,
       "total": 92
     },
+    "growth": {
+      "total": [
+        4.4,
+        5.15
+      ],
+      "hp": [
+        8.8,
+        10.3
+      ],
+      "atk": [
+        1.81,
+        2.07
+      ],
+      "def": [
+        1.23,
+        1.5
+      ],
+      "agi": [
+        1.36,
+        1.58
+      ]
+    },
+    "lv1": {
+      "hp": [
+        37,
+        48
+      ],
+      "atk": [
+        7,
+        9
+      ],
+      "def": [
+        4,
+        7
+      ],
+      "agi": [
+        5,
+        7
+      ]
+    },
     "elements": {
       "earth": 60,
       "water": 40,
       "fire": 0,
       "wind": 0
     },
-    "tier": "常规",
-    "role": "强力输出",
+    "obtainType": "野外捕捉",
+    "role": "均衡伙伴",
     "origin": "北岛 / 萨姆吉尔",
     "lore": "人人必骑的经典国民坐骑，骑上绿虎跑图的速度至今难忘。"
   },
@@ -6630,6 +15254,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 23,
     "raceName": "老虎系",
     "imgId": 100328,
+    "initnum": 23,
     "stats": {
       "vit": 21,
       "str": 30,
@@ -6637,14 +15262,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 28,
       "total": 92
     },
+    "growth": {
+      "total": [
+        4.5,
+        5.25
+      ],
+      "hp": [
+        8.48,
+        9.98
+      ],
+      "atk": [
+        1.9,
+        2.16
+      ],
+      "def": [
+        1.08,
+        1.34
+      ],
+      "agi": [
+        1.52,
+        1.74
+      ]
+    },
+    "lv1": {
+      "hp": [
+        34,
+        44
+      ],
+      "atk": [
+        7,
+        9
+      ],
+      "def": [
+        3,
+        6
+      ],
+      "agi": [
+        5,
+        8
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 0,
       "fire": 30,
       "wind": 70
     },
-    "tier": "常规",
-    "role": "敏攻爆发",
+    "obtainType": "野外捕捉",
+    "role": "均衡伙伴",
     "origin": "卡坦村外",
     "lore": "疾风般的高敏剑齿虎，是弓手和敏攻人早期最信赖的搭档。"
   },
@@ -6658,6 +15323,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 23,
     "raceName": "老虎系",
     "imgId": 100329,
+    "initnum": 21,
     "stats": {
       "vit": 20,
       "str": 30,
@@ -6665,14 +15331,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 28,
       "total": 91
     },
+    "growth": {
+      "total": [
+        4.49,
+        5.23
+      ],
+      "hp": [
+        8.27,
+        9.76
+      ],
+      "atk": [
+        1.89,
+        2.16
+      ],
+      "def": [
+        1.07,
+        1.34
+      ],
+      "agi": [
+        1.52,
+        1.74
+      ]
+    },
+    "lv1": {
+      "hp": [
+        30,
+        39
+      ],
+      "atk": [
+        6,
+        8
+      ],
+      "def": [
+        3,
+        5
+      ],
+      "agi": [
+        5,
+        7
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 0,
       "fire": 80,
       "wind": 20
     },
-    "tier": "常规",
-    "role": "敏攻爆发",
+    "obtainType": "野外捕捉",
+    "role": "均衡伙伴",
     "origin": "卡鲁它那 / 骑宠",
     "lore": "火红烈焰般的凶猛战虎，颜值与爆发同样出众。"
   },
@@ -6686,6 +15392,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 23,
     "raceName": "老虎系",
     "imgId": 100330,
+    "initnum": 25,
     "stats": {
       "vit": 19,
       "str": 29,
@@ -6693,15 +15400,55 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 29,
       "total": 95
     },
+    "growth": {
+      "total": [
+        4.59,
+        5.31
+      ],
+      "hp": [
+        8.01,
+        9.45
+      ],
+      "atk": [
+        1.79,
+        2.05
+      ],
+      "def": [
+        1.28,
+        1.54
+      ],
+      "agi": [
+        1.52,
+        1.73
+      ]
+    },
+    "lv1": {
+      "hp": [
+        37,
+        47
+      ],
+      "atk": [
+        7,
+        10
+      ],
+      "def": [
+        5,
+        7
+      ],
+      "agi": [
+        6,
+        9
+      ]
+    },
     "elements": {
       "earth": 30,
       "water": 0,
       "fire": 0,
       "wind": 70
     },
-    "tier": "常规",
-    "role": "敏攻爆发",
-    "origin": "经典任务骑宠",
+    "obtainType": "任务名宠",
+    "role": "均衡伙伴",
+    "origin": "经典金虎任务",
     "lore": "高贵金色皮毛配上顶尖敏捷，曾是无数玩家梦寐以求的拉风坐骑。"
   },
   {
@@ -6714,6 +15461,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 23,
     "raceName": "老虎系",
     "imgId": 100871,
+    "initnum": 25,
     "stats": {
       "vit": 26,
       "str": 37,
@@ -6721,14 +15469,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 32,
       "total": 114
     },
+    "growth": {
+      "total": [
+        5.14,
+        5.83
+      ],
+      "hp": [
+        9.68,
+        11.06
+      ],
+      "atk": [
+        2.16,
+        2.41
+      ],
+      "def": [
+        1.36,
+        1.61
+      ],
+      "agi": [
+        1.61,
+        1.81
+      ]
+    },
+    "lv1": {
+      "hp": [
+        47,
+        57
+      ],
+      "atk": [
+        10,
+        12
+      ],
+      "def": [
+        6,
+        8
+      ],
+      "agi": [
+        7,
+        9
+      ]
+    },
     "elements": {
       "earth": 30,
       "water": 70,
       "fire": 0,
       "wind": 0
     },
-    "tier": "精良",
-    "role": "敏攻爆发",
+    "obtainType": "任务名宠",
+    "role": "攻敏双修",
     "origin": "3.0 伊甸新大陆",
     "lore": "清冷优雅的冰蓝虎王，在伊甸版本里深受骑宠玩家喜爱。"
   },
@@ -6742,6 +15530,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 23,
     "raceName": "老虎系",
     "imgId": 100873,
+    "initnum": 25,
     "stats": {
       "vit": 27,
       "str": 36,
@@ -6749,16 +15538,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 26,
       "total": 105
     },
+    "growth": {
+      "total": [
+        4.6,
+        5.29
+      ],
+      "hp": [
+        9.38,
+        10.77
+      ],
+      "atk": [
+        2.09,
+        2.34
+      ],
+      "def": [
+        1.2,
+        1.45
+      ],
+      "agi": [
+        1.31,
+        1.51
+      ]
+    },
+    "lv1": {
+      "hp": [
+        45,
+        56
+      ],
+      "atk": [
+        9,
+        12
+      ],
+      "def": [
+        5,
+        7
+      ],
+      "agi": [
+        6,
+        8
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 50,
       "fire": 50,
       "wind": 0
     },
-    "tier": "精良",
-    "role": "强力输出",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "高攻战宠"
   },
   {
     "id": "sa_229",
@@ -6770,6 +15597,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 23,
     "raceName": "老虎系",
     "imgId": 100874,
+    "initnum": 24,
     "stats": {
       "vit": 25,
       "str": 35,
@@ -6777,16 +15605,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 31,
       "total": 107
     },
+    "growth": {
+      "total": [
+        4.8,
+        5.49
+      ],
+      "hp": [
+        9.18,
+        10.57
+      ],
+      "atk": [
+        2.04,
+        2.29
+      ],
+      "def": [
+        1.2,
+        1.44
+      ],
+      "agi": [
+        1.56,
+        1.76
+      ]
+    },
+    "lv1": {
+      "hp": [
+        42,
+        53
+      ],
+      "atk": [
+        9,
+        11
+      ],
+      "def": [
+        5,
+        7
+      ],
+      "agi": [
+        6,
+        9
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 0,
       "fire": 50,
       "wind": 50
     },
-    "tier": "精良",
-    "role": "敏攻爆发",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "高攻战宠"
   },
   {
     "id": "sa_230",
@@ -6798,6 +15664,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 24,
     "raceName": "长毛象系",
     "imgId": 100355,
+    "initnum": 27,
     "stats": {
       "vit": 50,
       "str": 25,
@@ -6805,14 +15672,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 8,
       "total": 98
     },
+    "growth": {
+      "total": [
+        3.32,
+        4.05
+      ],
+      "hp": [
+        12.95,
+        14.39
+      ],
+      "atk": [
+        1.68,
+        1.93
+      ],
+      "def": [
+        1.21,
+        1.47
+      ],
+      "agi": [
+        0.44,
+        0.64
+      ]
+    },
+    "lv1": {
+      "hp": [
+        65,
+        77
+      ],
+      "atk": [
+        7,
+        10
+      ],
+      "def": [
+        5,
+        8
+      ],
+      "agi": [
+        1,
+        4
+      ]
+    },
     "elements": {
       "earth": 90,
       "water": 10,
       "fire": 0,
       "wind": 0
     },
-    "tier": "常规",
-    "role": "均衡发展",
+    "obtainType": "野外捕捉",
+    "role": "血防肉盾",
     "origin": "长毛象快递",
     "lore": "憨态可掬的长毛象，也是当年帮你运送道具的贴心快递员。"
   },
@@ -6826,6 +15733,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 24,
     "raceName": "长毛象系",
     "imgId": 100356,
+    "initnum": 24,
     "stats": {
       "vit": 48,
       "str": 27,
@@ -6833,16 +15741,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 10,
       "total": 97
     },
+    "growth": {
+      "total": [
+        3.36,
+        4.08
+      ],
+      "hp": [
+        12.59,
+        14.03
+      ],
+      "atk": [
+        1.76,
+        2.01
+      ],
+      "def": [
+        1.06,
+        1.32
+      ],
+      "agi": [
+        0.54,
+        0.75
+      ]
+    },
+    "lv1": {
+      "hp": [
+        56,
+        67
+      ],
+      "atk": [
+        7,
+        9
+      ],
+      "def": [
+        4,
+        6
+      ],
+      "agi": [
+        1,
+        4
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 20,
       "fire": 80,
       "wind": 0
     },
-    "tier": "常规",
-    "role": "均衡发展",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "血防肉盾"
   },
   {
     "id": "sa_232",
@@ -6854,6 +15800,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 24,
     "raceName": "长毛象系",
     "imgId": 100357,
+    "initnum": 26,
     "stats": {
       "vit": 51,
       "str": 25,
@@ -6861,14 +15808,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 10,
       "total": 98
     },
+    "growth": {
+      "total": [
+        3.28,
+        4
+      ],
+      "hp": [
+        13.11,
+        14.55
+      ],
+      "atk": [
+        1.67,
+        1.93
+      ],
+      "def": [
+        1.07,
+        1.32
+      ],
+      "agi": [
+        0.54,
+        0.75
+      ]
+    },
+    "lv1": {
+      "hp": [
+        64,
+        75
+      ],
+      "atk": [
+        7,
+        10
+      ],
+      "def": [
+        4,
+        7
+      ],
+      "agi": [
+        2,
+        4
+      ]
+    },
     "elements": {
       "earth": 70,
       "water": 30,
       "fire": 0,
       "wind": 0
     },
-    "tier": "常规",
-    "role": "均衡发展",
+    "obtainType": "野外捕捉",
+    "role": "血防肉盾",
     "origin": "南岛海岸",
     "lore": "皮厚血多的蓝色巨象，站在前排稳如泰山。"
   },
@@ -6882,6 +15869,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 24,
     "raceName": "长毛象系",
     "imgId": 100358,
+    "initnum": 25,
     "stats": {
       "vit": 51,
       "str": 26,
@@ -6889,14 +15877,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 11,
       "total": 100
     },
+    "growth": {
+      "total": [
+        3.26,
+        3.95
+      ],
+      "hp": [
+        12.7,
+        14.08
+      ],
+      "atk": [
+        1.66,
+        1.9
+      ],
+      "def": [
+        1.03,
+        1.28
+      ],
+      "agi": [
+        0.57,
+        0.77
+      ]
+    },
+    "lv1": {
+      "hp": [
+        62,
+        73
+      ],
+      "atk": [
+        7,
+        10
+      ],
+      "def": [
+        4,
+        6
+      ],
+      "agi": [
+        2,
+        4
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 50,
       "fire": 50,
       "wind": 0
     },
-    "tier": "精良",
-    "role": "均衡发展",
+    "obtainType": "任务名宠",
+    "role": "血防肉盾",
     "origin": "高阶练级区",
     "lore": "气势恢宏的红色长毛象，压迫感十足。"
   },
@@ -6910,6 +15938,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 24,
     "raceName": "长毛象系",
     "imgId": 100894,
+    "initnum": 27,
     "stats": {
       "vit": 52,
       "str": 27,
@@ -6917,16 +15946,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 14,
       "total": 112
     },
+    "growth": {
+      "total": [
+        3.87,
+        4.56
+      ],
+      "hp": [
+        13.44,
+        14.83
+      ],
+      "atk": [
+        1.75,
+        2
+      ],
+      "def": [
+        1.4,
+        1.64
+      ],
+      "agi": [
+        0.72,
+        0.92
+      ]
+    },
+    "lv1": {
+      "hp": [
+        71,
+        82
+      ],
+      "atk": [
+        8,
+        11
+      ],
+      "def": [
+        6,
+        9
+      ],
+      "agi": [
+        3,
+        5
+      ]
+    },
     "elements": {
       "earth": 80,
       "water": 0,
       "fire": 0,
       "wind": 20
     },
-    "tier": "精良",
-    "role": "均衡发展",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "血防肉盾"
   },
   {
     "id": "sa_235",
@@ -6938,6 +16005,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 24,
     "raceName": "长毛象系",
     "imgId": 100895,
+    "initnum": 28,
     "stats": {
       "vit": 56,
       "str": 28,
@@ -6945,16 +16013,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 13,
       "total": 114
     },
+    "growth": {
+      "total": [
+        3.8,
+        4.49
+      ],
+      "hp": [
+        14.13,
+        15.52
+      ],
+      "atk": [
+        1.81,
+        2.06
+      ],
+      "def": [
+        1.32,
+        1.57
+      ],
+      "agi": [
+        0.67,
+        0.87
+      ]
+    },
+    "lv1": {
+      "hp": [
+        77,
+        89
+      ],
+      "atk": [
+        9,
+        12
+      ],
+      "def": [
+        6,
+        9
+      ],
+      "agi": [
+        3,
+        5
+      ]
+    },
     "elements": {
       "earth": 20,
       "water": 80,
       "fire": 0,
       "wind": 0
     },
-    "tier": "精良",
-    "role": "均衡发展",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "血防肉盾"
   },
   {
     "id": "sa_236",
@@ -6966,6 +16072,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 24,
     "raceName": "长毛象系",
     "imgId": 100896,
+    "initnum": 27,
     "stats": {
       "vit": 53,
       "str": 26,
@@ -6973,16 +16080,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 12,
       "total": 112
     },
+    "growth": {
+      "total": [
+        3.82,
+        4.52
+      ],
+      "hp": [
+        13.59,
+        14.97
+      ],
+      "atk": [
+        1.71,
+        1.96
+      ],
+      "def": [
+        1.49,
+        1.74
+      ],
+      "agi": [
+        0.62,
+        0.82
+      ]
+    },
+    "lv1": {
+      "hp": [
+        72,
+        83
+      ],
+      "atk": [
+        8,
+        11
+      ],
+      "def": [
+        7,
+        9
+      ],
+      "agi": [
+        2,
+        5
+      ]
+    },
     "elements": {
       "earth": 100,
       "water": 0,
       "fire": 0,
       "wind": 0
     },
-    "tier": "精良",
-    "role": "均衡发展",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "血防肉盾"
   },
   {
     "id": "sa_237",
@@ -6994,6 +16139,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 24,
     "raceName": "长毛象系",
     "imgId": 100897,
+    "initnum": 27,
     "stats": {
       "vit": 54,
       "str": 27,
@@ -7001,16 +16147,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 13,
       "total": 111
     },
+    "growth": {
+      "total": [
+        3.72,
+        4.42
+      ],
+      "hp": [
+        13.69,
+        15.07
+      ],
+      "atk": [
+        1.75,
+        2
+      ],
+      "def": [
+        1.31,
+        1.55
+      ],
+      "agi": [
+        0.67,
+        0.87
+      ]
+    },
+    "lv1": {
+      "hp": [
+        72,
+        84
+      ],
+      "atk": [
+        8,
+        11
+      ],
+      "def": [
+        6,
+        8
+      ],
+      "agi": [
+        2,
+        5
+      ]
+    },
     "elements": {
       "earth": 50,
       "water": 50,
       "fire": 0,
       "wind": 0
     },
-    "tier": "精良",
-    "role": "均衡发展",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "血防肉盾"
   },
   {
     "id": "sa_238",
@@ -7022,6 +16206,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 25,
     "raceName": "鸡系",
     "imgId": 100367,
+    "initnum": 17,
     "stats": {
       "vit": 19,
       "str": 18,
@@ -7029,14 +16214,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 33,
       "total": 80
     },
+    "growth": {
+      "total": [
+        4.03,
+        4.81
+      ],
+      "hp": [
+        7.8,
+        9.35
+      ],
+      "atk": [
+        1.29,
+        1.56
+      ],
+      "def": [
+        0.89,
+        1.16
+      ],
+      "agi": [
+        1.86,
+        2.08
+      ]
+    },
+    "lv1": {
+      "hp": [
+        22,
+        29
+      ],
+      "atk": [
+        3,
+        5
+      ],
+      "def": [
+        2,
+        3
+      ],
+      "agi": [
+        5,
+        6
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 0,
       "fire": 30,
       "wind": 70
     },
-    "tier": "常规",
-    "role": "高速先手",
+    "obtainType": "野外捕捉",
+    "role": "高敏先手",
     "origin": "新手村外",
     "lore": "热闹喜庆的红色小鸡，是不少老玩家第一次战斗遇到的对手。"
   },
@@ -7045,11 +16270,12 @@ window.UNICORN_DATA.stoneAgePets = [
     "order": 239,
     "gameId": 292,
     "name": "克克洛斯",
-    "alias": "红鸡",
+    "alias": "绿鸡",
     "version": "v25",
     "raceId": 25,
     "raceName": "鸡系",
     "imgId": 100368,
+    "initnum": 20,
     "stats": {
       "vit": 18,
       "str": 22,
@@ -7057,16 +16283,56 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 35,
       "total": 85
     },
+    "growth": {
+      "total": [
+        4.23,
+        4.98
+      ],
+      "hp": [
+        7.62,
+        9.12
+      ],
+      "atk": [
+        1.45,
+        1.72
+      ],
+      "def": [
+        0.88,
+        1.14
+      ],
+      "agi": [
+        1.9,
+        2.11
+      ]
+    },
+    "lv1": {
+      "hp": [
+        27,
+        35
+      ],
+      "atk": [
+        4,
+        6
+      ],
+      "def": [
+        2,
+        4
+      ],
+      "agi": [
+        6,
+        8
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 0,
       "fire": 0,
       "wind": 100
     },
-    "tier": "常规",
-    "role": "高速先手",
+    "obtainType": "野外捕捉",
+    "role": "高敏先手",
     "origin": "北岛高地",
-    "lore": "当年著名的血敏战鸡，人小鬼大，出手速度快得让人防不胜防。"
+    "lore": "纯风属性的高敏奇兵，当年凭出手速度让对手防不胜防。"
   },
   {
     "id": "sa_240",
@@ -7078,6 +16344,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 25,
     "raceName": "鸡系",
     "imgId": 100369,
+    "initnum": 18,
     "stats": {
       "vit": 21,
       "str": 20,
@@ -7085,27 +16352,66 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 40,
       "total": 95
     },
+    "growth": {
+      "total": [
+        4.5,
+        5.22
+      ],
+      "hp": [
+        8.32,
+        9.76
+      ],
+      "atk": [
+        1.35,
+        1.6
+      ],
+      "def": [
+        1.07,
+        1.32
+      ],
+      "agi": [
+        2.09,
+        2.29
+      ]
+    },
+    "lv1": {
+      "hp": [
+        27,
+        35
+      ],
+      "atk": [
+        4,
+        5
+      ],
+      "def": [
+        3,
+        4
+      ],
+      "agi": [
+        6,
+        8
+      ]
+    },
     "elements": {
       "earth": 30,
       "water": 0,
       "fire": 0,
       "wind": 70
     },
-    "tier": "常规",
-    "role": "高速先手",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "高敏先手"
   },
   {
     "id": "sa_241",
     "order": 241,
     "gameId": 294,
     "name": "奇宝",
-    "alias": "黄鸡 / 奇宝",
+    "alias": "红鸡 / 奇宝",
     "version": "v25",
     "raceId": 25,
     "raceName": "鸡系",
     "imgId": 100370,
+    "initnum": 20,
     "stats": {
       "vit": 18,
       "str": 24,
@@ -7113,16 +16419,56 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 40,
       "total": 93
     },
+    "growth": {
+      "total": [
+        4.7,
+        5.45
+      ],
+      "hp": [
+        8.05,
+        9.55
+      ],
+      "atk": [
+        1.58,
+        1.85
+      ],
+      "def": [
+        0.95,
+        1.22
+      ],
+      "agi": [
+        2.17,
+        2.38
+      ]
+    },
+    "lv1": {
+      "hp": [
+        28,
+        37
+      ],
+      "atk": [
+        5,
+        7
+      ],
+      "def": [
+        2,
+        4
+      ],
+      "agi": [
+        7,
+        9
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 0,
       "fire": 80,
       "wind": 20
     },
-    "tier": "常规",
-    "role": "高速先手",
+    "obtainType": "野外捕捉",
+    "role": "高敏先手",
     "origin": "达那村附近",
-    "lore": "以超高敏捷闻名，配合落马术常在 PK 场上打对手一个措手不及。"
+    "lore": "以高敏捷闻名，火风配比灵动犀利，配合骑乘与战术常能打对手一个措手不及。"
   },
   {
     "id": "sa_242",
@@ -7134,6 +16480,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 25,
     "raceName": "鸡系",
     "imgId": 100902,
+    "initnum": 18,
     "stats": {
       "vit": 23,
       "str": 20,
@@ -7141,14 +16488,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 36,
       "total": 96
     },
+    "growth": {
+      "total": [
+        4.46,
+        5.18
+      ],
+      "hp": [
+        8.68,
+        10.12
+      ],
+      "atk": [
+        1.36,
+        1.62
+      ],
+      "def": [
+        1.22,
+        1.48
+      ],
+      "agi": [
+        1.88,
+        2.09
+      ]
+    },
+    "lv1": {
+      "hp": [
+        28,
+        36
+      ],
+      "atk": [
+        4,
+        5
+      ],
+      "def": [
+        3,
+        5
+      ],
+      "agi": [
+        6,
+        7
+      ]
+    },
     "elements": {
       "earth": 70,
       "water": 0,
       "fire": 0,
       "wind": 30
     },
-    "tier": "常规",
-    "role": "高速先手",
+    "obtainType": "野外捕捉",
+    "role": "高敏先手",
     "origin": "3.0 伊甸新大陆",
     "lore": "冷静利落的高敏奇兵，深受战术型玩家青睐。"
   },
@@ -7162,6 +16549,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 25,
     "raceName": "鸡系",
     "imgId": 100903,
+    "initnum": 18,
     "stats": {
       "vit": 26,
       "str": 22,
@@ -7169,16 +16557,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 33,
       "total": 95
     },
+    "growth": {
+      "total": [
+        4.27,
+        4.99
+      ],
+      "hp": [
+        9.09,
+        10.53
+      ],
+      "atk": [
+        1.46,
+        1.71
+      ],
+      "def": [
+        1.09,
+        1.34
+      ],
+      "agi": [
+        1.73,
+        1.93
+      ]
+    },
+    "lv1": {
+      "hp": [
+        30,
+        38
+      ],
+      "atk": [
+        4,
+        6
+      ],
+      "def": [
+        3,
+        5
+      ],
+      "agi": [
+        5,
+        7
+      ]
+    },
     "elements": {
       "earth": 20,
       "water": 80,
       "fire": 0,
       "wind": 0
     },
-    "tier": "常规",
-    "role": "高速先手",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "高敏先手"
   },
   {
     "id": "sa_244",
@@ -7190,6 +16616,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 25,
     "raceName": "鸡系",
     "imgId": 100904,
+    "initnum": 20,
     "stats": {
       "vit": 24,
       "str": 20,
@@ -7197,16 +16624,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 36,
       "total": 90
     },
+    "growth": {
+      "total": [
+        4.23,
+        4.98
+      ],
+      "hp": [
+        8.85,
+        10.35
+      ],
+      "atk": [
+        1.38,
+        1.65
+      ],
+      "def": [
+        0.9,
+        1.17
+      ],
+      "agi": [
+        1.95,
+        2.17
+      ]
+    },
+    "lv1": {
+      "hp": [
+        31,
+        40
+      ],
+      "atk": [
+        4,
+        6
+      ],
+      "def": [
+        2,
+        4
+      ],
+      "agi": [
+        6,
+        8
+      ]
+    },
     "elements": {
       "earth": 60,
       "water": 0,
       "fire": 0,
       "wind": 40
     },
-    "tier": "常规",
-    "role": "高速先手",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "高敏先手"
   },
   {
     "id": "sa_245",
@@ -7218,6 +16683,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 25,
     "raceName": "鸡系",
     "imgId": 100905,
+    "initnum": 19,
     "stats": {
       "vit": 22,
       "str": 24,
@@ -7225,16 +16691,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 38,
       "total": 97
     },
+    "growth": {
+      "total": [
+        4.57,
+        5.29
+      ],
+      "hp": [
+        8.57,
+        10.02
+      ],
+      "atk": [
+        1.55,
+        1.8
+      ],
+      "def": [
+        1.04,
+        1.29
+      ],
+      "agi": [
+        1.98,
+        2.19
+      ]
+    },
+    "lv1": {
+      "hp": [
+        30,
+        38
+      ],
+      "atk": [
+        5,
+        7
+      ],
+      "def": [
+        3,
+        5
+      ],
+      "agi": [
+        6,
+        8
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 0,
       "fire": 50,
       "wind": 50
     },
-    "tier": "常规",
-    "role": "高速先手",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "高敏先手"
   },
   {
     "id": "sa_246",
@@ -7246,6 +16750,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 25,
     "raceName": "鸡系",
     "imgId": 101621,
+    "initnum": 27,
     "stats": {
       "vit": 29,
       "str": 40,
@@ -7253,16 +16758,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 30,
       "total": 121
     },
+    "growth": {
+      "total": [
+        5.38,
+        6.08
+      ],
+      "hp": [
+        10.47,
+        11.86
+      ],
+      "atk": [
+        2.34,
+        2.59
+      ],
+      "def": [
+        1.54,
+        1.78
+      ],
+      "agi": [
+        1.51,
+        1.71
+      ]
+    },
+    "lv1": {
+      "hp": [
+        55,
+        66
+      ],
+      "atk": [
+        11,
+        14
+      ],
+      "def": [
+        7,
+        10
+      ],
+      "agi": [
+        7,
+        9
+      ]
+    },
     "elements": {
       "earth": 90,
       "water": 10,
       "fire": 0,
       "wind": 0
     },
-    "tier": "稀有",
-    "role": "敏攻爆发",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "攻敏双修"
   },
   {
     "id": "sa_247",
@@ -7274,6 +16817,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 25,
     "raceName": "鸡系",
     "imgId": 101910,
+    "initnum": 26,
     "stats": {
       "vit": 28,
       "str": 48,
@@ -7281,16 +16825,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 30,
       "total": 135
     },
+    "growth": {
+      "total": [
+        5.94,
+        6.6
+      ],
+      "hp": [
+        10.57,
+        11.9
+      ],
+      "atk": [
+        2.65,
+        2.89
+      ],
+      "def": [
+        1.84,
+        2.08
+      ],
+      "agi": [
+        1.45,
+        1.64
+      ]
+    },
+    "lv1": {
+      "hp": [
+        55,
+        67
+      ],
+      "atk": [
+        13,
+        16
+      ],
+      "def": [
+        9,
+        11
+      ],
+      "agi": [
+        7,
+        9
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 30,
       "fire": 70,
       "wind": 0
     },
-    "tier": "传奇",
-    "role": "敏攻爆发",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "高攻战宠"
   },
   {
     "id": "sa_248",
@@ -7302,6 +16884,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 25,
     "raceName": "鸡系",
     "imgId": 101911,
+    "initnum": 26,
     "stats": {
       "vit": 32,
       "str": 45,
@@ -7309,16 +16892,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 26,
       "total": 138
     },
+    "growth": {
+      "total": [
+        5.93,
+        6.59
+      ],
+      "hp": [
+        11.28,
+        12.61
+      ],
+      "atk": [
+        2.55,
+        2.78
+      ],
+      "def": [
+        2.12,
+        2.36
+      ],
+      "agi": [
+        1.26,
+        1.45
+      ]
+    },
+    "lv1": {
+      "hp": [
+        59,
+        70
+      ],
+      "atk": [
+        13,
+        15
+      ],
+      "def": [
+        10,
+        13
+      ],
+      "agi": [
+        6,
+        8
+      ]
+    },
     "elements": {
       "earth": 70,
       "water": 0,
       "fire": 0,
       "wind": 30
     },
-    "tier": "传奇",
-    "role": "强力输出",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "高攻战宠"
   },
   {
     "id": "sa_249",
@@ -7330,6 +16951,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 26,
     "raceName": "羊系",
     "imgId": 100375,
+    "initnum": 26,
     "stats": {
       "vit": 19,
       "str": 22,
@@ -7337,16 +16959,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 29,
       "total": 95
     },
+    "growth": {
+      "total": [
+        4.59,
+        5.31
+      ],
+      "hp": [
+        8.01,
+        9.45
+      ],
+      "atk": [
+        1.47,
+        1.72
+      ],
+      "def": [
+        1.61,
+        1.86
+      ],
+      "agi": [
+        1.52,
+        1.73
+      ]
+    },
+    "lv1": {
+      "hp": [
+        38,
+        49
+      ],
+      "atk": [
+        6,
+        9
+      ],
+      "def": [
+        7,
+        9
+      ],
+      "agi": [
+        7,
+        9
+      ]
+    },
     "elements": {
       "earth": 20,
       "water": 0,
       "fire": 0,
       "wind": 80
     },
-    "tier": "常规",
-    "role": "高速先手",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "均衡伙伴"
   },
   {
     "id": "sa_250",
@@ -7358,6 +17018,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 26,
     "raceName": "羊系",
     "imgId": 100376,
+    "initnum": 25,
     "stats": {
       "vit": 23,
       "str": 23,
@@ -7365,16 +17026,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 28,
       "total": 98
     },
+    "growth": {
+      "total": [
+        4.58,
+        5.3
+      ],
+      "hp": [
+        8.78,
+        10.22
+      ],
+      "atk": [
+        1.53,
+        1.79
+      ],
+      "def": [
+        1.58,
+        1.83
+      ],
+      "agi": [
+        1.47,
+        1.67
+      ]
+    },
+    "lv1": {
+      "hp": [
+        40,
+        51
+      ],
+      "atk": [
+        6,
+        9
+      ],
+      "def": [
+        6,
+        9
+      ],
+      "agi": [
+        6,
+        8
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 0,
       "fire": 0,
       "wind": 100
     },
-    "tier": "常规",
-    "role": "高速先手",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "均衡伙伴"
   },
   {
     "id": "sa_251",
@@ -7386,6 +17085,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 26,
     "raceName": "羊系",
     "imgId": 100377,
+    "initnum": 28,
     "stats": {
       "vit": 18,
       "str": 26,
@@ -7393,16 +17093,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 29,
       "total": 97
     },
+    "growth": {
+      "total": [
+        4.75,
+        5.47
+      ],
+      "hp": [
+        7.96,
+        9.4
+      ],
+      "atk": [
+        1.66,
+        1.92
+      ],
+      "def": [
+        1.57,
+        1.83
+      ],
+      "agi": [
+        1.52,
+        1.73
+      ]
+    },
+    "lv1": {
+      "hp": [
+        41,
+        53
+      ],
+      "atk": [
+        8,
+        10
+      ],
+      "def": [
+        7,
+        10
+      ],
+      "agi": [
+        7,
+        10
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 0,
       "fire": 80,
       "wind": 20
     },
-    "tier": "常规",
-    "role": "高速先手",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "均衡伙伴"
   },
   {
     "id": "sa_252",
@@ -7414,6 +17152,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 26,
     "raceName": "羊系",
     "imgId": 100378,
+    "initnum": 30,
     "stats": {
       "vit": 20,
       "str": 25,
@@ -7421,16 +17160,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 30,
       "total": 100
     },
+    "growth": {
+      "total": [
+        4.64,
+        5.33
+      ],
+      "hp": [
+        8.09,
+        9.48
+      ],
+      "atk": [
+        1.57,
+        1.81
+      ],
+      "def": [
+        1.57,
+        1.81
+      ],
+      "agi": [
+        1.51,
+        1.71
+      ]
+    },
+    "lv1": {
+      "hp": [
+        46,
+        59
+      ],
+      "atk": [
+        8,
+        11
+      ],
+      "def": [
+        8,
+        11
+      ],
+      "agi": [
+        8,
+        11
+      ]
+    },
     "elements": {
       "earth": 50,
       "water": 50,
       "fire": 0,
       "wind": 0
     },
-    "tier": "精良",
-    "role": "高速先手",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "均衡伙伴"
   },
   {
     "id": "sa_253",
@@ -7442,6 +17219,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 26,
     "raceName": "羊系",
     "imgId": 100430,
+    "initnum": 30,
     "stats": {
       "vit": 20,
       "str": 28,
@@ -7449,16 +17227,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 32,
       "total": 100
     },
+    "growth": {
+      "total": [
+        4.64,
+        5.33
+      ],
+      "hp": [
+        8.09,
+        9.48
+      ],
+      "atk": [
+        1.69,
+        1.94
+      ],
+      "def": [
+        1.34,
+        1.59
+      ],
+      "agi": [
+        1.61,
+        1.81
+      ]
+    },
+    "lv1": {
+      "hp": [
+        46,
+        59
+      ],
+      "atk": [
+        9,
+        12
+      ],
+      "def": [
+        7,
+        10
+      ],
+      "agi": [
+        9,
+        11
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 0,
       "fire": 50,
       "wind": 50
     },
-    "tier": "精良",
-    "role": "高速先手",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "均衡伙伴"
   },
   {
     "id": "sa_254",
@@ -7470,6 +17286,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 26,
     "raceName": "羊系",
     "imgId": 100910,
+    "initnum": 30,
     "stats": {
       "vit": 28,
       "str": 31,
@@ -7477,16 +17294,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 33,
       "total": 117
     },
+    "growth": {
+      "total": [
+        5.21,
+        5.9
+      ],
+      "hp": [
+        10.12,
+        11.51
+      ],
+      "atk": [
+        1.91,
+        2.16
+      ],
+      "def": [
+        1.64,
+        1.89
+      ],
+      "agi": [
+        1.66,
+        1.86
+      ]
+    },
+    "lv1": {
+      "hp": [
+        59,
+        72
+      ],
+      "atk": [
+        10,
+        13
+      ],
+      "def": [
+        9,
+        12
+      ],
+      "agi": [
+        9,
+        12
+      ]
+    },
     "elements": {
       "earth": 30,
       "water": 70,
       "fire": 0,
       "wind": 0
     },
-    "tier": "精良",
-    "role": "血敏先手",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "高敏先手"
   },
   {
     "id": "sa_255",
@@ -7498,6 +17353,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 26,
     "raceName": "羊系",
     "imgId": 100911,
+    "initnum": 28,
     "stats": {
       "vit": 21,
       "str": 29,
@@ -7505,16 +17361,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 34,
       "total": 110
     },
+    "growth": {
+      "total": [
+        5.14,
+        5.83
+      ],
+      "hp": [
+        8.74,
+        10.12
+      ],
+      "atk": [
+        1.78,
+        2.03
+      ],
+      "def": [
+        1.65,
+        1.9
+      ],
+      "agi": [
+        1.71,
+        1.91
+      ]
+    },
+    "lv1": {
+      "hp": [
+        47,
+        59
+      ],
+      "atk": [
+        9,
+        12
+      ],
+      "def": [
+        8,
+        11
+      ],
+      "agi": [
+        8,
+        11
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 0,
       "fire": 30,
       "wind": 70
     },
-    "tier": "精良",
-    "role": "高速先手",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "高敏先手"
   },
   {
     "id": "sa_256",
@@ -7526,6 +17420,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 26,
     "raceName": "羊系",
     "imgId": 100912,
+    "initnum": 27,
     "stats": {
       "vit": 22,
       "str": 26,
@@ -7533,16 +17428,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 32,
       "total": 109
     },
+    "growth": {
+      "total": [
+        5.04,
+        5.73
+      ],
+      "hp": [
+        8.84,
+        10.22
+      ],
+      "atk": [
+        1.65,
+        1.9
+      ],
+      "def": [
+        1.78,
+        2.03
+      ],
+      "agi": [
+        1.61,
+        1.81
+      ]
+    },
+    "lv1": {
+      "hp": [
+        46,
+        57
+      ],
+      "atk": [
+        8,
+        10
+      ],
+      "def": [
+        8,
+        11
+      ],
+      "agi": [
+        8,
+        10
+      ]
+    },
     "elements": {
       "earth": 70,
       "water": 0,
       "fire": 0,
       "wind": 30
     },
-    "tier": "精良",
-    "role": "高速先手",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "血防肉盾"
   },
   {
     "id": "sa_257",
@@ -7554,6 +17487,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 27,
     "raceName": "穿山甲系",
     "imgId": 100283,
+    "initnum": 22,
     "stats": {
       "vit": 25,
       "str": 23,
@@ -7561,14 +17495,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 6,
       "total": 94
     },
+    "growth": {
+      "total": [
+        4.42,
+        5.17
+      ],
+      "hp": [
+        9.23,
+        10.73
+      ],
+      "atk": [
+        1.63,
+        1.9
+      ],
+      "def": [
+        2.45,
+        2.71
+      ],
+      "agi": [
+        0.35,
+        0.56
+      ]
+    },
+    "lv1": {
+      "hp": [
+        36,
+        45
+      ],
+      "atk": [
+        6,
+        8
+      ],
+      "def": [
+        9,
+        11
+      ],
+      "agi": [
+        1,
+        2
+      ]
+    },
     "elements": {
       "earth": 100,
       "water": 0,
       "fire": 0,
       "wind": 0
     },
-    "tier": "常规",
-    "role": "血牛肉盾",
+    "obtainType": "野外捕捉",
+    "role": "血防肉盾",
     "origin": "经典穿山甲区",
     "lore": "厚甲如盾的防御好手，早年对抗物理强攻非常管用。"
   },
@@ -7582,6 +17556,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 27,
     "raceName": "穿山甲系",
     "imgId": 100284,
+    "initnum": 22,
     "stats": {
       "vit": 25,
       "str": 21,
@@ -7589,16 +17564,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 5,
       "total": 90
     },
+    "growth": {
+      "total": [
+        4.19,
+        4.94
+      ],
+      "hp": [
+        9.01,
+        10.51
+      ],
+      "atk": [
+        1.51,
+        1.78
+      ],
+      "def": [
+        2.38,
+        2.65
+      ],
+      "agi": [
+        0.29,
+        0.51
+      ]
+    },
+    "lv1": {
+      "hp": [
+        35,
+        44
+      ],
+      "atk": [
+        5,
+        7
+      ],
+      "def": [
+        9,
+        11
+      ],
+      "agi": [
+        1,
+        2
+      ]
+    },
     "elements": {
       "earth": 80,
       "water": 20,
       "fire": 0,
       "wind": 0
     },
-    "tier": "常规",
-    "role": "血牛肉盾",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "血防肉盾"
   },
   {
     "id": "sa_259",
@@ -7610,6 +17623,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 27,
     "raceName": "穿山甲系",
     "imgId": 100285,
+    "initnum": 17,
     "stats": {
       "vit": 26,
       "str": 24,
@@ -7617,14 +17631,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 7,
       "total": 94
     },
+    "growth": {
+      "total": [
+        4.37,
+        5.12
+      ],
+      "hp": [
+        9.39,
+        10.89
+      ],
+      "atk": [
+        1.67,
+        1.94
+      ],
+      "def": [
+        2.3,
+        2.57
+      ],
+      "agi": [
+        0.4,
+        0.62
+      ]
+    },
+    "lv1": {
+      "hp": [
+        28,
+        35
+      ],
+      "atk": [
+        4,
+        6
+      ],
+      "def": [
+        6,
+        8
+      ],
+      "agi": [
+        1,
+        2
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 40,
       "fire": 60,
       "wind": 0
     },
-    "tier": "常规",
-    "role": "血牛肉盾",
+    "obtainType": "野外捕捉",
+    "role": "血防肉盾",
     "origin": "火山洞窟",
     "lore": "硬核甲壳配火系爆发，反击打起来相当过瘾。"
   },
@@ -7638,6 +17692,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 27,
     "raceName": "穿山甲系",
     "imgId": 100286,
+    "initnum": 23,
     "stats": {
       "vit": 25,
       "str": 21,
@@ -7645,16 +17700,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 6,
       "total": 90
     },
+    "growth": {
+      "total": [
+        4.19,
+        4.94
+      ],
+      "hp": [
+        9.01,
+        10.51
+      ],
+      "atk": [
+        1.51,
+        1.78
+      ],
+      "def": [
+        2.33,
+        2.6
+      ],
+      "agi": [
+        0.35,
+        0.56
+      ]
+    },
+    "lv1": {
+      "hp": [
+        37,
+        46
+      ],
+      "atk": [
+        5,
+        8
+      ],
+      "def": [
+        9,
+        11
+      ],
+      "agi": [
+        1,
+        2
+      ]
+    },
     "elements": {
       "earth": 80,
       "water": 0,
       "fire": 0,
       "wind": 20
     },
-    "tier": "常规",
-    "role": "血牛肉盾",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "血防肉盾"
   },
   {
     "id": "sa_261",
@@ -7666,6 +17759,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 27,
     "raceName": "穿山甲系",
     "imgId": 100389,
+    "initnum": 20,
     "stats": {
       "vit": 19,
       "str": 27,
@@ -7673,16 +17767,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 10,
       "total": 99
     },
+    "growth": {
+      "total": [
+        4.82,
+        5.54
+      ],
+      "hp": [
+        8.21,
+        9.66
+      ],
+      "atk": [
+        1.77,
+        2.03
+      ],
+      "def": [
+        2.51,
+        2.77
+      ],
+      "agi": [
+        0.54,
+        0.75
+      ]
+    },
+    "lv1": {
+      "hp": [
+        30,
+        39
+      ],
+      "atk": [
+        6,
+        8
+      ],
+      "def": [
+        9,
+        11
+      ],
+      "agi": [
+        1,
+        3
+      ]
+    },
     "elements": {
       "earth": 50,
       "water": 0,
       "fire": 0,
       "wind": 50
     },
-    "tier": "常规",
-    "role": "血牛肉盾",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "血防肉盾"
   },
   {
     "id": "sa_262",
@@ -7694,6 +17826,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 27,
     "raceName": "穿山甲系",
     "imgId": 100390,
+    "initnum": 22,
     "stats": {
       "vit": 27,
       "str": 19,
@@ -7701,16 +17834,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 6,
       "total": 89
     },
+    "growth": {
+      "total": [
+        4.03,
+        4.78
+      ],
+      "hp": [
+        9.28,
+        10.78
+      ],
+      "atk": [
+        1.41,
+        1.68
+      ],
+      "def": [
+        2.28,
+        2.54
+      ],
+      "agi": [
+        0.35,
+        0.56
+      ]
+    },
+    "lv1": {
+      "hp": [
+        36,
+        45
+      ],
+      "atk": [
+        5,
+        7
+      ],
+      "def": [
+        8,
+        10
+      ],
+      "agi": [
+        1,
+        2
+      ]
+    },
     "elements": {
       "earth": 50,
       "water": 50,
       "fire": 0,
       "wind": 0
     },
-    "tier": "常规",
-    "role": "血牛肉盾",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "血防肉盾"
   },
   {
     "id": "sa_263",
@@ -7722,6 +17893,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 27,
     "raceName": "穿山甲系",
     "imgId": 100391,
+    "initnum": 22,
     "stats": {
       "vit": 28,
       "str": 24,
@@ -7729,16 +17901,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 6,
       "total": 89
     },
+    "growth": {
+      "total": [
+        3.98,
+        4.73
+      ],
+      "hp": [
+        9.44,
+        10.94
+      ],
+      "atk": [
+        1.65,
+        1.92
+      ],
+      "def": [
+        1.99,
+        2.25
+      ],
+      "agi": [
+        0.35,
+        0.56
+      ]
+    },
+    "lv1": {
+      "hp": [
+        37,
+        46
+      ],
+      "atk": [
+        6,
+        8
+      ],
+      "def": [
+        7,
+        9
+      ],
+      "agi": [
+        1,
+        2
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 60,
       "fire": 40,
       "wind": 0
     },
-    "tier": "常规",
-    "role": "血牛肉盾",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "血防肉盾"
   },
   {
     "id": "sa_264",
@@ -7750,6 +17960,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 27,
     "raceName": "穿山甲系",
     "imgId": 100392,
+    "initnum": 20,
     "stats": {
       "vit": 25,
       "str": 20,
@@ -7757,16 +17968,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 12,
       "total": 93
     },
+    "growth": {
+      "total": [
+        4.36,
+        5.11
+      ],
+      "hp": [
+        9.18,
+        10.67
+      ],
+      "atk": [
+        1.46,
+        1.73
+      ],
+      "def": [
+        2.23,
+        2.5
+      ],
+      "agi": [
+        0.67,
+        0.88
+      ]
+    },
+    "lv1": {
+      "hp": [
+        32,
+        41
+      ],
+      "atk": [
+        4,
+        6
+      ],
+      "def": [
+        7,
+        9
+      ],
+      "agi": [
+        2,
+        3
+      ]
+    },
     "elements": {
       "earth": 20,
       "water": 0,
       "fire": 0,
       "wind": 80
     },
-    "tier": "常规",
-    "role": "血牛肉盾",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "血防肉盾"
   },
   {
     "id": "sa_265",
@@ -7778,6 +18027,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 27,
     "raceName": "穿山甲系",
     "imgId": 101961,
+    "initnum": 32,
     "stats": {
       "vit": 31,
       "str": 50,
@@ -7785,16 +18035,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 28,
       "total": 139
     },
+    "growth": {
+      "total": [
+        6.02,
+        6.69
+      ],
+      "hp": [
+        11.19,
+        12.52
+      ],
+      "atk": [
+        2.76,
+        3
+      ],
+      "def": [
+        1.91,
+        2.14
+      ],
+      "agi": [
+        1.35,
+        1.54
+      ]
+    },
+    "lv1": {
+      "hp": [
+        72,
+        86
+      ],
+      "atk": [
+        17,
+        20
+      ],
+      "def": [
+        11,
+        15
+      ],
+      "agi": [
+        8,
+        11
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 0,
       "fire": 90,
       "wind": 10
     },
-    "tier": "传奇",
-    "role": "敏攻爆发",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "高攻战宠"
   },
   {
     "id": "sa_266",
@@ -7806,6 +18094,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 27,
     "raceName": "穿山甲系",
     "imgId": 101962,
+    "initnum": 32,
     "stats": {
       "vit": 30,
       "str": 46,
@@ -7813,16 +18102,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 34,
       "total": 138
     },
+    "growth": {
+      "total": [
+        6.01,
+        6.68
+      ],
+      "hp": [
+        11,
+        12.33
+      ],
+      "atk": [
+        2.57,
+        2.81
+      ],
+      "def": [
+        1.8,
+        2.04
+      ],
+      "agi": [
+        1.64,
+        1.83
+      ]
+    },
+    "lv1": {
+      "hp": [
+        71,
+        85
+      ],
+      "atk": [
+        16,
+        19
+      ],
+      "def": [
+        11,
+        14
+      ],
+      "agi": [
+        10,
+        13
+      ]
+    },
     "elements": {
       "earth": 20,
       "water": 0,
       "fire": 0,
       "wind": 90
     },
-    "tier": "传奇",
-    "role": "敏攻爆发",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "攻敏双修"
   },
   {
     "id": "sa_267",
@@ -7834,6 +18161,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 27,
     "raceName": "穿山甲系",
     "imgId": 101963,
+    "initnum": 32,
     "stats": {
       "vit": 33,
       "str": 47,
@@ -7841,16 +18169,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 27,
       "total": 141
     },
+    "growth": {
+      "total": [
+        6.04,
+        6.7
+      ],
+      "hp": [
+        11.57,
+        12.9
+      ],
+      "atk": [
+        2.64,
+        2.88
+      ],
+      "def": [
+        2.09,
+        2.33
+      ],
+      "agi": [
+        1.31,
+        1.5
+      ]
+    },
+    "lv1": {
+      "hp": [
+        75,
+        89
+      ],
+      "atk": [
+        16,
+        20
+      ],
+      "def": [
+        13,
+        16
+      ],
+      "agi": [
+        8,
+        10
+      ]
+    },
     "elements": {
       "earth": 70,
       "water": 30,
       "fire": 0,
       "wind": 0
     },
-    "tier": "传奇",
-    "role": "强力输出",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "高攻战宠"
   },
   {
     "id": "sa_268",
@@ -7862,6 +18228,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 27,
     "raceName": "穿山甲系",
     "imgId": 101964,
+    "initnum": 32,
     "stats": {
       "vit": 31,
       "str": 48,
@@ -7869,16 +18236,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 30,
       "total": 139
     },
+    "growth": {
+      "total": [
+        6.02,
+        6.69
+      ],
+      "hp": [
+        11.19,
+        12.52
+      ],
+      "atk": [
+        2.67,
+        2.91
+      ],
+      "def": [
+        1.9,
+        2.14
+      ],
+      "agi": [
+        1.45,
+        1.64
+      ]
+    },
+    "lv1": {
+      "hp": [
+        72,
+        86
+      ],
+      "atk": [
+        16,
+        20
+      ],
+      "def": [
+        11,
+        15
+      ],
+      "agi": [
+        8,
+        11
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 70,
       "fire": 30,
       "wind": 0
     },
-    "tier": "传奇",
-    "role": "敏攻爆发",
-    "origin": "",
-    "lore": ""
+    "obtainType": "野外捕捉",
+    "role": "高攻战宠"
   },
   {
     "id": "sa_269",
@@ -7890,6 +18295,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 28,
     "raceName": "特殊系",
     "imgId": 100872,
+    "initnum": 30,
     "stats": {
       "vit": 27,
       "str": 43,
@@ -7897,27 +18303,68 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 28,
       "total": 117
     },
+    "growth": {
+      "total": [
+        5.25,
+        5.95
+      ],
+      "hp": [
+        9.97,
+        11.36
+      ],
+      "atk": [
+        2.46,
+        2.7
+      ],
+      "def": [
+        1.39,
+        1.63
+      ],
+      "agi": [
+        1.41,
+        1.61
+      ]
+    },
+    "lv1": {
+      "hp": [
+        58,
+        71
+      ],
+      "atk": [
+        13,
+        16
+      ],
+      "def": [
+        7,
+        10
+      ],
+      "agi": [
+        7,
+        10
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 100,
       "fire": 0,
       "wind": 0
     },
-    "tier": "传奇",
-    "role": "敏攻爆发",
-    "origin": "3.0 活动传奇神宠",
-    "lore": "石器时代永远的颜值天花板，纯水高敏白虎至今仍是传奇符号。"
+    "obtainType": "商业珍宠",
+    "role": "高攻战宠",
+    "origin": "3.0 活动珍宠",
+    "lore": "石器时代永远的颜值天花板，纯水高成长白虎至今仍是传奇符号。"
   },
   {
     "id": "sa_270",
     "order": 270,
     "gameId": 901,
     "name": "葛雷基欧",
-    "alias": "火年兽",
+    "alias": "地年兽",
     "version": "v40",
     "raceId": 28,
     "raceName": "特殊系",
     "imgId": 101152,
+    "initnum": 39,
     "stats": {
       "vit": 24,
       "str": 40,
@@ -7925,16 +18372,56 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 22,
       "total": 113
     },
+    "growth": {
+      "total": [
+        5.17,
+        5.86
+      ],
+      "hp": [
+        9.33,
+        10.72
+      ],
+      "atk": [
+        2.32,
+        2.57
+      ],
+      "def": [
+        1.74,
+        1.99
+      ],
+      "agi": [
+        1.11,
+        1.31
+      ]
+    },
+    "lv1": {
+      "hp": [
+        70,
+        87
+      ],
+      "atk": [
+        17,
+        20
+      ],
+      "def": [
+        12,
+        16
+      ],
+      "agi": [
+        7,
+        11
+      ]
+    },
     "elements": {
       "earth": 80,
       "water": 0,
       "fire": 0,
       "wind": 20
     },
-    "tier": "传奇",
-    "role": "强力输出",
-    "origin": "4.0 四大年兽",
-    "lore": "春节限定的炽烈神兽，高成长配拉风外形，当年拥有一只就是大佬。"
+    "obtainType": "商业珍宠",
+    "role": "高攻战宠",
+    "origin": "4.0 春节四大年兽",
+    "lore": "稳重如山的大地年兽，地风配比扎实耐打，当年拥有一只就是全服焦点。"
   },
   {
     "id": "sa_271",
@@ -7946,6 +18433,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 28,
     "raceName": "特殊系",
     "imgId": 101153,
+    "initnum": 39,
     "stats": {
       "vit": 27,
       "str": 40,
@@ -7953,27 +18441,68 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 22,
       "total": 113
     },
+    "growth": {
+      "total": [
+        5.04,
+        5.73
+      ],
+      "hp": [
+        9.78,
+        11.16
+      ],
+      "atk": [
+        2.32,
+        2.57
+      ],
+      "def": [
+        1.61,
+        1.85
+      ],
+      "agi": [
+        1.11,
+        1.31
+      ]
+    },
+    "lv1": {
+      "hp": [
+        74,
+        90
+      ],
+      "atk": [
+        17,
+        20
+      ],
+      "def": [
+        11,
+        15
+      ],
+      "agi": [
+        7,
+        11
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 80,
       "fire": 20,
       "wind": 0
     },
-    "tier": "传奇",
-    "role": "强力输出",
-    "origin": "4.0 四大年兽",
-    "lore": "冰蓝晶莹的年兽成员，兼具极高观赏度与均衡实战能力。"
+    "obtainType": "商业珍宠",
+    "role": "高攻战宠",
+    "origin": "4.0 春节四大年兽",
+    "lore": "冰蓝晶莹的水年兽，兼具极高观赏度与均衡实战能力。"
   },
   {
     "id": "sa_272",
     "order": 272,
     "gameId": 903,
     "name": "葛雷吉鲁",
-    "alias": "风年兽",
+    "alias": "火年兽",
     "version": "v40",
     "raceId": 28,
     "raceName": "特殊系",
     "imgId": 101154,
+    "initnum": 39,
     "stats": {
       "vit": 24,
       "str": 44,
@@ -7981,27 +18510,68 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 22,
       "total": 114
     },
+    "growth": {
+      "total": [
+        5.22,
+        5.92
+      ],
+      "hp": [
+        9.38,
+        10.77
+      ],
+      "atk": [
+        2.5,
+        2.75
+      ],
+      "def": [
+        1.61,
+        1.86
+      ],
+      "agi": [
+        1.11,
+        1.31
+      ]
+    },
+    "lv1": {
+      "hp": [
+        70,
+        87
+      ],
+      "atk": [
+        18,
+        22
+      ],
+      "def": [
+        11,
+        15
+      ],
+      "agi": [
+        7,
+        11
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 0,
       "fire": 80,
       "wind": 20
     },
-    "tier": "传奇",
-    "role": "强力输出",
-    "origin": "4.0 四大年兽",
-    "lore": "迅捷如风的年度神兽，先手控场节奏一流。"
+    "obtainType": "商业珍宠",
+    "role": "高攻战宠",
+    "origin": "4.0 春节四大年兽",
+    "lore": "炽烈如焰的火年兽，高攻爆发配拉风外形，春节年宠里的狠角色。"
   },
   {
     "id": "sa_273",
     "order": 273,
     "gameId": 904,
     "name": "葛雷马恩",
-    "alias": "地年兽",
+    "alias": "风年兽",
     "version": "v40",
     "raceId": 28,
     "raceName": "特殊系",
     "imgId": 101155,
+    "initnum": 39,
     "stats": {
       "vit": 23,
       "str": 40,
@@ -8009,27 +18579,68 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 30,
       "total": 115
     },
+    "growth": {
+      "total": [
+        5.32,
+        6.02
+      ],
+      "hp": [
+        9.28,
+        10.67
+      ],
+      "atk": [
+        2.31,
+        2.56
+      ],
+      "def": [
+        1.51,
+        1.75
+      ],
+      "agi": [
+        1.51,
+        1.71
+      ]
+    },
+    "lv1": {
+      "hp": [
+        70,
+        86
+      ],
+      "atk": [
+        16,
+        20
+      ],
+      "def": [
+        10,
+        14
+      ],
+      "agi": [
+        10,
+        14
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 0,
       "fire": 20,
       "wind": 80
     },
-    "tier": "传奇",
-    "role": "敏攻爆发",
-    "origin": "4.0 四大年兽",
-    "lore": "稳重如山的大地年兽，四大年兽齐聚可谓石器时代巅峰收藏。"
+    "obtainType": "商业珍宠",
+    "role": "攻敏双修",
+    "origin": "4.0 春节四大年兽",
+    "lore": "迅捷如风的风年兽，先手压制节奏一流，四大年兽齐聚可谓巅峰收藏。"
   },
   {
     "id": "sa_274",
     "order": 274,
     "gameId": 965,
     "name": "鲁比",
-    "alias": "",
+    "alias": "火端午",
     "version": "v40",
     "raceId": 28,
     "raceName": "特殊系",
     "imgId": 101177,
+    "initnum": 23,
     "stats": {
       "vit": 22,
       "str": 32,
@@ -8037,27 +18648,68 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 26,
       "total": 107
     },
+    "growth": {
+      "total": [
+        4.93,
+        5.63
+      ],
+      "hp": [
+        8.74,
+        10.12
+      ],
+      "atk": [
+        1.92,
+        2.17
+      ],
+      "def": [
+        1.7,
+        1.95
+      ],
+      "agi": [
+        1.31,
+        1.51
+      ]
+    },
+    "lv1": {
+      "hp": [
+        38,
+        48
+      ],
+      "atk": [
+        8,
+        10
+      ],
+      "def": [
+        7,
+        9
+      ],
+      "agi": [
+        5,
+        7
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 0,
       "fire": 80,
       "wind": 20
     },
-    "tier": "精良",
-    "role": "强力输出",
-    "origin": "",
-    "lore": ""
+    "obtainType": "商业珍宠",
+    "role": "血防肉盾",
+    "origin": "4.0 端午节活动宠",
+    "lore": "端午限定登场的经典活动宠，火风配比活泼犀利，是老玩家的珍贵纪念。"
   },
   {
     "id": "sa_275",
     "order": 275,
     "gameId": 910,
     "name": "吉比",
-    "alias": "",
+    "alias": "风端午",
     "version": "v40",
     "raceId": 28,
     "raceName": "特殊系",
     "imgId": 101178,
+    "initnum": 23,
     "stats": {
       "vit": 24,
       "str": 24,
@@ -8065,16 +18717,56 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 37,
       "total": 108
     },
+    "growth": {
+      "total": [
+        4.9,
+        5.59
+      ],
+      "hp": [
+        9.08,
+        10.47
+      ],
+      "atk": [
+        1.54,
+        1.79
+      ],
+      "def": [
+        1.5,
+        1.75
+      ],
+      "agi": [
+        1.86,
+        2.05
+      ]
+    },
+    "lv1": {
+      "hp": [
+        40,
+        50
+      ],
+      "atk": [
+        6,
+        8
+      ],
+      "def": [
+        6,
+        8
+      ],
+      "agi": [
+        8,
+        10
+      ]
+    },
     "elements": {
       "earth": 20,
       "water": 0,
       "fire": 0,
       "wind": 80
     },
-    "tier": "精良",
-    "role": "高速先手",
-    "origin": "",
-    "lore": ""
+    "obtainType": "商业珍宠",
+    "role": "高敏先手",
+    "origin": "4.0 端午节活动宠",
+    "lore": "端午限定风系活动宠，敏捷出众，造型辨识度极高。"
   },
   {
     "id": "sa_276",
@@ -8086,6 +18778,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 28,
     "raceName": "特殊系",
     "imgId": 101180,
+    "initnum": 30,
     "stats": {
       "vit": 23,
       "str": 37,
@@ -8093,16 +18786,56 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 46,
       "total": 118
     },
+    "growth": {
+      "total": [
+        5.49,
+        6.18
+      ],
+      "hp": [
+        9.43,
+        10.82
+      ],
+      "atk": [
+        2.15,
+        2.4
+      ],
+      "def": [
+        1.04,
+        1.28
+      ],
+      "agi": [
+        2.3,
+        2.5
+      ]
+    },
+    "lv1": {
+      "hp": [
+        54,
+        67
+      ],
+      "atk": [
+        12,
+        15
+      ],
+      "def": [
+        5,
+        8
+      ],
+      "agi": [
+        13,
+        15
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 0,
       "fire": 0,
       "wind": 100
     },
-    "tier": "传奇",
-    "role": "高速先手",
-    "origin": "4.0 传奇神兽",
-    "lore": "象征东方的翡翠青龙，腾云驾雾的身姿是四圣兽里最惊艳的存在。"
+    "obtainType": "商业珍宠",
+    "role": "攻敏双修",
+    "origin": "4.0 四圣兽之一",
+    "lore": "象征东方的纯风翡翠青龙，极高敏成长配腾云驾雾身姿，是四圣兽里最惊艳的存在。"
   },
   {
     "id": "sa_277",
@@ -8114,6 +18847,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 28,
     "raceName": "特殊系",
     "imgId": 101284,
+    "initnum": 26,
     "stats": {
       "vit": 27,
       "str": 32,
@@ -8121,16 +18855,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 20,
       "total": 111
     },
+    "growth": {
+      "total": [
+        4.93,
+        5.62
+      ],
+      "hp": [
+        9.68,
+        11.06
+      ],
+      "atk": [
+        1.96,
+        2.2
+      ],
+      "def": [
+        1.96,
+        2.2
+      ],
+      "agi": [
+        1.01,
+        1.21
+      ]
+    },
+    "lv1": {
+      "hp": [
+        48,
+        60
+      ],
+      "atk": [
+        9,
+        12
+      ],
+      "def": [
+        9,
+        12
+      ],
+      "agi": [
+        4,
+        7
+      ]
+    },
     "elements": {
       "earth": 70,
       "water": 30,
       "fire": 0,
       "wind": 0
     },
-    "tier": "精良",
-    "role": "强力输出",
-    "origin": "",
-    "lore": ""
+    "obtainType": "商业珍宠",
+    "role": "血防肉盾"
   },
   {
     "id": "sa_278",
@@ -8142,6 +18914,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 28,
     "raceName": "特殊系",
     "imgId": 101285,
+    "initnum": 26,
     "stats": {
       "vit": 30,
       "str": 31,
@@ -8149,16 +18922,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 23,
       "total": 109
     },
+    "growth": {
+      "total": [
+        4.69,
+        5.38
+      ],
+      "hp": [
+        10.02,
+        11.41
+      ],
+      "atk": [
+        1.89,
+        2.14
+      ],
+      "def": [
+        1.63,
+        1.87
+      ],
+      "agi": [
+        1.16,
+        1.36
+      ]
+    },
+    "lv1": {
+      "hp": [
+        50,
+        61
+      ],
+      "atk": [
+        9,
+        11
+      ],
+      "def": [
+        7,
+        10
+      ],
+      "agi": [
+        5,
+        7
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 70,
       "fire": 30,
       "wind": 0
     },
-    "tier": "精良",
-    "role": "强力输出",
-    "origin": "",
-    "lore": ""
+    "obtainType": "商业珍宠",
+    "role": "血防肉盾"
   },
   {
     "id": "sa_279",
@@ -8170,6 +18981,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 28,
     "raceName": "特殊系",
     "imgId": 101286,
+    "initnum": 26,
     "stats": {
       "vit": 25,
       "str": 37,
@@ -8177,16 +18989,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 23,
       "total": 109
     },
+    "growth": {
+      "total": [
+        4.91,
+        5.6
+      ],
+      "hp": [
+        9.28,
+        10.67
+      ],
+      "atk": [
+        2.16,
+        2.41
+      ],
+      "def": [
+        1.58,
+        1.83
+      ],
+      "agi": [
+        1.16,
+        1.36
+      ]
+    },
+    "lv1": {
+      "hp": [
+        46,
+        57
+      ],
+      "atk": [
+        10,
+        13
+      ],
+      "def": [
+        7,
+        10
+      ],
+      "agi": [
+        5,
+        7
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 0,
       "fire": 70,
       "wind": 30
     },
-    "tier": "精良",
-    "role": "强力输出",
-    "origin": "",
-    "lore": ""
+    "obtainType": "商业珍宠",
+    "role": "高攻战宠"
   },
   {
     "id": "sa_280",
@@ -8198,6 +19048,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 28,
     "raceName": "特殊系",
     "imgId": 101287,
+    "initnum": 26,
     "stats": {
       "vit": 25,
       "str": 33,
@@ -8205,16 +19056,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 29,
       "total": 110
     },
+    "growth": {
+      "total": [
+        4.96,
+        5.66
+      ],
+      "hp": [
+        9.33,
+        10.72
+      ],
+      "atk": [
+        1.97,
+        2.22
+      ],
+      "def": [
+        1.53,
+        1.78
+      ],
+      "agi": [
+        1.46,
+        1.66
+      ]
+    },
+    "lv1": {
+      "hp": [
+        47,
+        58
+      ],
+      "atk": [
+        9,
+        12
+      ],
+      "def": [
+        7,
+        9
+      ],
+      "agi": [
+        7,
+        9
+      ]
+    },
     "elements": {
       "earth": 30,
       "water": 0,
       "fire": 0,
       "wind": 70
     },
-    "tier": "精良",
-    "role": "敏攻爆发",
-    "origin": "",
-    "lore": ""
+    "obtainType": "商业珍宠",
+    "role": "均衡伙伴"
   },
   {
     "id": "sa_281",
@@ -8226,6 +19115,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 28,
     "raceName": "特殊系",
     "imgId": 101412,
+    "initnum": 23,
     "stats": {
       "vit": 26,
       "str": 33,
@@ -8233,15 +19123,59 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 29,
       "total": 106
     },
+    "growth": {
+      "total": [
+        4.7,
+        5.39
+      ],
+      "hp": [
+        9.28,
+        10.67
+      ],
+      "atk": [
+        1.95,
+        2.2
+      ],
+      "def": [
+        1.29,
+        1.53
+      ],
+      "agi": [
+        1.46,
+        1.66
+      ]
+    },
+    "lv1": {
+      "hp": [
+        41,
+        51
+      ],
+      "atk": [
+        8,
+        10
+      ],
+      "def": [
+        5,
+        7
+      ],
+      "agi": [
+        6,
+        8
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 0,
       "fire": 30,
       "wind": 70
     },
-    "tier": "传奇",
-    "role": "敏攻爆发",
-    "origin": "4.0 特殊稀有宠",
+    "obtainType": "商业珍宠",
+    "role": "均衡伙伴",
+    "exclusiveSkill": {
+      "name": "沉默",
+      "desc": "令目标在回合内无法施放魔法与特殊技能，4.0 时代改写 PK 格局的招牌技。"
+    },
+    "origin": "4.0 商业珍宠",
     "lore": "古灵精怪又强到离谱的齐天小猴，专属沉默技能一度改写 PK 格局。"
   },
   {
@@ -8254,6 +19188,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 28,
     "raceName": "特殊系",
     "imgId": 101423,
+    "initnum": 32,
     "stats": {
       "vit": 23,
       "str": 45,
@@ -8261,27 +19196,72 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 35,
       "total": 119
     },
+    "growth": {
+      "total": [
+        5.54,
+        6.23
+      ],
+      "hp": [
+        9.48,
+        10.87
+      ],
+      "atk": [
+        2.54,
+        2.79
+      ],
+      "def": [
+        1.25,
+        1.49
+      ],
+      "agi": [
+        1.76,
+        1.96
+      ]
+    },
+    "lv1": {
+      "hp": [
+        58,
+        72
+      ],
+      "atk": [
+        15,
+        18
+      ],
+      "def": [
+        7,
+        10
+      ],
+      "agi": [
+        10,
+        13
+      ]
+    },
     "elements": {
       "earth": 50,
       "water": 50,
       "fire": 0,
       "wind": 0
     },
-    "tier": "传奇",
-    "role": "敏攻爆发",
-    "origin": "4.0 变身神宠",
-    "lore": "自带酷炫变身能力的狼人战士，是无数老玩家心底的白月光。"
+    "obtainType": "商业珍宠",
+    "role": "攻敏双修",
+    "exclusiveSkill": {
+      "name": "暗月变身",
+      "desc": "战斗中变身为狼人形态，显著提升攻击与敏捷。"
+    },
+    "origin": "4.0 商业变身珍宠",
+    "lore": "自带酷炫暗月变身能力的狼人战士，是无数老玩家心底的白月光。"
   },
   {
     "id": "sa_283",
     "order": 283,
     "gameId": 986,
     "name": "翟贝里恩",
-    "alias": "",
+    "alias": "火魔兽",
     "version": "v60",
     "raceId": 28,
     "raceName": "特殊系",
     "imgId": 101437,
+    "initnum": 39,
     "stats": {
       "vit": 24,
       "str": 44,
@@ -8289,27 +19269,72 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 26,
       "total": 118
     },
+    "growth": {
+      "total": [
+        5.44,
+        6.14
+      ],
+      "hp": [
+        9.58,
+        10.96
+      ],
+      "atk": [
+        2.51,
+        2.76
+      ],
+      "def": [
+        1.62,
+        1.87
+      ],
+      "agi": [
+        1.31,
+        1.51
+      ]
+    },
+    "lv1": {
+      "hp": [
+        72,
+        89
+      ],
+      "atk": [
+        18,
+        22
+      ],
+      "def": [
+        11,
+        15
+      ],
+      "agi": [
+        9,
+        12
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 0,
       "fire": 100,
       "wind": 0
     },
-    "tier": "稀有",
-    "role": "强力输出",
-    "origin": "",
-    "lore": ""
+    "obtainType": "商业珍宠",
+    "role": "高攻战宠",
+    "exclusiveSkill": {
+      "name": "火属性魔法",
+      "desc": "自带高阶火系魔法攻击，无视常规物理防御。"
+    },
+    "origin": "6.0 四魔兽之一",
+    "lore": "纯火属性魔法巨兽，自带高阶火系魔法，无视常规物理防御的暴力代表。"
   },
   {
     "id": "sa_284",
     "order": 284,
     "gameId": 985,
     "name": "赫拉克勒斯",
-    "alias": "",
+    "alias": "地魔兽",
     "version": "v60",
     "raceId": 28,
     "raceName": "特殊系",
     "imgId": 101438,
+    "initnum": 39,
     "stats": {
       "vit": 24,
       "str": 40,
@@ -8317,16 +19342,60 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 26,
       "total": 117
     },
+    "growth": {
+      "total": [
+        5.39,
+        6.08
+      ],
+      "hp": [
+        9.53,
+        10.91
+      ],
+      "atk": [
+        2.33,
+        2.58
+      ],
+      "def": [
+        1.75,
+        2
+      ],
+      "agi": [
+        1.31,
+        1.51
+      ]
+    },
+    "lv1": {
+      "hp": [
+        72,
+        88
+      ],
+      "atk": [
+        17,
+        21
+      ],
+      "def": [
+        12,
+        16
+      ],
+      "agi": [
+        9,
+        12
+      ]
+    },
     "elements": {
       "earth": 100,
       "water": 0,
       "fire": 0,
       "wind": 0
     },
-    "tier": "精良",
-    "role": "强力输出",
-    "origin": "",
-    "lore": ""
+    "obtainType": "商业珍宠",
+    "role": "高攻战宠",
+    "exclusiveSkill": {
+      "name": "地属性魔法",
+      "desc": "自带高阶地系魔法攻击，输出沉稳扎实。"
+    },
+    "origin": "6.0 四魔兽之一",
+    "lore": "纯地属性魔法巨兽，自带地系魔法攻击，攻防厚重稳健。"
   },
   {
     "id": "sa_285",
@@ -8338,6 +19407,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 28,
     "raceName": "特殊系",
     "imgId": 101439,
+    "initnum": 24,
     "stats": {
       "vit": 27,
       "str": 35,
@@ -8345,16 +19415,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 42,
       "total": 124
     },
+    "growth": {
+      "total": [
+        5.64,
+        6.33
+      ],
+      "hp": [
+        10.32,
+        11.71
+      ],
+      "atk": [
+        2.1,
+        2.35
+      ],
+      "def": [
+        1.43,
+        1.68
+      ],
+      "agi": [
+        2.1,
+        2.3
+      ]
+    },
+    "lv1": {
+      "hp": [
+        48,
+        58
+      ],
+      "atk": [
+        9,
+        11
+      ],
+      "def": [
+        6,
+        8
+      ],
+      "agi": [
+        9,
+        11
+      ]
+    },
     "elements": {
       "earth": 30,
       "water": 70,
       "fire": 0,
       "wind": 0
     },
-    "tier": "稀有",
-    "role": "高速先手",
-    "origin": "",
-    "lore": ""
+    "obtainType": "商业珍宠",
+    "role": "高敏先手"
   },
   {
     "id": "sa_286",
@@ -8366,6 +19474,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 28,
     "raceName": "特殊系",
     "imgId": 101440,
+    "initnum": 24,
     "stats": {
       "vit": 24,
       "str": 34,
@@ -8373,16 +19482,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 47,
       "total": 121
     },
+    "growth": {
+      "total": [
+        5.61,
+        6.3
+      ],
+      "hp": [
+        9.73,
+        11.11
+      ],
+      "atk": [
+        2.03,
+        2.28
+      ],
+      "def": [
+        1.23,
+        1.47
+      ],
+      "agi": [
+        2.35,
+        2.55
+      ]
+    },
+    "lv1": {
+      "hp": [
+        45,
+        55
+      ],
+      "atk": [
+        9,
+        11
+      ],
+      "def": [
+        5,
+        7
+      ],
+      "agi": [
+        10,
+        12
+      ]
+    },
     "elements": {
       "earth": 20,
       "water": 0,
       "fire": 0,
       "wind": 80
     },
-    "tier": "稀有",
-    "role": "高速先手",
-    "origin": "",
-    "lore": ""
+    "obtainType": "商业珍宠",
+    "role": "高敏先手"
   },
   {
     "id": "sa_287",
@@ -8394,6 +19541,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 28,
     "raceName": "特殊系",
     "imgId": 101441,
+    "initnum": 27,
     "stats": {
       "vit": 22,
       "str": 43,
@@ -8401,27 +19549,66 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 31,
       "total": 124
     },
+    "growth": {
+      "total": [
+        5.86,
+        6.55
+      ],
+      "hp": [
+        9.58,
+        10.96
+      ],
+      "atk": [
+        2.48,
+        2.73
+      ],
+      "def": [
+        1.82,
+        2.06
+      ],
+      "agi": [
+        1.56,
+        1.76
+      ]
+    },
+    "lv1": {
+      "hp": [
+        50,
+        61
+      ],
+      "atk": [
+        12,
+        15
+      ],
+      "def": [
+        9,
+        11
+      ],
+      "agi": [
+        7,
+        10
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 0,
       "fire": 80,
       "wind": 20
     },
-    "tier": "稀有",
-    "role": "敏攻爆发",
-    "origin": "",
-    "lore": ""
+    "obtainType": "商业珍宠",
+    "role": "攻敏双修"
   },
   {
     "id": "sa_288",
     "order": 288,
     "gameId": 1047,
     "name": "洛奇斯德",
-    "alias": "",
+    "alias": "水魔兽",
     "version": "v60",
     "raceId": 28,
     "raceName": "特殊系",
     "imgId": 101442,
+    "initnum": 39,
     "stats": {
       "vit": 28,
       "str": 41,
@@ -8429,27 +19616,72 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 24,
       "total": 117
     },
+    "growth": {
+      "total": [
+        5.21,
+        5.9
+      ],
+      "hp": [
+        10.12,
+        11.51
+      ],
+      "atk": [
+        2.38,
+        2.62
+      ],
+      "def": [
+        1.62,
+        1.87
+      ],
+      "agi": [
+        1.21,
+        1.41
+      ]
+    },
+    "lv1": {
+      "hp": [
+        76,
+        93
+      ],
+      "atk": [
+        17,
+        21
+      ],
+      "def": [
+        11,
+        15
+      ],
+      "agi": [
+        8,
+        12
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 100,
       "fire": 0,
       "wind": 0
     },
-    "tier": "精良",
-    "role": "强力输出",
-    "origin": "",
-    "lore": ""
+    "obtainType": "商业珍宠",
+    "role": "高攻战宠",
+    "exclusiveSkill": {
+      "name": "滋润的精灵",
+      "desc": "自带全队回血水系魔法，老石器挂机练级与持久战的核心奶宠技能。"
+    },
+    "origin": "6.0 四魔兽之一",
+    "lore": "纯水属性传奇魔兽，自带滋润的精灵全队回血，老玩家公认最实用的练级神宠。"
   },
   {
     "id": "sa_289",
     "order": 289,
     "gameId": 1048,
     "name": "缪那",
-    "alias": "",
+    "alias": "风魔兽",
     "version": "v60",
     "raceId": 28,
     "raceName": "特殊系",
     "imgId": 101443,
+    "initnum": 39,
     "stats": {
       "vit": 23,
       "str": 41,
@@ -8457,16 +19689,60 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 32,
       "total": 118
     },
+    "growth": {
+      "total": [
+        5.49,
+        6.18
+      ],
+      "hp": [
+        9.43,
+        10.82
+      ],
+      "atk": [
+        2.36,
+        2.61
+      ],
+      "def": [
+        1.52,
+        1.76
+      ],
+      "agi": [
+        1.61,
+        1.81
+      ]
+    },
+    "lv1": {
+      "hp": [
+        71,
+        88
+      ],
+      "atk": [
+        17,
+        21
+      ],
+      "def": [
+        10,
+        14
+      ],
+      "agi": [
+        11,
+        15
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 0,
       "fire": 0,
       "wind": 100
     },
-    "tier": "稀有",
-    "role": "敏攻爆发",
-    "origin": "",
-    "lore": ""
+    "obtainType": "商业珍宠",
+    "role": "攻敏双修",
+    "exclusiveSkill": {
+      "name": "风属性魔法",
+      "desc": "自带高阶风系魔法攻击，依靠高敏抢先压制。"
+    },
+    "origin": "6.0 四魔兽之一",
+    "lore": "纯风属性魔法巨兽，凭借高敏捷抢先施放风系魔法压制全场。"
   },
   {
     "id": "sa_290",
@@ -8478,6 +19754,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 28,
     "raceName": "特殊系",
     "imgId": 101493,
+    "initnum": 29,
     "stats": {
       "vit": 24,
       "str": 44,
@@ -8485,16 +19762,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 27,
       "total": 121
     },
+    "growth": {
+      "total": [
+        5.61,
+        6.3
+      ],
+      "hp": [
+        9.73,
+        11.11
+      ],
+      "atk": [
+        2.52,
+        2.77
+      ],
+      "def": [
+        1.72,
+        1.97
+      ],
+      "agi": [
+        1.36,
+        1.56
+      ]
+    },
+    "lv1": {
+      "hp": [
+        54,
+        67
+      ],
+      "atk": [
+        13,
+        16
+      ],
+      "def": [
+        9,
+        12
+      ],
+      "agi": [
+        7,
+        9
+      ]
+    },
     "elements": {
       "earth": 70,
       "water": 0,
       "fire": 0,
       "wind": 30
     },
-    "tier": "稀有",
-    "role": "强力输出",
-    "origin": "",
-    "lore": ""
+    "obtainType": "商业珍宠",
+    "role": "高攻战宠"
   },
   {
     "id": "sa_291",
@@ -8506,6 +19821,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 28,
     "raceName": "特殊系",
     "imgId": 101494,
+    "initnum": 29,
     "stats": {
       "vit": 31,
       "str": 43,
@@ -8513,16 +19829,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 27,
       "total": 121
     },
+    "growth": {
+      "total": [
+        5.29,
+        5.99
+      ],
+      "hp": [
+        10.77,
+        12.15
+      ],
+      "atk": [
+        2.48,
+        2.73
+      ],
+      "def": [
+        1.45,
+        1.7
+      ],
+      "agi": [
+        1.36,
+        1.56
+      ]
+    },
+    "lv1": {
+      "hp": [
+        60,
+        73
+      ],
+      "atk": [
+        13,
+        16
+      ],
+      "def": [
+        7,
+        10
+      ],
+      "agi": [
+        7,
+        9
+      ]
+    },
     "elements": {
       "earth": 30,
       "water": 70,
       "fire": 0,
       "wind": 0
     },
-    "tier": "稀有",
-    "role": "强力输出",
-    "origin": "",
-    "lore": ""
+    "obtainType": "商业珍宠",
+    "role": "高攻战宠"
   },
   {
     "id": "sa_292",
@@ -8534,6 +19888,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 28,
     "raceName": "特殊系",
     "imgId": 101495,
+    "initnum": 29,
     "stats": {
       "vit": 25,
       "str": 46,
@@ -8541,16 +19896,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 31,
       "total": 121
     },
+    "growth": {
+      "total": [
+        5.56,
+        6.25
+      ],
+      "hp": [
+        9.88,
+        11.26
+      ],
+      "atk": [
+        2.6,
+        2.85
+      ],
+      "def": [
+        1.4,
+        1.65
+      ],
+      "agi": [
+        1.56,
+        1.76
+      ]
+    },
+    "lv1": {
+      "hp": [
+        55,
+        68
+      ],
+      "atk": [
+        14,
+        17
+      ],
+      "def": [
+        7,
+        10
+      ],
+      "agi": [
+        8,
+        11
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 30,
       "fire": 70,
       "wind": 0
     },
-    "tier": "稀有",
-    "role": "敏攻爆发",
-    "origin": "",
-    "lore": ""
+    "obtainType": "商业珍宠",
+    "role": "攻敏双修"
   },
   {
     "id": "sa_293",
@@ -8562,6 +19955,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 28,
     "raceName": "特殊系",
     "imgId": 101496,
+    "initnum": 29,
     "stats": {
       "vit": 24,
       "str": 42,
@@ -8569,16 +19963,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 36,
       "total": 121
     },
+    "growth": {
+      "total": [
+        5.61,
+        6.3
+      ],
+      "hp": [
+        9.73,
+        11.11
+      ],
+      "atk": [
+        2.41,
+        2.66
+      ],
+      "def": [
+        1.39,
+        1.63
+      ],
+      "agi": [
+        1.81,
+        2
+      ]
+    },
+    "lv1": {
+      "hp": [
+        54,
+        67
+      ],
+      "atk": [
+        13,
+        16
+      ],
+      "def": [
+        7,
+        10
+      ],
+      "agi": [
+        9,
+        12
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 0,
       "fire": 30,
       "wind": 70
     },
-    "tier": "稀有",
-    "role": "敏攻爆发",
-    "origin": "",
-    "lore": ""
+    "obtainType": "商业珍宠",
+    "role": "攻敏双修"
   },
   {
     "id": "sa_294",
@@ -8590,6 +20022,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 28,
     "raceName": "特殊系",
     "imgId": 101572,
+    "initnum": 29,
     "stats": {
       "vit": 23,
       "str": 43,
@@ -8597,16 +20030,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 23,
       "total": 123
     },
+    "growth": {
+      "total": [
+        5.76,
+        6.45
+      ],
+      "hp": [
+        9.68,
+        11.06
+      ],
+      "atk": [
+        2.5,
+        2.75
+      ],
+      "def": [
+        2.1,
+        2.35
+      ],
+      "agi": [
+        1.16,
+        1.36
+      ]
+    },
+    "lv1": {
+      "hp": [
+        54,
+        66
+      ],
+      "atk": [
+        13,
+        16
+      ],
+      "def": [
+        11,
+        14
+      ],
+      "agi": [
+        6,
+        8
+      ]
+    },
     "elements": {
       "earth": 90,
       "water": 10,
       "fire": 0,
       "wind": 0
     },
-    "tier": "稀有",
-    "role": "强力输出",
-    "origin": "",
-    "lore": ""
+    "obtainType": "商业珍宠",
+    "role": "高攻战宠"
   },
   {
     "id": "sa_295",
@@ -8618,6 +20089,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 28,
     "raceName": "特殊系",
     "imgId": 101573,
+    "initnum": 29,
     "stats": {
       "vit": 36,
       "str": 42,
@@ -8625,16 +20097,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 24,
       "total": 124
     },
+    "growth": {
+      "total": [
+        5.23,
+        5.93
+      ],
+      "hp": [
+        11.66,
+        13.04
+      ],
+      "atk": [
+        2.46,
+        2.7
+      ],
+      "def": [
+        1.57,
+        1.81
+      ],
+      "agi": [
+        1.21,
+        1.41
+      ]
+    },
+    "lv1": {
+      "hp": [
+        66,
+        78
+      ],
+      "atk": [
+        13,
+        16
+      ],
+      "def": [
+        8,
+        11
+      ],
+      "agi": [
+        6,
+        8
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 90,
       "fire": 10,
       "wind": 0
     },
-    "tier": "稀有",
-    "role": "强力输出",
-    "origin": "",
-    "lore": ""
+    "obtainType": "商业珍宠",
+    "role": "高攻战宠"
   },
   {
     "id": "sa_296",
@@ -8646,6 +20156,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 28,
     "raceName": "特殊系",
     "imgId": 101574,
+    "initnum": 29,
     "stats": {
       "vit": 25,
       "str": 48,
@@ -8653,16 +20164,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 26,
       "total": 118
     },
+    "growth": {
+      "total": [
+        5.4,
+        6.09
+      ],
+      "hp": [
+        9.73,
+        11.11
+      ],
+      "atk": [
+        2.69,
+        2.94
+      ],
+      "def": [
+        1.4,
+        1.64
+      ],
+      "agi": [
+        1.31,
+        1.51
+      ]
+    },
+    "lv1": {
+      "hp": [
+        54,
+        67
+      ],
+      "atk": [
+        14,
+        17
+      ],
+      "def": [
+        7,
+        10
+      ],
+      "agi": [
+        6,
+        9
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 0,
       "fire": 90,
       "wind": 10
     },
-    "tier": "稀有",
-    "role": "强力输出",
-    "origin": "",
-    "lore": ""
+    "obtainType": "商业珍宠",
+    "role": "高攻战宠"
   },
   {
     "id": "sa_297",
@@ -8674,6 +20223,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 28,
     "raceName": "特殊系",
     "imgId": 101575,
+    "initnum": 29,
     "stats": {
       "vit": 24,
       "str": 43,
@@ -8681,16 +20231,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 40,
       "total": 126
     },
+    "growth": {
+      "total": [
+        5.88,
+        6.57
+      ],
+      "hp": [
+        9.97,
+        11.36
+      ],
+      "atk": [
+        2.47,
+        2.72
+      ],
+      "def": [
+        1.4,
+        1.65
+      ],
+      "agi": [
+        2,
+        2.2
+      ]
+    },
+    "lv1": {
+      "hp": [
+        56,
+        68
+      ],
+      "atk": [
+        13,
+        16
+      ],
+      "def": [
+        7,
+        10
+      ],
+      "agi": [
+        11,
+        13
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 0,
       "fire": 10,
       "wind": 90
     },
-    "tier": "稀有",
-    "role": "敏攻爆发",
-    "origin": "",
-    "lore": ""
+    "obtainType": "商业珍宠",
+    "role": "攻敏双修"
   },
   {
     "id": "sa_298",
@@ -8702,6 +20290,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 28,
     "raceName": "特殊系",
     "imgId": 101578,
+    "initnum": 23,
     "stats": {
       "vit": 26,
       "str": 30,
@@ -8709,16 +20298,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 34,
       "total": 114
     },
+    "growth": {
+      "total": [
+        5.14,
+        5.83
+      ],
+      "hp": [
+        9.68,
+        11.06
+      ],
+      "atk": [
+        1.85,
+        2.1
+      ],
+      "def": [
+        1.58,
+        1.83
+      ],
+      "agi": [
+        1.71,
+        1.91
+      ]
+    },
+    "lv1": {
+      "hp": [
+        43,
+        53
+      ],
+      "atk": [
+        7,
+        10
+      ],
+      "def": [
+        6,
+        8
+      ],
+      "agi": [
+        7,
+        9
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 0,
       "fire": 20,
       "wind": 80
     },
-    "tier": "精良",
-    "role": "高速先手",
-    "origin": "",
-    "lore": ""
+    "obtainType": "商业珍宠",
+    "role": "高敏先手"
   },
   {
     "id": "sa_299",
@@ -8730,6 +20357,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 28,
     "raceName": "特殊系",
     "imgId": 101607,
+    "initnum": 29,
     "stats": {
       "vit": 23,
       "str": 43,
@@ -8737,16 +20365,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 28,
       "total": 122
     },
+    "growth": {
+      "total": [
+        5.7,
+        6.4
+      ],
+      "hp": [
+        9.63,
+        11.01
+      ],
+      "atk": [
+        2.48,
+        2.73
+      ],
+      "def": [
+        1.81,
+        2.06
+      ],
+      "agi": [
+        1.41,
+        1.61
+      ]
+    },
+    "lv1": {
+      "hp": [
+        54,
+        66
+      ],
+      "atk": [
+        13,
+        16
+      ],
+      "def": [
+        9,
+        12
+      ],
+      "agi": [
+        7,
+        10
+      ]
+    },
     "elements": {
       "earth": 80,
       "water": 20,
       "fire": 0,
       "wind": 0
     },
-    "tier": "稀有",
-    "role": "敏攻爆发",
-    "origin": "",
-    "lore": ""
+    "obtainType": "商业珍宠",
+    "role": "高攻战宠"
   },
   {
     "id": "sa_300",
@@ -8758,6 +20424,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 28,
     "raceName": "特殊系",
     "imgId": 101608,
+    "initnum": 29,
     "stats": {
       "vit": 32,
       "str": 42,
@@ -8765,16 +20432,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 28,
       "total": 124
     },
+    "growth": {
+      "total": [
+        5.41,
+        6.11
+      ],
+      "hp": [
+        11.06,
+        12.45
+      ],
+      "atk": [
+        2.45,
+        2.69
+      ],
+      "def": [
+        1.56,
+        1.8
+      ],
+      "agi": [
+        1.41,
+        1.61
+      ]
+    },
+    "lv1": {
+      "hp": [
+        62,
+        75
+      ],
+      "atk": [
+        13,
+        16
+      ],
+      "def": [
+        8,
+        11
+      ],
+      "agi": [
+        7,
+        10
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 80,
       "fire": 20,
       "wind": 0
     },
-    "tier": "稀有",
-    "role": "敏攻爆发",
-    "origin": "",
-    "lore": ""
+    "obtainType": "商业珍宠",
+    "role": "高攻战宠"
   },
   {
     "id": "sa_301",
@@ -8786,6 +20491,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 28,
     "raceName": "特殊系",
     "imgId": 101609,
+    "initnum": 29,
     "stats": {
       "vit": 25,
       "str": 47,
@@ -8793,16 +20499,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 29,
       "total": 122
     },
+    "growth": {
+      "total": [
+        5.62,
+        6.31
+      ],
+      "hp": [
+        9.92,
+        11.31
+      ],
+      "atk": [
+        2.66,
+        2.9
+      ],
+      "def": [
+        1.5,
+        1.75
+      ],
+      "agi": [
+        1.46,
+        1.66
+      ]
+    },
+    "lv1": {
+      "hp": [
+        55,
+        68
+      ],
+      "atk": [
+        14,
+        17
+      ],
+      "def": [
+        7,
+        10
+      ],
+      "agi": [
+        7,
+        10
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 0,
       "fire": 80,
       "wind": 20
     },
-    "tier": "稀有",
-    "role": "敏攻爆发",
-    "origin": "",
-    "lore": ""
+    "obtainType": "商业珍宠",
+    "role": "攻敏双修"
   },
   {
     "id": "sa_302",
@@ -8814,6 +20558,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 28,
     "raceName": "特殊系",
     "imgId": 101610,
+    "initnum": 29,
     "stats": {
       "vit": 24,
       "str": 43,
@@ -8821,16 +20566,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 35,
       "total": 122
     },
+    "growth": {
+      "total": [
+        5.66,
+        6.35
+      ],
+      "hp": [
+        9.78,
+        11.16
+      ],
+      "atk": [
+        2.46,
+        2.71
+      ],
+      "def": [
+        1.44,
+        1.69
+      ],
+      "agi": [
+        1.76,
+        1.96
+      ]
+    },
+    "lv1": {
+      "hp": [
+        55,
+        67
+      ],
+      "atk": [
+        13,
+        16
+      ],
+      "def": [
+        7,
+        10
+      ],
+      "agi": [
+        9,
+        12
+      ]
+    },
     "elements": {
       "earth": 20,
       "water": 0,
       "fire": 0,
       "wind": 80
     },
-    "tier": "稀有",
-    "role": "敏攻爆发",
-    "origin": "",
-    "lore": ""
+    "obtainType": "商业珍宠",
+    "role": "攻敏双修"
   },
   {
     "id": "sa_303",
@@ -8842,6 +20625,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 28,
     "raceName": "特殊系",
     "imgId": 101612,
+    "initnum": 29,
     "stats": {
       "vit": 25,
       "str": 30,
@@ -8849,16 +20633,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 10,
       "total": 119
     },
+    "growth": {
+      "total": [
+        5.45,
+        6.15
+      ],
+      "hp": [
+        9.78,
+        11.16
+      ],
+      "atk": [
+        1.93,
+        2.18
+      ],
+      "def": [
+        3,
+        3.25
+      ],
+      "agi": [
+        0.52,
+        0.72
+      ]
+    },
+    "lv1": {
+      "hp": [
+        55,
+        67
+      ],
+      "atk": [
+        10,
+        13
+      ],
+      "def": [
+        16,
+        19
+      ],
+      "agi": [
+        2,
+        4
+      ]
+    },
     "elements": {
       "earth": 90,
       "water": 10,
       "fire": 0,
       "wind": 0
     },
-    "tier": "稀有",
-    "role": "血牛肉盾",
-    "origin": "",
-    "lore": ""
+    "obtainType": "商业珍宠",
+    "role": "血防肉盾"
   },
   {
     "id": "sa_304",
@@ -8870,6 +20692,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 28,
     "raceName": "特殊系",
     "imgId": 101613,
+    "initnum": 29,
     "stats": {
       "vit": 54,
       "str": 40,
@@ -8877,16 +20700,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 30,
       "total": 154
     },
+    "growth": {
+      "total": [
+        5.82,
+        6.49
+      ],
+      "hp": [
+        15.18,
+        16.51
+      ],
+      "atk": [
+        2.4,
+        2.64
+      ],
+      "def": [
+        1.97,
+        2.21
+      ],
+      "agi": [
+        1.45,
+        1.64
+      ]
+    },
+    "lv1": {
+      "hp": [
+        90,
+        102
+      ],
+      "atk": [
+        13,
+        16
+      ],
+      "def": [
+        11,
+        14
+      ],
+      "agi": [
+        8,
+        10
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 90,
       "fire": 10,
       "wind": 0
     },
-    "tier": "传奇",
-    "role": "血牛肉盾",
-    "origin": "",
-    "lore": ""
+    "obtainType": "商业珍宠",
+    "role": "高攻战宠"
   },
   {
     "id": "sa_305",
@@ -8898,6 +20759,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 28,
     "raceName": "特殊系",
     "imgId": 101614,
+    "initnum": 29,
     "stats": {
       "vit": 27,
       "str": 54,
@@ -8905,16 +20767,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 30,
       "total": 121
     },
+    "growth": {
+      "total": [
+        5.47,
+        6.17
+      ],
+      "hp": [
+        10.17,
+        11.56
+      ],
+      "atk": [
+        2.96,
+        3.21
+      ],
+      "def": [
+        1,
+        1.25
+      ],
+      "agi": [
+        1.51,
+        1.71
+      ]
+    },
+    "lv1": {
+      "hp": [
+        57,
+        69
+      ],
+      "atk": [
+        16,
+        19
+      ],
+      "def": [
+        4,
+        7
+      ],
+      "agi": [
+        8,
+        10
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 0,
       "fire": 90,
       "wind": 10
     },
-    "tier": "稀有",
-    "role": "敏攻爆发",
-    "origin": "",
-    "lore": ""
+    "obtainType": "商业珍宠",
+    "role": "攻敏双修"
   },
   {
     "id": "sa_306",
@@ -8926,6 +20826,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 28,
     "raceName": "特殊系",
     "imgId": 101615,
+    "initnum": 29,
     "stats": {
       "vit": 25,
       "str": 30,
@@ -8933,27 +20834,66 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 54,
       "total": 119
     },
+    "growth": {
+      "total": [
+        5.45,
+        6.15
+      ],
+      "hp": [
+        9.78,
+        11.16
+      ],
+      "atk": [
+        1.82,
+        2.07
+      ],
+      "def": [
+        0.93,
+        1.18
+      ],
+      "agi": [
+        2.7,
+        2.9
+      ]
+    },
+    "lv1": {
+      "hp": [
+        55,
+        67
+      ],
+      "atk": [
+        9,
+        12
+      ],
+      "def": [
+        4,
+        7
+      ],
+      "agi": [
+        15,
+        17
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 0,
       "fire": 10,
       "wind": 90
     },
-    "tier": "稀有",
-    "role": "高速先手",
-    "origin": "",
-    "lore": ""
+    "obtainType": "商业珍宠",
+    "role": "高敏先手"
   },
   {
     "id": "sa_307",
     "order": 307,
     "gameId": 933,
     "name": "菲奇亚",
-    "alias": "",
+    "alias": "朱雀",
     "version": "v60",
     "raceId": 28,
     "raceName": "特殊系",
     "imgId": 101616,
+    "initnum": 30,
     "stats": {
       "vit": 32,
       "str": 64,
@@ -8961,16 +20901,56 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 32,
       "total": 141
     },
+    "growth": {
+      "total": [
+        6.08,
+        6.75
+      ],
+      "hp": [
+        11.42,
+        12.75
+      ],
+      "atk": [
+        3.36,
+        3.6
+      ],
+      "def": [
+        1.18,
+        1.42
+      ],
+      "agi": [
+        1.54,
+        1.73
+      ]
+    },
+    "lv1": {
+      "hp": [
+        69,
+        82
+      ],
+      "atk": [
+        20,
+        23
+      ],
+      "def": [
+        6,
+        9
+      ],
+      "agi": [
+        9,
+        11
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 0,
       "fire": 100,
       "wind": 0
     },
-    "tier": "传奇",
-    "role": "敏攻爆发",
-    "origin": "",
-    "lore": ""
+    "obtainType": "商业珍宠",
+    "role": "攻敏双修",
+    "origin": "6.0 四圣兽之一",
+    "lore": "纯火属性四圣兽之一，赤焰双翼展翅如虹，兼具顶尖攻击与敏捷成长。"
   },
   {
     "id": "sa_308",
@@ -8982,6 +20962,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 28,
     "raceName": "特殊系",
     "imgId": 101617,
+    "initnum": 29,
     "stats": {
       "vit": 30,
       "str": 39,
@@ -8989,16 +20970,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 27,
       "total": 123
     },
+    "growth": {
+      "total": [
+        5.45,
+        6.14
+      ],
+      "hp": [
+        10.72,
+        12.1
+      ],
+      "atk": [
+        2.31,
+        2.56
+      ],
+      "def": [
+        1.78,
+        2.02
+      ],
+      "agi": [
+        1.36,
+        1.56
+      ]
+    },
+    "lv1": {
+      "hp": [
+        60,
+        73
+      ],
+      "atk": [
+        12,
+        15
+      ],
+      "def": [
+        9,
+        12
+      ],
+      "agi": [
+        7,
+        9
+      ]
+    },
     "elements": {
       "earth": 20,
       "water": 80,
       "fire": 0,
       "wind": 0
     },
-    "tier": "稀有",
-    "role": "强力输出",
-    "origin": "",
-    "lore": ""
+    "obtainType": "商业珍宠",
+    "role": "高攻战宠"
   },
   {
     "id": "sa_309",
@@ -9010,6 +21029,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 28,
     "raceName": "特殊系",
     "imgId": 101618,
+    "initnum": 29,
     "stats": {
       "vit": 24,
       "str": 42,
@@ -9017,16 +21037,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 39,
       "total": 123
     },
+    "growth": {
+      "total": [
+        5.71,
+        6.41
+      ],
+      "hp": [
+        9.83,
+        11.21
+      ],
+      "atk": [
+        2.41,
+        2.66
+      ],
+      "def": [
+        1.35,
+        1.59
+      ],
+      "agi": [
+        1.96,
+        2.15
+      ]
+    },
+    "lv1": {
+      "hp": [
+        55,
+        67
+      ],
+      "atk": [
+        13,
+        16
+      ],
+      "def": [
+        6,
+        9
+      ],
+      "agi": [
+        10,
+        13
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 0,
       "fire": 20,
       "wind": 80
     },
-    "tier": "稀有",
-    "role": "敏攻爆发",
-    "origin": "",
-    "lore": ""
+    "obtainType": "商业珍宠",
+    "role": "攻敏双修"
   },
   {
     "id": "sa_310",
@@ -9038,6 +21096,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 28,
     "raceName": "特殊系",
     "imgId": 101713,
+    "initnum": 23,
     "stats": {
       "vit": 33,
       "str": 42,
@@ -9045,16 +21104,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 24,
       "total": 125
     },
+    "growth": {
+      "total": [
+        5.42,
+        6.12
+      ],
+      "hp": [
+        11.26,
+        12.65
+      ],
+      "atk": [
+        2.46,
+        2.71
+      ],
+      "def": [
+        1.75,
+        2
+      ],
+      "agi": [
+        1.21,
+        1.41
+      ]
+    },
+    "lv1": {
+      "hp": [
+        50,
+        60
+      ],
+      "atk": [
+        10,
+        13
+      ],
+      "def": [
+        7,
+        9
+      ],
+      "agi": [
+        5,
+        7
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 50,
       "fire": 50,
       "wind": 0
     },
-    "tier": "稀有",
-    "role": "强力输出",
-    "origin": "",
-    "lore": ""
+    "obtainType": "商业珍宠",
+    "role": "高攻战宠"
   },
   {
     "id": "sa_311",
@@ -9066,6 +21163,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 28,
     "raceName": "特殊系",
     "imgId": 101714,
+    "initnum": 23,
     "stats": {
       "vit": 30,
       "str": 42,
@@ -9073,16 +21171,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 26,
       "total": 124
     },
+    "growth": {
+      "total": [
+        5.5,
+        6.19
+      ],
+      "hp": [
+        10.77,
+        12.15
+      ],
+      "atk": [
+        2.45,
+        2.7
+      ],
+      "def": [
+        1.74,
+        1.99
+      ],
+      "agi": [
+        1.31,
+        1.51
+      ]
+    },
+    "lv1": {
+      "hp": [
+        48,
+        58
+      ],
+      "atk": [
+        10,
+        12
+      ],
+      "def": [
+        7,
+        9
+      ],
+      "agi": [
+        5,
+        7
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 0,
       "fire": 50,
       "wind": 50
     },
-    "tier": "稀有",
-    "role": "强力输出",
-    "origin": "",
-    "lore": ""
+    "obtainType": "商业珍宠",
+    "role": "高攻战宠"
   },
   {
     "id": "sa_312",
@@ -9094,6 +21230,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 28,
     "raceName": "特殊系",
     "imgId": 101719,
+    "initnum": 23,
     "stats": {
       "vit": 27,
       "str": 37,
@@ -9101,16 +21238,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 29,
       "total": 118
     },
+    "growth": {
+      "total": [
+        5.31,
+        6
+      ],
+      "hp": [
+        10.02,
+        11.41
+      ],
+      "atk": [
+        2.19,
+        2.44
+      ],
+      "def": [
+        1.66,
+        1.9
+      ],
+      "agi": [
+        1.46,
+        1.66
+      ]
+    },
+    "lv1": {
+      "hp": [
+        44,
+        54
+      ],
+      "atk": [
+        9,
+        11
+      ],
+      "def": [
+        6,
+        9
+      ],
+      "agi": [
+        6,
+        8
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 0,
       "fire": 50,
       "wind": 50
     },
-    "tier": "稀有",
-    "role": "敏攻爆发",
-    "origin": "",
-    "lore": ""
+    "obtainType": "商业珍宠",
+    "role": "攻敏双修"
   },
   {
     "id": "sa_313",
@@ -9122,6 +21297,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 28,
     "raceName": "特殊系",
     "imgId": 101720,
+    "initnum": 23,
     "stats": {
       "vit": 29,
       "str": 37,
@@ -9129,16 +21305,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 27,
       "total": 118
     },
+    "growth": {
+      "total": [
+        5.22,
+        5.91
+      ],
+      "hp": [
+        10.32,
+        11.71
+      ],
+      "atk": [
+        2.2,
+        2.44
+      ],
+      "def": [
+        1.66,
+        1.91
+      ],
+      "agi": [
+        1.36,
+        1.56
+      ]
+    },
+    "lv1": {
+      "hp": [
+        46,
+        56
+      ],
+      "atk": [
+        9,
+        11
+      ],
+      "def": [
+        7,
+        9
+      ],
+      "agi": [
+        5,
+        7
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 50,
       "fire": 50,
       "wind": 0
     },
-    "tier": "稀有",
-    "role": "强力输出",
-    "origin": "",
-    "lore": ""
+    "obtainType": "商业珍宠",
+    "role": "高攻战宠"
   },
   {
     "id": "sa_314",
@@ -9150,6 +21364,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 28,
     "raceName": "特殊系",
     "imgId": 101725,
+    "initnum": 29,
     "stats": {
       "vit": 26,
       "str": 46,
@@ -9157,16 +21372,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 32,
       "total": 135
     },
+    "growth": {
+      "total": [
+        6.03,
+        6.69
+      ],
+      "hp": [
+        10.28,
+        11.61
+      ],
+      "atk": [
+        2.56,
+        2.8
+      ],
+      "def": [
+        1.92,
+        2.16
+      ],
+      "agi": [
+        1.54,
+        1.73
+      ]
+    },
+    "lv1": {
+      "hp": [
+        60,
+        73
+      ],
+      "atk": [
+        14,
+        17
+      ],
+      "def": [
+        10,
+        13
+      ],
+      "agi": [
+        8,
+        11
+      ]
+    },
     "elements": {
       "earth": 80,
       "water": 20,
       "fire": 0,
       "wind": 0
     },
-    "tier": "传奇",
-    "role": "敏攻爆发",
-    "origin": "",
-    "lore": ""
+    "obtainType": "商业珍宠",
+    "role": "攻敏双修"
   },
   {
     "id": "sa_315",
@@ -9178,6 +21431,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 28,
     "raceName": "特殊系",
     "imgId": 101726,
+    "initnum": 29,
     "stats": {
       "vit": 38,
       "str": 44,
@@ -9185,16 +21439,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 34,
       "total": 139
     },
+    "growth": {
+      "total": [
+        5.72,
+        6.39
+      ],
+      "hp": [
+        12.18,
+        13.51
+      ],
+      "atk": [
+        2.49,
+        2.73
+      ],
+      "def": [
+        1.59,
+        1.83
+      ],
+      "agi": [
+        1.64,
+        1.83
+      ]
+    },
+    "lv1": {
+      "hp": [
+        72,
+        84
+      ],
+      "atk": [
+        14,
+        17
+      ],
+      "def": [
+        8,
+        11
+      ],
+      "agi": [
+        9,
+        11
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 80,
       "fire": 20,
       "wind": 0
     },
-    "tier": "传奇",
-    "role": "敏攻爆发",
-    "origin": "",
-    "lore": ""
+    "obtainType": "商业珍宠",
+    "role": "攻敏双修"
   },
   {
     "id": "sa_316",
@@ -9206,6 +21498,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 28,
     "raceName": "特殊系",
     "imgId": 101727,
+    "initnum": 29,
     "stats": {
       "vit": 26,
       "str": 51,
@@ -9213,16 +21506,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 34,
       "total": 133
     },
+    "growth": {
+      "total": [
+        5.92,
+        6.59
+      ],
+      "hp": [
+        10.19,
+        11.52
+      ],
+      "atk": [
+        2.76,
+        3
+      ],
+      "def": [
+        1.52,
+        1.76
+      ],
+      "agi": [
+        1.64,
+        1.83
+      ]
+    },
+    "lv1": {
+      "hp": [
+        60,
+        72
+      ],
+      "atk": [
+        15,
+        18
+      ],
+      "def": [
+        8,
+        11
+      ],
+      "agi": [
+        9,
+        11
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 0,
       "fire": 80,
       "wind": 20
     },
-    "tier": "稀有",
-    "role": "敏攻爆发",
-    "origin": "",
-    "lore": ""
+    "obtainType": "商业珍宠",
+    "role": "攻敏双修"
   },
   {
     "id": "sa_317",
@@ -9234,6 +21565,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 28,
     "raceName": "特殊系",
     "imgId": 101728,
+    "initnum": 29,
     "stats": {
       "vit": 24,
       "str": 46,
@@ -9241,16 +21573,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 43,
       "total": 136
     },
+    "growth": {
+      "total": [
+        6.16,
+        6.83
+      ],
+      "hp": [
+        10.05,
+        11.38
+      ],
+      "atk": [
+        2.54,
+        2.78
+      ],
+      "def": [
+        1.56,
+        1.79
+      ],
+      "agi": [
+        2.07,
+        2.26
+      ]
+    },
+    "lv1": {
+      "hp": [
+        59,
+        71
+      ],
+      "atk": [
+        14,
+        17
+      ],
+      "def": [
+        8,
+        11
+      ],
+      "agi": [
+        11,
+        14
+      ]
+    },
     "elements": {
       "earth": 20,
       "water": 0,
       "fire": 0,
       "wind": 80
     },
-    "tier": "传奇",
-    "role": "敏攻爆发",
-    "origin": "",
-    "lore": ""
+    "obtainType": "商业珍宠",
+    "role": "攻敏双修"
   },
   {
     "id": "sa_318",
@@ -9262,6 +21632,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 28,
     "raceName": "特殊系",
     "imgId": 101736,
+    "initnum": 30,
     "stats": {
       "vit": 27,
       "str": 53,
@@ -9269,16 +21640,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 36,
       "total": 139
     },
+    "growth": {
+      "total": [
+        6.19,
+        6.86
+      ],
+      "hp": [
+        10.62,
+        11.95
+      ],
+      "atk": [
+        2.87,
+        3.11
+      ],
+      "def": [
+        1.59,
+        1.83
+      ],
+      "agi": [
+        1.73,
+        1.92
+      ]
+    },
+    "lv1": {
+      "hp": [
+        64,
+        77
+      ],
+      "atk": [
+        17,
+        20
+      ],
+      "def": [
+        9,
+        12
+      ],
+      "agi": [
+        10,
+        12
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 0,
       "fire": 90,
       "wind": 10
     },
-    "tier": "传奇",
-    "role": "敏攻爆发",
-    "origin": "",
-    "lore": ""
+    "obtainType": "商业珍宠",
+    "role": "攻敏双修"
   },
   {
     "id": "sa_319",
@@ -9290,6 +21699,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 28,
     "raceName": "特殊系",
     "imgId": 101737,
+    "initnum": 30,
     "stats": {
       "vit": 39,
       "str": 44,
@@ -9297,16 +21707,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 35,
       "total": 144
     },
+    "growth": {
+      "total": [
+        5.94,
+        6.6
+      ],
+      "hp": [
+        12.56,
+        13.89
+      ],
+      "atk": [
+        2.51,
+        2.75
+      ],
+      "def": [
+        1.74,
+        1.98
+      ],
+      "agi": [
+        1.69,
+        1.88
+      ]
+    },
+    "lv1": {
+      "hp": [
+        77,
+        90
+      ],
+      "atk": [
+        14,
+        17
+      ],
+      "def": [
+        10,
+        13
+      ],
+      "agi": [
+        9,
+        12
+      ]
+    },
     "elements": {
       "earth": 10,
       "water": 90,
       "fire": 0,
       "wind": 0
     },
-    "tier": "传奇",
-    "role": "敏攻爆发",
-    "origin": "",
-    "lore": ""
+    "obtainType": "商业珍宠",
+    "role": "攻敏双修"
   },
   {
     "id": "sa_320",
@@ -9318,6 +21766,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 28,
     "raceName": "特殊系",
     "imgId": 101743,
+    "initnum": 27,
     "stats": {
       "vit": 32,
       "str": 40,
@@ -9325,16 +21774,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 30,
       "total": 128
     },
+    "growth": {
+      "total": [
+        5.63,
+        6.32
+      ],
+      "hp": [
+        11.26,
+        12.65
+      ],
+      "atk": [
+        2.37,
+        2.62
+      ],
+      "def": [
+        1.75,
+        2
+      ],
+      "agi": [
+        1.51,
+        1.71
+      ]
+    },
+    "lv1": {
+      "hp": [
+        59,
+        71
+      ],
+      "atk": [
+        12,
+        14
+      ],
+      "def": [
+        8,
+        11
+      ],
+      "agi": [
+        7,
+        9
+      ]
+    },
     "elements": {
       "earth": 90,
       "water": 10,
       "fire": 0,
       "wind": 0
     },
-    "tier": "稀有",
-    "role": "敏攻爆发",
-    "origin": "",
-    "lore": ""
+    "obtainType": "商业珍宠",
+    "role": "攻敏双修"
   },
   {
     "id": "sa_321",
@@ -9346,6 +21833,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 28,
     "raceName": "特殊系",
     "imgId": 101744,
+    "initnum": 27,
     "stats": {
       "vit": 28,
       "str": 45,
@@ -9353,16 +21841,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 32,
       "total": 127
     },
+    "growth": {
+      "total": [
+        5.75,
+        6.45
+      ],
+      "hp": [
+        10.62,
+        12
+      ],
+      "atk": [
+        2.59,
+        2.83
+      ],
+      "def": [
+        1.56,
+        1.81
+      ],
+      "agi": [
+        1.61,
+        1.81
+      ]
+    },
+    "lv1": {
+      "hp": [
+        55,
+        67
+      ],
+      "atk": [
+        13,
+        15
+      ],
+      "def": [
+        7,
+        10
+      ],
+      "agi": [
+        8,
+        10
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 0,
       "fire": 90,
       "wind": 10
     },
-    "tier": "稀有",
-    "role": "敏攻爆发",
-    "origin": "",
-    "lore": ""
+    "obtainType": "商业珍宠",
+    "role": "攻敏双修"
   },
   {
     "id": "sa_322",
@@ -9374,6 +21900,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 28,
     "raceName": "特殊系",
     "imgId": 101748,
+    "initnum": 23,
     "stats": {
       "vit": 28,
       "str": 31,
@@ -9381,16 +21908,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 36,
       "total": 118
     },
+    "growth": {
+      "total": [
+        5.26,
+        5.96
+      ],
+      "hp": [
+        10.17,
+        11.56
+      ],
+      "atk": [
+        1.91,
+        2.15
+      ],
+      "def": [
+        1.55,
+        1.8
+      ],
+      "agi": [
+        1.81,
+        2
+      ]
+    },
+    "lv1": {
+      "hp": [
+        45,
+        55
+      ],
+      "atk": [
+        8,
+        10
+      ],
+      "def": [
+        6,
+        8
+      ],
+      "agi": [
+        7,
+        9
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 0,
       "fire": 20,
       "wind": 80
     },
-    "tier": "稀有",
-    "role": "血敏先手",
-    "origin": "",
-    "lore": ""
+    "obtainType": "商业珍宠",
+    "role": "高敏先手"
   },
   {
     "id": "sa_323",
@@ -9402,6 +21967,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 28,
     "raceName": "特殊系",
     "imgId": 101761,
+    "initnum": 24,
     "stats": {
       "vit": 28,
       "str": 28,
@@ -9409,16 +21975,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 36,
       "total": 113
     },
+    "growth": {
+      "total": [
+        4.99,
+        5.69
+      ],
+      "hp": [
+        9.92,
+        11.31
+      ],
+      "atk": [
+        1.75,
+        2
+      ],
+      "def": [
+        1.44,
+        1.68
+      ],
+      "agi": [
+        1.81,
+        2
+      ]
+    },
+    "lv1": {
+      "hp": [
+        46,
+        56
+      ],
+      "atk": [
+        7,
+        10
+      ],
+      "def": [
+        6,
+        8
+      ],
+      "agi": [
+        8,
+        10
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 0,
       "fire": 20,
       "wind": 80
     },
-    "tier": "精良",
-    "role": "血敏先手",
-    "origin": "",
-    "lore": ""
+    "obtainType": "商业珍宠",
+    "role": "高敏先手"
   },
   {
     "id": "sa_324",
@@ -9430,6 +22034,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 28,
     "raceName": "特殊系",
     "imgId": 101762,
+    "initnum": 33,
     "stats": {
       "vit": 27,
       "str": 41,
@@ -9437,16 +22042,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 28,
       "total": 125
     },
+    "growth": {
+      "total": [
+        5.69,
+        6.38
+      ],
+      "hp": [
+        10.37,
+        11.76
+      ],
+      "atk": [
+        2.41,
+        2.65
+      ],
+      "def": [
+        1.87,
+        2.12
+      ],
+      "agi": [
+        1.41,
+        1.61
+      ]
+    },
+    "lv1": {
+      "hp": [
+        66,
+        80
+      ],
+      "atk": [
+        15,
+        18
+      ],
+      "def": [
+        11,
+        14
+      ],
+      "agi": [
+        8,
+        11
+      ]
+    },
     "elements": {
       "earth": 80,
       "water": 20,
       "fire": 0,
       "wind": 0
     },
-    "tier": "稀有",
-    "role": "敏攻爆发",
-    "origin": "",
-    "lore": ""
+    "obtainType": "商业珍宠",
+    "role": "高攻战宠"
   },
   {
     "id": "sa_325",
@@ -9458,6 +22101,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 28,
     "raceName": "特殊系",
     "imgId": 101763,
+    "initnum": 33,
     "stats": {
       "vit": 31,
       "str": 45,
@@ -9465,16 +22109,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 26,
       "total": 125
     },
+    "growth": {
+      "total": [
+        5.51,
+        6.2
+      ],
+      "hp": [
+        10.96,
+        12.35
+      ],
+      "atk": [
+        2.59,
+        2.84
+      ],
+      "def": [
+        1.61,
+        1.86
+      ],
+      "agi": [
+        1.31,
+        1.51
+      ]
+    },
+    "lv1": {
+      "hp": [
+        70,
+        84
+      ],
+      "atk": [
+        16,
+        19
+      ],
+      "def": [
+        9,
+        13
+      ],
+      "agi": [
+        7,
+        10
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 80,
       "fire": 20,
       "wind": 0
     },
-    "tier": "稀有",
-    "role": "强力输出",
-    "origin": "",
-    "lore": ""
+    "obtainType": "商业珍宠",
+    "role": "高攻战宠"
   },
   {
     "id": "sa_326",
@@ -9486,6 +22168,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 28,
     "raceName": "特殊系",
     "imgId": 101764,
+    "initnum": 33,
     "stats": {
       "vit": 24,
       "str": 48,
@@ -9493,16 +22176,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 31,
       "total": 125
     },
+    "growth": {
+      "total": [
+        5.82,
+        6.52
+      ],
+      "hp": [
+        9.92,
+        11.31
+      ],
+      "atk": [
+        2.71,
+        2.96
+      ],
+      "def": [
+        1.55,
+        1.8
+      ],
+      "agi": [
+        1.56,
+        1.76
+      ]
+    },
+    "lv1": {
+      "hp": [
+        63,
+        77
+      ],
+      "atk": [
+        17,
+        20
+      ],
+      "def": [
+        9,
+        12
+      ],
+      "agi": [
+        9,
+        12
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 0,
       "fire": 80,
       "wind": 20
     },
-    "tier": "稀有",
-    "role": "敏攻爆发",
-    "origin": "",
-    "lore": ""
+    "obtainType": "商业珍宠",
+    "role": "攻敏双修"
   },
   {
     "id": "sa_327",
@@ -9514,6 +22235,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 28,
     "raceName": "特殊系",
     "imgId": 101765,
+    "initnum": 33,
     "stats": {
       "vit": 23,
       "str": 41,
@@ -9521,16 +22243,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 36,
       "total": 125
     },
+    "growth": {
+      "total": [
+        5.87,
+        6.56
+      ],
+      "hp": [
+        9.78,
+        11.16
+      ],
+      "atk": [
+        2.39,
+        2.63
+      ],
+      "def": [
+        1.67,
+        1.92
+      ],
+      "agi": [
+        1.81,
+        2
+      ]
+    },
+    "lv1": {
+      "hp": [
+        62,
+        76
+      ],
+      "atk": [
+        14,
+        18
+      ],
+      "def": [
+        10,
+        13
+      ],
+      "agi": [
+        11,
+        14
+      ]
+    },
     "elements": {
       "earth": 20,
       "water": 0,
       "fire": 0,
       "wind": 80
     },
-    "tier": "稀有",
-    "role": "敏攻爆发",
-    "origin": "",
-    "lore": ""
+    "obtainType": "商业珍宠",
+    "role": "攻敏双修"
   },
   {
     "id": "sa_328",
@@ -9542,6 +22302,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 28,
     "raceName": "特殊系",
     "imgId": 101816,
+    "initnum": 40,
     "stats": {
       "vit": 23,
       "str": 37,
@@ -9549,16 +22310,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 50,
       "total": 119
     },
+    "growth": {
+      "total": [
+        5.54,
+        6.23
+      ],
+      "hp": [
+        9.48,
+        10.87
+      ],
+      "atk": [
+        2.14,
+        2.39
+      ],
+      "def": [
+        0.9,
+        1.14
+      ],
+      "agi": [
+        2.5,
+        2.7
+      ]
+    },
+    "lv1": {
+      "hp": [
+        73,
+        90
+      ],
+      "atk": [
+        16,
+        20
+      ],
+      "def": [
+        6,
+        10
+      ],
+      "agi": [
+        19,
+        22
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 0,
       "fire": 0,
       "wind": 100
     },
-    "tier": "稀有",
-    "role": "高速先手",
-    "origin": "",
-    "lore": ""
+    "obtainType": "商业珍宠",
+    "role": "攻敏双修"
   },
   {
     "id": "sa_329",
@@ -9570,6 +22369,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 28,
     "raceName": "特殊系",
     "imgId": 101866,
+    "initnum": 27,
     "stats": {
       "vit": 33,
       "str": 40,
@@ -9577,16 +22377,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 33,
       "total": 137
     },
+    "growth": {
+      "total": [
+        5.83,
+        6.5
+      ],
+      "hp": [
+        11.38,
+        12.71
+      ],
+      "atk": [
+        2.31,
+        2.55
+      ],
+      "def": [
+        1.93,
+        2.16
+      ],
+      "agi": [
+        1.59,
+        1.78
+      ]
+    },
+    "lv1": {
+      "hp": [
+        62,
+        74
+      ],
+      "atk": [
+        12,
+        14
+      ],
+      "def": [
+        10,
+        12
+      ],
+      "agi": [
+        8,
+        10
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 100,
       "fire": 0,
       "wind": 0
     },
-    "tier": "传奇",
-    "role": "敏攻爆发",
-    "origin": "",
-    "lore": ""
+    "obtainType": "商业珍宠",
+    "role": "攻敏双修"
   },
   {
     "id": "sa_330",
@@ -9598,6 +22436,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 28,
     "raceName": "特殊系",
     "imgId": 101867,
+    "initnum": 26,
     "stats": {
       "vit": 38,
       "str": 40,
@@ -9605,16 +22444,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 37,
       "total": 130
     },
+    "growth": {
+      "total": [
+        5.25,
+        5.92
+      ],
+      "hp": [
+        11.76,
+        13.09
+      ],
+      "atk": [
+        2.27,
+        2.51
+      ],
+      "def": [
+        1.2,
+        1.44
+      ],
+      "agi": [
+        1.78,
+        1.97
+      ]
+    },
+    "lv1": {
+      "hp": [
+        62,
+        73
+      ],
+      "atk": [
+        11,
+        14
+      ],
+      "def": [
+        5,
+        8
+      ],
+      "agi": [
+        9,
+        11
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 0,
       "fire": 70,
       "wind": 30
     },
-    "tier": "稀有",
-    "role": "敏攻爆发",
-    "origin": "",
-    "lore": ""
+    "obtainType": "商业珍宠",
+    "role": "攻敏双修"
   },
   {
     "id": "sa_331",
@@ -9626,6 +22503,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 28,
     "raceName": "特殊系",
     "imgId": 101868,
+    "initnum": 26,
     "stats": {
       "vit": 42,
       "str": 35,
@@ -9633,16 +22511,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 34,
       "total": 131
     },
+    "growth": {
+      "total": [
+        5.13,
+        5.8
+      ],
+      "hp": [
+        12.37,
+        13.7
+      ],
+      "atk": [
+        2.07,
+        2.3
+      ],
+      "def": [
+        1.43,
+        1.66
+      ],
+      "agi": [
+        1.64,
+        1.83
+      ]
+    },
+    "lv1": {
+      "hp": [
+        65,
+        76
+      ],
+      "atk": [
+        10,
+        13
+      ],
+      "def": [
+        6,
+        9
+      ],
+      "agi": [
+        8,
+        10
+      ]
+    },
     "elements": {
       "earth": 70,
       "water": 30,
       "fire": 0,
       "wind": 0
     },
-    "tier": "稀有",
-    "role": "均衡发展",
-    "origin": "",
-    "lore": ""
+    "obtainType": "商业珍宠",
+    "role": "高攻战宠"
   },
   {
     "id": "sa_332",
@@ -9654,6 +22570,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 28,
     "raceName": "特殊系",
     "imgId": 101869,
+    "initnum": 23,
     "stats": {
       "vit": 26,
       "str": 36,
@@ -9661,16 +22578,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 34,
       "total": 117
     },
+    "growth": {
+      "total": [
+        5.3,
+        5.99
+      ],
+      "hp": [
+        9.83,
+        11.21
+      ],
+      "atk": [
+        2.13,
+        2.38
+      ],
+      "def": [
+        1.46,
+        1.71
+      ],
+      "agi": [
+        1.71,
+        1.91
+      ]
+    },
+    "lv1": {
+      "hp": [
+        43,
+        53
+      ],
+      "atk": [
+        9,
+        11
+      ],
+      "def": [
+        6,
+        8
+      ],
+      "agi": [
+        7,
+        9
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 0,
       "fire": 30,
       "wind": 70
     },
-    "tier": "精良",
-    "role": "敏攻爆发",
-    "origin": "",
-    "lore": ""
+    "obtainType": "商业珍宠",
+    "role": "攻敏双修"
   },
   {
     "id": "sa_333",
@@ -9682,6 +22637,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 28,
     "raceName": "特殊系",
     "imgId": 101870,
+    "initnum": 23,
     "stats": {
       "vit": 29,
       "str": 33,
@@ -9689,16 +22645,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 29,
       "total": 116
     },
+    "growth": {
+      "total": [
+        5.11,
+        5.8
+      ],
+      "hp": [
+        10.22,
+        11.61
+      ],
+      "atk": [
+        2,
+        2.25
+      ],
+      "def": [
+        1.65,
+        1.89
+      ],
+      "agi": [
+        1.46,
+        1.66
+      ]
+    },
+    "lv1": {
+      "hp": [
+        45,
+        55
+      ],
+      "atk": [
+        8,
+        10
+      ],
+      "def": [
+        6,
+        9
+      ],
+      "agi": [
+        6,
+        8
+      ]
+    },
     "elements": {
       "earth": 70,
       "water": 30,
       "fire": 0,
       "wind": 0
     },
-    "tier": "精良",
-    "role": "敏攻爆发",
-    "origin": "",
-    "lore": ""
+    "obtainType": "商业珍宠",
+    "role": "血防肉盾"
   },
   {
     "id": "sa_334",
@@ -9710,6 +22704,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 28,
     "raceName": "特殊系",
     "imgId": 101872,
+    "initnum": 27,
     "stats": {
       "vit": 27,
       "str": 47,
@@ -9717,16 +22712,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 35,
       "total": 131
     },
+    "growth": {
+      "total": [
+        5.77,
+        6.44
+      ],
+      "hp": [
+        10.24,
+        11.57
+      ],
+      "atk": [
+        2.58,
+        2.82
+      ],
+      "def": [
+        1.51,
+        1.75
+      ],
+      "agi": [
+        1.69,
+        1.88
+      ]
+    },
+    "lv1": {
+      "hp": [
+        56,
+        67
+      ],
+      "atk": [
+        13,
+        16
+      ],
+      "def": [
+        7,
+        10
+      ],
+      "agi": [
+        8,
+        11
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 0,
       "fire": 80,
       "wind": 20
     },
-    "tier": "稀有",
-    "role": "敏攻爆发",
-    "origin": "",
-    "lore": ""
+    "obtainType": "商业珍宠",
+    "role": "攻敏双修"
   },
   {
     "id": "sa_335",
@@ -9738,6 +22771,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 28,
     "raceName": "特殊系",
     "imgId": 101873,
+    "initnum": 27,
     "stats": {
       "vit": 30,
       "str": 42,
@@ -9745,16 +22779,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 32,
       "total": 131
     },
+    "growth": {
+      "total": [
+        5.65,
+        6.31
+      ],
+      "hp": [
+        10.66,
+        11.99
+      ],
+      "atk": [
+        2.37,
+        2.61
+      ],
+      "def": [
+        1.73,
+        1.97
+      ],
+      "agi": [
+        1.54,
+        1.73
+      ]
+    },
+    "lv1": {
+      "hp": [
+        58,
+        70
+      ],
+      "atk": [
+        12,
+        15
+      ],
+      "def": [
+        8,
+        11
+      ],
+      "agi": [
+        8,
+        10
+      ]
+    },
     "elements": {
       "earth": 80,
       "water": 20,
       "fire": 0,
       "wind": 0
     },
-    "tier": "稀有",
-    "role": "敏攻爆发",
-    "origin": "",
-    "lore": ""
+    "obtainType": "商业珍宠",
+    "role": "攻敏双修"
   },
   {
     "id": "sa_336",
@@ -9766,6 +22838,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 28,
     "raceName": "特殊系",
     "imgId": 101875,
+    "initnum": 27,
     "stats": {
       "vit": 33,
       "str": 49,
@@ -9773,16 +22846,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 36,
       "total": 139
     },
+    "growth": {
+      "total": [
+        5.94,
+        6.6
+      ],
+      "hp": [
+        11.47,
+        12.8
+      ],
+      "atk": [
+        2.7,
+        2.94
+      ],
+      "def": [
+        1.5,
+        1.74
+      ],
+      "agi": [
+        1.73,
+        1.92
+      ]
+    },
+    "lv1": {
+      "hp": [
+        63,
+        74
+      ],
+      "atk": [
+        14,
+        17
+      ],
+      "def": [
+        7,
+        10
+      ],
+      "agi": [
+        9,
+        11
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 90,
       "fire": 10,
       "wind": 0
     },
-    "tier": "传奇",
-    "role": "敏攻爆发",
-    "origin": "",
-    "lore": ""
+    "obtainType": "商业珍宠",
+    "role": "攻敏双修"
   },
   {
     "id": "sa_337",
@@ -9794,6 +22905,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 28,
     "raceName": "特殊系",
     "imgId": 101879,
+    "initnum": 23,
     "stats": {
       "vit": 24,
       "str": 48,
@@ -9801,16 +22913,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 24,
       "total": 122
     },
+    "growth": {
+      "total": [
+        5.66,
+        6.35
+      ],
+      "hp": [
+        9.78,
+        11.16
+      ],
+      "atk": [
+        2.71,
+        2.96
+      ],
+      "def": [
+        1.73,
+        1.98
+      ],
+      "agi": [
+        1.21,
+        1.41
+      ]
+    },
+    "lv1": {
+      "hp": [
+        43,
+        53
+      ],
+      "atk": [
+        11,
+        14
+      ],
+      "def": [
+        7,
+        9
+      ],
+      "agi": [
+        5,
+        7
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 0,
       "fire": 80,
       "wind": 20
     },
-    "tier": "稀有",
-    "role": "强力输出",
-    "origin": "",
-    "lore": ""
+    "obtainType": "商业珍宠",
+    "role": "高攻战宠"
   },
   {
     "id": "sa_338",
@@ -9822,6 +22972,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 28,
     "raceName": "特殊系",
     "imgId": 101880,
+    "initnum": 23,
     "stats": {
       "vit": 31,
       "str": 44,
@@ -9829,16 +22980,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 21,
       "total": 126
     },
+    "growth": {
+      "total": [
+        5.57,
+        6.26
+      ],
+      "hp": [
+        11.01,
+        12.4
+      ],
+      "atk": [
+        2.56,
+        2.81
+      ],
+      "def": [
+        1.94,
+        2.19
+      ],
+      "agi": [
+        1.06,
+        1.26
+      ]
+    },
+    "lv1": {
+      "hp": [
+        49,
+        59
+      ],
+      "atk": [
+        11,
+        13
+      ],
+      "def": [
+        8,
+        10
+      ],
+      "agi": [
+        4,
+        6
+      ]
+    },
     "elements": {
       "earth": 80,
       "water": 20,
       "fire": 0,
       "wind": 0
     },
-    "tier": "稀有",
-    "role": "强力输出",
-    "origin": "",
-    "lore": ""
+    "obtainType": "商业珍宠",
+    "role": "高攻战宠"
   },
   {
     "id": "sa_339",
@@ -9850,6 +23039,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 28,
     "raceName": "特殊系",
     "imgId": 101881,
+    "initnum": 27,
     "stats": {
       "vit": 29,
       "str": 50,
@@ -9857,16 +23047,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 28,
       "total": 135
     },
+    "growth": {
+      "total": [
+        5.9,
+        6.56
+      ],
+      "hp": [
+        10.71,
+        12.04
+      ],
+      "atk": [
+        2.74,
+        2.98
+      ],
+      "def": [
+        1.8,
+        2.04
+      ],
+      "agi": [
+        1.35,
+        1.54
+      ]
+    },
+    "lv1": {
+      "hp": [
+        58,
+        70
+      ],
+      "atk": [
+        14,
+        17
+      ],
+      "def": [
+        9,
+        12
+      ],
+      "agi": [
+        7,
+        9
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 40,
       "fire": 60,
       "wind": 0
     },
-    "tier": "传奇",
-    "role": "敏攻爆发",
-    "origin": "",
-    "lore": ""
+    "obtainType": "商业珍宠",
+    "role": "高攻战宠"
   },
   {
     "id": "sa_340",
@@ -9878,6 +23106,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 28,
     "raceName": "特殊系",
     "imgId": 101882,
+    "initnum": 27,
     "stats": {
       "vit": 31,
       "str": 48,
@@ -9885,16 +23114,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 24,
       "total": 134
     },
+    "growth": {
+      "total": [
+        5.76,
+        6.42
+      ],
+      "hp": [
+        10.95,
+        12.28
+      ],
+      "atk": [
+        2.66,
+        2.9
+      ],
+      "def": [
+        1.93,
+        2.17
+      ],
+      "agi": [
+        1.16,
+        1.35
+      ]
+    },
+    "lv1": {
+      "hp": [
+        60,
+        71
+      ],
+      "atk": [
+        14,
+        16
+      ],
+      "def": [
+        10,
+        12
+      ],
+      "agi": [
+        5,
+        8
+      ]
+    },
     "elements": {
       "earth": 80,
       "water": 0,
       "fire": 0,
       "wind": 20
     },
-    "tier": "稀有",
-    "role": "强力输出",
-    "origin": "",
-    "lore": ""
+    "obtainType": "商业珍宠",
+    "role": "高攻战宠"
   },
   {
     "id": "sa_341",
@@ -9906,6 +23173,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 28,
     "raceName": "特殊系",
     "imgId": 101955,
+    "initnum": 32,
     "stats": {
       "vit": 29,
       "str": 38,
@@ -9913,16 +23181,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 28,
       "total": 122
     },
+    "growth": {
+      "total": [
+        5.44,
+        6.13
+      ],
+      "hp": [
+        10.52,
+        11.9
+      ],
+      "atk": [
+        2.26,
+        2.51
+      ],
+      "def": [
+        1.77,
+        2.02
+      ],
+      "agi": [
+        1.41,
+        1.61
+      ]
+    },
+    "lv1": {
+      "hp": [
+        65,
+        79
+      ],
+      "atk": [
+        13,
+        16
+      ],
+      "def": [
+        10,
+        13
+      ],
+      "agi": [
+        8,
+        11
+      ]
+    },
     "elements": {
       "earth": 80,
       "water": 20,
       "fire": 0,
       "wind": 0
     },
-    "tier": "稀有",
-    "role": "敏攻爆发",
-    "origin": "",
-    "lore": ""
+    "obtainType": "商业珍宠",
+    "role": "高攻战宠"
   },
   {
     "id": "sa_342",
@@ -9934,6 +23240,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 28,
     "raceName": "特殊系",
     "imgId": 101953,
+    "initnum": 32,
     "stats": {
       "vit": 30,
       "str": 39,
@@ -9941,16 +23248,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 30,
       "total": 122
     },
+    "growth": {
+      "total": [
+        5.39,
+        6.09
+      ],
+      "hp": [
+        10.67,
+        12.05
+      ],
+      "atk": [
+        2.3,
+        2.55
+      ],
+      "def": [
+        1.59,
+        1.83
+      ],
+      "agi": [
+        1.51,
+        1.71
+      ]
+    },
+    "lv1": {
+      "hp": [
+        66,
+        80
+      ],
+      "atk": [
+        13,
+        17
+      ],
+      "def": [
+        9,
+        12
+      ],
+      "agi": [
+        8,
+        11
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 90,
       "fire": 10,
       "wind": 0
     },
-    "tier": "稀有",
-    "role": "敏攻爆发",
-    "origin": "",
-    "lore": ""
+    "obtainType": "商业珍宠",
+    "role": "攻敏双修"
   },
   {
     "id": "sa_343",
@@ -9962,6 +23307,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 28,
     "raceName": "特殊系",
     "imgId": 101956,
+    "initnum": 32,
     "stats": {
       "vit": 26,
       "str": 43,
@@ -9969,16 +23315,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 30,
       "total": 119
     },
+    "growth": {
+      "total": [
+        5.41,
+        6.1
+      ],
+      "hp": [
+        9.92,
+        11.31
+      ],
+      "atk": [
+        2.46,
+        2.71
+      ],
+      "def": [
+        1.44,
+        1.68
+      ],
+      "agi": [
+        1.51,
+        1.71
+      ]
+    },
+    "lv1": {
+      "hp": [
+        61,
+        75
+      ],
+      "atk": [
+        14,
+        18
+      ],
+      "def": [
+        8,
+        11
+      ],
+      "agi": [
+        8,
+        11
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 0,
       "fire": 80,
       "wind": 20
     },
-    "tier": "稀有",
-    "role": "敏攻爆发",
-    "origin": "",
-    "lore": ""
+    "obtainType": "商业珍宠",
+    "role": "攻敏双修"
   },
   {
     "id": "sa_344",
@@ -9990,6 +23374,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 28,
     "raceName": "特殊系",
     "imgId": 101954,
+    "initnum": 32,
     "stats": {
       "vit": 25,
       "str": 39,
@@ -9997,16 +23382,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 37,
       "total": 121
     },
+    "growth": {
+      "total": [
+        5.56,
+        6.25
+      ],
+      "hp": [
+        9.88,
+        11.26
+      ],
+      "atk": [
+        2.28,
+        2.52
+      ],
+      "def": [
+        1.43,
+        1.68
+      ],
+      "agi": [
+        1.86,
+        2.05
+      ]
+    },
+    "lv1": {
+      "hp": [
+        61,
+        75
+      ],
+      "atk": [
+        13,
+        16
+      ],
+      "def": [
+        8,
+        11
+      ],
+      "agi": [
+        11,
+        14
+      ]
+    },
     "elements": {
       "earth": 10,
       "water": 0,
       "fire": 0,
       "wind": 90
     },
-    "tier": "稀有",
-    "role": "敏攻爆发",
-    "origin": "",
-    "lore": ""
+    "obtainType": "商业珍宠",
+    "role": "攻敏双修"
   },
   {
     "id": "sa_345",
@@ -10018,6 +23441,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 30,
     "raceName": "熊系",
     "imgId": 101444,
+    "initnum": 26,
     "stats": {
       "vit": 28,
       "str": 35,
@@ -10025,16 +23449,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 21,
       "total": 108
     },
+    "growth": {
+      "total": [
+        4.72,
+        5.41
+      ],
+      "hp": [
+        9.68,
+        11.06
+      ],
+      "atk": [
+        2.07,
+        2.32
+      ],
+      "def": [
+        1.58,
+        1.83
+      ],
+      "agi": [
+        1.06,
+        1.26
+      ]
+    },
+    "lv1": {
+      "hp": [
+        48,
+        60
+      ],
+      "atk": [
+        10,
+        12
+      ],
+      "def": [
+        7,
+        10
+      ],
+      "agi": [
+        4,
+        7
+      ]
+    },
     "elements": {
       "earth": 60,
       "water": 0,
       "fire": 0,
       "wind": 40
     },
-    "tier": "精良",
-    "role": "强力输出",
-    "origin": "",
-    "lore": ""
+    "obtainType": "融合二代",
+    "role": "高攻战宠"
   },
   {
     "id": "sa_346",
@@ -10046,6 +23508,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 30,
     "raceName": "熊系",
     "imgId": 101445,
+    "initnum": 26,
     "stats": {
       "vit": 32,
       "str": 34,
@@ -10053,16 +23516,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 23,
       "total": 108
     },
+    "growth": {
+      "total": [
+        4.54,
+        5.23
+      ],
+      "hp": [
+        10.27,
+        11.66
+      ],
+      "atk": [
+        2.02,
+        2.27
+      ],
+      "def": [
+        1.36,
+        1.6
+      ],
+      "agi": [
+        1.16,
+        1.36
+      ]
+    },
+    "lv1": {
+      "hp": [
+        52,
+        63
+      ],
+      "atk": [
+        9,
+        12
+      ],
+      "def": [
+        6,
+        8
+      ],
+      "agi": [
+        5,
+        7
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 90,
       "fire": 10,
       "wind": 0
     },
-    "tier": "精良",
-    "role": "强力输出",
-    "origin": "",
-    "lore": ""
+    "obtainType": "融合二代",
+    "role": "血防肉盾"
   },
   {
     "id": "sa_347",
@@ -10074,6 +23575,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 30,
     "raceName": "熊系",
     "imgId": 101446,
+    "initnum": 26,
     "stats": {
       "vit": 30,
       "str": 39,
@@ -10081,16 +23583,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 23,
       "total": 108
     },
+    "growth": {
+      "total": [
+        4.63,
+        5.32
+      ],
+      "hp": [
+        9.97,
+        11.36
+      ],
+      "atk": [
+        2.25,
+        2.49
+      ],
+      "def": [
+        1.22,
+        1.47
+      ],
+      "agi": [
+        1.16,
+        1.36
+      ]
+    },
+    "lv1": {
+      "hp": [
+        50,
+        61
+      ],
+      "atk": [
+        10,
+        13
+      ],
+      "def": [
+        5,
+        8
+      ],
+      "agi": [
+        5,
+        7
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 50,
       "fire": 50,
       "wind": 0
     },
-    "tier": "精良",
-    "role": "强力输出",
-    "origin": "",
-    "lore": ""
+    "obtainType": "融合二代",
+    "role": "高攻战宠"
   },
   {
     "id": "sa_348",
@@ -10102,6 +23642,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 30,
     "raceName": "熊系",
     "imgId": 101447,
+    "initnum": 26,
     "stats": {
       "vit": 30,
       "str": 35,
@@ -10109,16 +23650,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 26,
       "total": 108
     },
+    "growth": {
+      "total": [
+        4.63,
+        5.32
+      ],
+      "hp": [
+        9.97,
+        11.36
+      ],
+      "atk": [
+        2.06,
+        2.31
+      ],
+      "def": [
+        1.26,
+        1.51
+      ],
+      "agi": [
+        1.31,
+        1.51
+      ]
+    },
+    "lv1": {
+      "hp": [
+        50,
+        61
+      ],
+      "atk": [
+        10,
+        12
+      ],
+      "def": [
+        5,
+        8
+      ],
+      "agi": [
+        6,
+        8
+      ]
+    },
     "elements": {
       "earth": 10,
       "water": 0,
       "fire": 0,
       "wind": 90
     },
-    "tier": "精良",
-    "role": "强力输出",
-    "origin": "",
-    "lore": ""
+    "obtainType": "融合二代",
+    "role": "高攻战宠"
   },
   {
     "id": "sa_349",
@@ -10130,6 +23709,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 31,
     "raceName": "三头蛇",
     "imgId": 101448,
+    "initnum": 27,
     "stats": {
       "vit": 25,
       "str": 36,
@@ -10137,16 +23717,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 24,
       "total": 112
     },
+    "growth": {
+      "total": [
+        5.07,
+        5.76
+      ],
+      "hp": [
+        9.43,
+        10.82
+      ],
+      "atk": [
+        2.13,
+        2.38
+      ],
+      "def": [
+        1.73,
+        1.98
+      ],
+      "agi": [
+        1.21,
+        1.41
+      ]
+    },
+    "lv1": {
+      "hp": [
+        49,
+        61
+      ],
+      "atk": [
+        10,
+        13
+      ],
+      "def": [
+        8,
+        11
+      ],
+      "agi": [
+        5,
+        8
+      ]
+    },
     "elements": {
       "earth": 70,
       "water": 0,
       "fire": 0,
       "wind": 30
     },
-    "tier": "精良",
-    "role": "强力输出",
-    "origin": "",
-    "lore": ""
+    "obtainType": "融合二代",
+    "role": "高攻战宠"
   },
   {
     "id": "sa_350",
@@ -10158,6 +23776,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 31,
     "raceName": "三头蛇",
     "imgId": 101449,
+    "initnum": 27,
     "stats": {
       "vit": 29,
       "str": 35,
@@ -10165,16 +23784,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 23,
       "total": 113
     },
+    "growth": {
+      "total": [
+        4.95,
+        5.64
+      ],
+      "hp": [
+        10.07,
+        11.46
+      ],
+      "atk": [
+        2.09,
+        2.34
+      ],
+      "def": [
+        1.69,
+        1.94
+      ],
+      "agi": [
+        1.16,
+        1.36
+      ]
+    },
+    "lv1": {
+      "hp": [
+        52,
+        64
+      ],
+      "atk": [
+        10,
+        13
+      ],
+      "def": [
+        8,
+        11
+      ],
+      "agi": [
+        5,
+        8
+      ]
+    },
     "elements": {
       "earth": 30,
       "water": 70,
       "fire": 0,
       "wind": 0
     },
-    "tier": "精良",
-    "role": "强力输出",
-    "origin": "",
-    "lore": ""
+    "obtainType": "融合二代",
+    "role": "高攻战宠"
   },
   {
     "id": "sa_351",
@@ -10186,6 +23843,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 31,
     "raceName": "三头蛇",
     "imgId": 101450,
+    "initnum": 27,
     "stats": {
       "vit": 28,
       "str": 39,
@@ -10193,16 +23851,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 23,
       "total": 113
     },
+    "growth": {
+      "total": [
+        4.99,
+        5.69
+      ],
+      "hp": [
+        9.92,
+        11.31
+      ],
+      "atk": [
+        2.27,
+        2.52
+      ],
+      "def": [
+        1.56,
+        1.81
+      ],
+      "agi": [
+        1.16,
+        1.36
+      ]
+    },
+    "lv1": {
+      "hp": [
+        52,
+        63
+      ],
+      "atk": [
+        11,
+        14
+      ],
+      "def": [
+        7,
+        10
+      ],
+      "agi": [
+        5,
+        8
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 30,
       "fire": 70,
       "wind": 0
     },
-    "tier": "精良",
-    "role": "强力输出",
-    "origin": "",
-    "lore": ""
+    "obtainType": "融合二代",
+    "role": "高攻战宠"
   },
   {
     "id": "sa_352",
@@ -10214,6 +23910,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 31,
     "raceName": "三头蛇",
     "imgId": 101451,
+    "initnum": 27,
     "stats": {
       "vit": 25,
       "str": 38,
@@ -10221,16 +23918,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 26,
       "total": 112
     },
+    "growth": {
+      "total": [
+        5.07,
+        5.76
+      ],
+      "hp": [
+        9.43,
+        10.82
+      ],
+      "atk": [
+        2.21,
+        2.46
+      ],
+      "def": [
+        1.55,
+        1.79
+      ],
+      "agi": [
+        1.31,
+        1.51
+      ]
+    },
+    "lv1": {
+      "hp": [
+        49,
+        61
+      ],
+      "atk": [
+        11,
+        13
+      ],
+      "def": [
+        7,
+        10
+      ],
+      "agi": [
+        6,
+        8
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 0,
       "fire": 30,
       "wind": 70
     },
-    "tier": "精良",
-    "role": "强力输出",
-    "origin": "",
-    "lore": ""
+    "obtainType": "融合二代",
+    "role": "高攻战宠"
   },
   {
     "id": "sa_353",
@@ -10242,6 +23977,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 32,
     "raceName": "海龙系",
     "imgId": 101452,
+    "initnum": 25,
     "stats": {
       "vit": 34,
       "str": 29,
@@ -10249,16 +23985,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 17,
       "total": 108
     },
+    "growth": {
+      "total": [
+        4.45,
+        5.15
+      ],
+      "hp": [
+        10.57,
+        11.95
+      ],
+      "atk": [
+        1.82,
+        2.06
+      ],
+      "def": [
+        1.77,
+        2.02
+      ],
+      "agi": [
+        0.87,
+        1.06
+      ]
+    },
+    "lv1": {
+      "hp": [
+        51,
+        62
+      ],
+      "atk": [
+        8,
+        10
+      ],
+      "def": [
+        8,
+        10
+      ],
+      "agi": [
+        3,
+        6
+      ]
+    },
     "elements": {
       "earth": 80,
       "water": 20,
       "fire": 0,
       "wind": 0
     },
-    "tier": "精良",
-    "role": "血牛肉盾",
-    "origin": "",
-    "lore": ""
+    "obtainType": "融合二代",
+    "role": "血防肉盾"
   },
   {
     "id": "sa_354",
@@ -10270,6 +24044,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 32,
     "raceName": "海龙系",
     "imgId": 101453,
+    "initnum": 25,
     "stats": {
       "vit": 36,
       "str": 29,
@@ -10277,16 +24052,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 18,
       "total": 109
     },
+    "growth": {
+      "total": [
+        4.42,
+        5.11
+      ],
+      "hp": [
+        10.91,
+        12.3
+      ],
+      "atk": [
+        1.82,
+        2.07
+      ],
+      "def": [
+        1.68,
+        1.93
+      ],
+      "agi": [
+        0.92,
+        1.11
+      ]
+    },
+    "lv1": {
+      "hp": [
+        53,
+        64
+      ],
+      "atk": [
+        8,
+        10
+      ],
+      "def": [
+        7,
+        10
+      ],
+      "agi": [
+        4,
+        6
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 80,
       "fire": 20,
       "wind": 0
     },
-    "tier": "精良",
-    "role": "血牛肉盾",
-    "origin": "",
-    "lore": ""
+    "obtainType": "融合二代",
+    "role": "血防肉盾"
   },
   {
     "id": "sa_355",
@@ -10298,6 +24111,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 32,
     "raceName": "海龙系",
     "imgId": 101454,
+    "initnum": 25,
     "stats": {
       "vit": 34,
       "str": 31,
@@ -10305,16 +24119,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 18,
       "total": 109
     },
+    "growth": {
+      "total": [
+        4.51,
+        5.2
+      ],
+      "hp": [
+        10.62,
+        12
+      ],
+      "atk": [
+        1.91,
+        2.15
+      ],
+      "def": [
+        1.68,
+        1.93
+      ],
+      "agi": [
+        0.92,
+        1.11
+      ]
+    },
+    "lv1": {
+      "hp": [
+        51,
+        62
+      ],
+      "atk": [
+        8,
+        11
+      ],
+      "def": [
+        7,
+        10
+      ],
+      "agi": [
+        4,
+        6
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 0,
       "fire": 80,
       "wind": 20
     },
-    "tier": "精良",
-    "role": "血牛肉盾",
-    "origin": "",
-    "lore": ""
+    "obtainType": "融合二代",
+    "role": "血防肉盾"
   },
   {
     "id": "sa_356",
@@ -10326,6 +24178,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 32,
     "raceName": "海龙系",
     "imgId": 101455,
+    "initnum": 25,
     "stats": {
       "vit": 33,
       "str": 29,
@@ -10333,16 +24186,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 20,
       "total": 107
     },
+    "growth": {
+      "total": [
+        4.44,
+        5.14
+      ],
+      "hp": [
+        10.37,
+        11.76
+      ],
+      "atk": [
+        1.8,
+        2.05
+      ],
+      "def": [
+        1.62,
+        1.87
+      ],
+      "agi": [
+        1.01,
+        1.21
+      ]
+    },
+    "lv1": {
+      "hp": [
+        50,
+        61
+      ],
+      "atk": [
+        8,
+        10
+      ],
+      "def": [
+        7,
+        9
+      ],
+      "agi": [
+        4,
+        6
+      ]
+    },
     "elements": {
       "earth": 50,
       "water": 50,
       "fire": 0,
       "wind": 0
     },
-    "tier": "精良",
-    "role": "均衡发展",
-    "origin": "",
-    "lore": ""
+    "obtainType": "融合二代",
+    "role": "血防肉盾"
   },
   {
     "id": "sa_357",
@@ -10354,6 +24245,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 33,
     "raceName": "火山龟系",
     "imgId": 101456,
+    "initnum": 24,
     "stats": {
       "vit": 32,
       "str": 20,
@@ -10361,16 +24253,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 16,
       "total": 103
     },
+    "growth": {
+      "total": [
+        4.27,
+        4.96
+      ],
+      "hp": [
+        10.02,
+        11.41
+      ],
+      "atk": [
+        1.39,
+        1.64
+      ],
+      "def": [
+        2.06,
+        2.31
+      ],
+      "agi": [
+        0.82,
+        1.01
+      ]
+    },
+    "lv1": {
+      "hp": [
+        46,
+        57
+      ],
+      "atk": [
+        6,
+        8
+      ],
+      "def": [
+        9,
+        11
+      ],
+      "agi": [
+        3,
+        5
+      ]
+    },
     "elements": {
       "earth": 70,
       "water": 30,
       "fire": 0,
       "wind": 0
     },
-    "tier": "精良",
-    "role": "血牛肉盾",
-    "origin": "",
-    "lore": ""
+    "obtainType": "融合二代",
+    "role": "血防肉盾"
   },
   {
     "id": "sa_358",
@@ -10382,6 +24312,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 33,
     "raceName": "火山龟系",
     "imgId": 101457,
+    "initnum": 23,
     "stats": {
       "vit": 34,
       "str": 20,
@@ -10389,16 +24320,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 16,
       "total": 103
     },
+    "growth": {
+      "total": [
+        4.18,
+        4.87
+      ],
+      "hp": [
+        10.32,
+        11.71
+      ],
+      "atk": [
+        1.39,
+        1.64
+      ],
+      "def": [
+        1.97,
+        2.22
+      ],
+      "agi": [
+        0.82,
+        1.01
+      ]
+    },
+    "lv1": {
+      "hp": [
+        46,
+        56
+      ],
+      "atk": [
+        5,
+        8
+      ],
+      "def": [
+        8,
+        10
+      ],
+      "agi": [
+        3,
+        5
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 100,
       "fire": 0,
       "wind": 0
     },
-    "tier": "精良",
-    "role": "血牛肉盾",
-    "origin": "",
-    "lore": ""
+    "obtainType": "融合二代",
+    "role": "血防肉盾"
   },
   {
     "id": "sa_359",
@@ -10410,6 +24379,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 33,
     "raceName": "火山龟系",
     "imgId": 101458,
+    "initnum": 23,
     "stats": {
       "vit": 31,
       "str": 23,
@@ -10417,16 +24387,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 16,
       "total": 103
     },
+    "growth": {
+      "total": [
+        4.31,
+        5.01
+      ],
+      "hp": [
+        9.88,
+        11.26
+      ],
+      "atk": [
+        1.53,
+        1.77
+      ],
+      "def": [
+        1.97,
+        2.22
+      ],
+      "agi": [
+        0.82,
+        1.01
+      ]
+    },
+    "lv1": {
+      "hp": [
+        44,
+        54
+      ],
+      "atk": [
+        6,
+        8
+      ],
+      "def": [
+        8,
+        10
+      ],
+      "agi": [
+        3,
+        5
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 0,
       "fire": 50,
       "wind": 50
     },
-    "tier": "精良",
-    "role": "血牛肉盾",
-    "origin": "",
-    "lore": ""
+    "obtainType": "融合二代",
+    "role": "血防肉盾"
   },
   {
     "id": "sa_360",
@@ -10438,6 +24446,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 33,
     "raceName": "火山龟系",
     "imgId": 101459,
+    "initnum": 23,
     "stats": {
       "vit": 30,
       "str": 20,
@@ -10445,16 +24454,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 20,
       "total": 103
     },
+    "growth": {
+      "total": [
+        4.36,
+        5.05
+      ],
+      "hp": [
+        9.73,
+        11.11
+      ],
+      "atk": [
+        1.38,
+        1.63
+      ],
+      "def": [
+        1.96,
+        2.21
+      ],
+      "agi": [
+        1.01,
+        1.21
+      ]
+    },
+    "lv1": {
+      "hp": [
+        43,
+        53
+      ],
+      "atk": [
+        5,
+        8
+      ],
+      "def": [
+        8,
+        10
+      ],
+      "agi": [
+        4,
+        6
+      ]
+    },
     "elements": {
       "earth": 70,
       "water": 0,
       "fire": 0,
       "wind": 30
     },
-    "tier": "精良",
-    "role": "血牛肉盾",
-    "origin": "",
-    "lore": ""
+    "obtainType": "融合二代",
+    "role": "血防肉盾"
   },
   {
     "id": "sa_361",
@@ -10466,6 +24513,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 34,
     "raceName": "小蜥蜴系",
     "imgId": 101460,
+    "initnum": 26,
     "stats": {
       "vit": 30,
       "str": 27,
@@ -10473,16 +24521,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 26,
       "total": 109
     },
+    "growth": {
+      "total": [
+        4.69,
+        5.38
+      ],
+      "hp": [
+        10.02,
+        11.41
+      ],
+      "atk": [
+        1.71,
+        1.96
+      ],
+      "def": [
+        1.66,
+        1.91
+      ],
+      "agi": [
+        1.31,
+        1.51
+      ]
+    },
+    "lv1": {
+      "hp": [
+        50,
+        61
+      ],
+      "atk": [
+        8,
+        10
+      ],
+      "def": [
+        7,
+        10
+      ],
+      "agi": [
+        6,
+        8
+      ]
+    },
     "elements": {
       "earth": 100,
       "water": 0,
       "fire": 0,
       "wind": 0
     },
-    "tier": "精良",
-    "role": "均衡发展",
-    "origin": "",
-    "lore": ""
+    "obtainType": "融合二代",
+    "role": "血防肉盾"
   },
   {
     "id": "sa_362",
@@ -10494,6 +24580,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 34,
     "raceName": "小蜥蜴系",
     "imgId": 101461,
+    "initnum": 26,
     "stats": {
       "vit": 33,
       "str": 27,
@@ -10501,16 +24588,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 27,
       "total": 109
     },
+    "growth": {
+      "total": [
+        4.55,
+        5.24
+      ],
+      "hp": [
+        10.47,
+        11.86
+      ],
+      "atk": [
+        1.71,
+        1.95
+      ],
+      "def": [
+        1.48,
+        1.73
+      ],
+      "agi": [
+        1.36,
+        1.56
+      ]
+    },
+    "lv1": {
+      "hp": [
+        53,
+        64
+      ],
+      "atk": [
+        8,
+        10
+      ],
+      "def": [
+        6,
+        9
+      ],
+      "agi": [
+        6,
+        8
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 80,
       "fire": 20,
       "wind": 0
     },
-    "tier": "精良",
-    "role": "均衡发展",
-    "origin": "",
-    "lore": ""
+    "obtainType": "融合二代",
+    "role": "血防肉盾"
   },
   {
     "id": "sa_363",
@@ -10522,6 +24647,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 34,
     "raceName": "小蜥蜴系",
     "imgId": 101462,
+    "initnum": 26,
     "stats": {
       "vit": 30,
       "str": 29,
@@ -10529,16 +24655,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 28,
       "total": 109
     },
+    "growth": {
+      "total": [
+        4.69,
+        5.38
+      ],
+      "hp": [
+        10.02,
+        11.41
+      ],
+      "atk": [
+        1.79,
+        2.04
+      ],
+      "def": [
+        1.48,
+        1.73
+      ],
+      "agi": [
+        1.41,
+        1.61
+      ]
+    },
+    "lv1": {
+      "hp": [
+        50,
+        61
+      ],
+      "atk": [
+        8,
+        11
+      ],
+      "def": [
+        6,
+        9
+      ],
+      "agi": [
+        6,
+        9
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 0,
       "fire": 90,
       "wind": 10
     },
-    "tier": "精良",
-    "role": "均衡发展",
-    "origin": "",
-    "lore": ""
+    "obtainType": "融合二代",
+    "role": "血防肉盾"
   },
   {
     "id": "sa_364",
@@ -10550,6 +24714,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 34,
     "raceName": "小蜥蜴系",
     "imgId": 101463,
+    "initnum": 26,
     "stats": {
       "vit": 29,
       "str": 28,
@@ -10557,16 +24722,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 31,
       "total": 109
     },
+    "growth": {
+      "total": [
+        4.73,
+        5.42
+      ],
+      "hp": [
+        9.88,
+        11.26
+      ],
+      "atk": [
+        1.74,
+        1.99
+      ],
+      "def": [
+        1.43,
+        1.68
+      ],
+      "agi": [
+        1.56,
+        1.76
+      ]
+    },
+    "lv1": {
+      "hp": [
+        49,
+        61
+      ],
+      "atk": [
+        8,
+        10
+      ],
+      "def": [
+        6,
+        9
+      ],
+      "agi": [
+        7,
+        9
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 0,
       "fire": 20,
       "wind": 80
     },
-    "tier": "精良",
-    "role": "血敏先手",
-    "origin": "",
-    "lore": ""
+    "obtainType": "融合二代",
+    "role": "均衡伙伴"
   },
   {
     "id": "sa_365",
@@ -10578,6 +24781,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 35,
     "raceName": "肥龙系",
     "imgId": 101467,
+    "initnum": 27,
     "stats": {
       "vit": 27,
       "str": 35,
@@ -10585,16 +24789,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 28,
       "total": 118
     },
+    "growth": {
+      "total": [
+        5.31,
+        6
+      ],
+      "hp": [
+        10.02,
+        11.41
+      ],
+      "atk": [
+        2.1,
+        2.35
+      ],
+      "def": [
+        1.79,
+        2.04
+      ],
+      "agi": [
+        1.41,
+        1.61
+      ]
+    },
+    "lv1": {
+      "hp": [
+        52,
+        64
+      ],
+      "atk": [
+        10,
+        13
+      ],
+      "def": [
+        8,
+        11
+      ],
+      "agi": [
+        7,
+        9
+      ]
+    },
     "elements": {
       "earth": 90,
       "water": 0,
       "fire": 0,
       "wind": 10
     },
-    "tier": "稀有",
-    "role": "敏攻爆发",
-    "origin": "",
-    "lore": ""
+    "obtainType": "融合二代",
+    "role": "高攻战宠"
   },
   {
     "id": "sa_366",
@@ -10606,6 +24848,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 35,
     "raceName": "肥龙系",
     "imgId": 101465,
+    "initnum": 27,
     "stats": {
       "vit": 31,
       "str": 35,
@@ -10613,16 +24856,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 27,
       "total": 118
     },
+    "growth": {
+      "total": [
+        5.13,
+        5.82
+      ],
+      "hp": [
+        10.62,
+        12
+      ],
+      "atk": [
+        2.11,
+        2.35
+      ],
+      "def": [
+        1.66,
+        1.91
+      ],
+      "agi": [
+        1.36,
+        1.56
+      ]
+    },
+    "lv1": {
+      "hp": [
+        55,
+        67
+      ],
+      "atk": [
+        10,
+        13
+      ],
+      "def": [
+        8,
+        10
+      ],
+      "agi": [
+        6,
+        9
+      ]
+    },
     "elements": {
       "earth": 20,
       "water": 80,
       "fire": 0,
       "wind": 0
     },
-    "tier": "稀有",
-    "role": "强力输出",
-    "origin": "",
-    "lore": ""
+    "obtainType": "融合二代",
+    "role": "高攻战宠"
   },
   {
     "id": "sa_367",
@@ -10634,6 +24915,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 35,
     "raceName": "肥龙系",
     "imgId": 101466,
+    "initnum": 27,
     "stats": {
       "vit": 27,
       "str": 39,
@@ -10641,16 +24923,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 28,
       "total": 118
     },
+    "growth": {
+      "total": [
+        5.31,
+        6
+      ],
+      "hp": [
+        10.02,
+        11.41
+      ],
+      "atk": [
+        2.28,
+        2.53
+      ],
+      "def": [
+        1.61,
+        1.86
+      ],
+      "agi": [
+        1.41,
+        1.61
+      ]
+    },
+    "lv1": {
+      "hp": [
+        52,
+        64
+      ],
+      "atk": [
+        11,
+        14
+      ],
+      "def": [
+        7,
+        10
+      ],
+      "agi": [
+        7,
+        9
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 0,
       "fire": 80,
       "wind": 20
     },
-    "tier": "稀有",
-    "role": "敏攻爆发",
-    "origin": "",
-    "lore": ""
+    "obtainType": "融合二代",
+    "role": "高攻战宠"
   },
   {
     "id": "sa_368",
@@ -10662,6 +24982,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 35,
     "raceName": "肥龙系",
     "imgId": 101464,
+    "initnum": 27,
     "stats": {
       "vit": 27,
       "str": 35,
@@ -10669,16 +24990,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 31,
       "total": 118
     },
+    "growth": {
+      "total": [
+        5.31,
+        6
+      ],
+      "hp": [
+        10.02,
+        11.41
+      ],
+      "atk": [
+        2.1,
+        2.35
+      ],
+      "def": [
+        1.65,
+        1.9
+      ],
+      "agi": [
+        1.56,
+        1.76
+      ]
+    },
+    "lv1": {
+      "hp": [
+        52,
+        64
+      ],
+      "atk": [
+        10,
+        13
+      ],
+      "def": [
+        8,
+        10
+      ],
+      "agi": [
+        7,
+        10
+      ]
+    },
     "elements": {
       "earth": 60,
       "water": 0,
       "fire": 0,
       "wind": 40
     },
-    "tier": "稀有",
-    "role": "敏攻爆发",
-    "origin": "",
-    "lore": ""
+    "obtainType": "融合二代",
+    "role": "高攻战宠"
   },
   {
     "id": "sa_369",
@@ -10690,6 +25049,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 36,
     "raceName": "青蛙系",
     "imgId": 101468,
+    "initnum": 25,
     "stats": {
       "vit": 33,
       "str": 30,
@@ -10697,16 +25057,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 13,
       "total": 110
     },
+    "growth": {
+      "total": [
+        4.61,
+        5.3
+      ],
+      "hp": [
+        10.52,
+        11.9
+      ],
+      "atk": [
+        1.88,
+        2.13
+      ],
+      "def": [
+        2.06,
+        2.31
+      ],
+      "agi": [
+        0.67,
+        0.87
+      ]
+    },
+    "lv1": {
+      "hp": [
+        51,
+        62
+      ],
+      "atk": [
+        8,
+        11
+      ],
+      "def": [
+        9,
+        12
+      ],
+      "agi": [
+        2,
+        5
+      ]
+    },
     "elements": {
       "earth": 50,
       "water": 50,
       "fire": 0,
       "wind": 0
     },
-    "tier": "精良",
-    "role": "血牛肉盾",
-    "origin": "",
-    "lore": ""
+    "obtainType": "融合二代",
+    "role": "血防肉盾"
   },
   {
     "id": "sa_370",
@@ -10718,6 +25116,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 36,
     "raceName": "青蛙系",
     "imgId": 101469,
+    "initnum": 25,
     "stats": {
       "vit": 36,
       "str": 30,
@@ -10725,16 +25124,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 14,
       "total": 110
     },
+    "growth": {
+      "total": [
+        4.47,
+        5.17
+      ],
+      "hp": [
+        10.96,
+        12.35
+      ],
+      "atk": [
+        1.88,
+        2.12
+      ],
+      "def": [
+        1.88,
+        2.12
+      ],
+      "agi": [
+        0.72,
+        0.92
+      ]
+    },
+    "lv1": {
+      "hp": [
+        53,
+        64
+      ],
+      "atk": [
+        8,
+        11
+      ],
+      "def": [
+        8,
+        11
+      ],
+      "agi": [
+        3,
+        5
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 100,
       "fire": 0,
       "wind": 0
     },
-    "tier": "精良",
-    "role": "血牛肉盾",
-    "origin": "",
-    "lore": ""
+    "obtainType": "融合二代",
+    "role": "血防肉盾"
   },
   {
     "id": "sa_371",
@@ -10746,6 +25183,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 36,
     "raceName": "青蛙系",
     "imgId": 101470,
+    "initnum": 25,
     "stats": {
       "vit": 34,
       "str": 32,
@@ -10753,16 +25191,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 14,
       "total": 110
     },
+    "growth": {
+      "total": [
+        4.56,
+        5.25
+      ],
+      "hp": [
+        10.67,
+        12.05
+      ],
+      "atk": [
+        1.97,
+        2.21
+      ],
+      "def": [
+        1.88,
+        2.12
+      ],
+      "agi": [
+        0.72,
+        0.92
+      ]
+    },
+    "lv1": {
+      "hp": [
+        52,
+        62
+      ],
+      "atk": [
+        9,
+        11
+      ],
+      "def": [
+        8,
+        11
+      ],
+      "agi": [
+        3,
+        5
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 20,
       "fire": 80,
       "wind": 0
     },
-    "tier": "精良",
-    "role": "血牛肉盾",
-    "origin": "",
-    "lore": ""
+    "obtainType": "融合二代",
+    "role": "血防肉盾"
   },
   {
     "id": "sa_372",
@@ -10774,6 +25250,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 36,
     "raceName": "青蛙系",
     "imgId": 101471,
+    "initnum": 25,
     "stats": {
       "vit": 33,
       "str": 30,
@@ -10781,16 +25258,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 19,
       "total": 111
     },
+    "growth": {
+      "total": [
+        4.66,
+        5.35
+      ],
+      "hp": [
+        10.57,
+        11.95
+      ],
+      "atk": [
+        1.87,
+        2.12
+      ],
+      "def": [
+        1.83,
+        2.07
+      ],
+      "agi": [
+        0.97,
+        1.16
+      ]
+    },
+    "lv1": {
+      "hp": [
+        51,
+        62
+      ],
+      "atk": [
+        8,
+        11
+      ],
+      "def": [
+        8,
+        10
+      ],
+      "agi": [
+        4,
+        6
+      ]
+    },
     "elements": {
       "earth": 90,
       "water": 0,
       "fire": 0,
       "wind": 10
     },
-    "tier": "精良",
-    "role": "血牛肉盾",
-    "origin": "",
-    "lore": ""
+    "obtainType": "融合二代",
+    "role": "血防肉盾"
   },
   {
     "id": "sa_373",
@@ -10802,6 +25317,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 37,
     "raceName": "飞机头系",
     "imgId": 101472,
+    "initnum": 17,
     "stats": {
       "vit": 24,
       "str": 23,
@@ -10809,16 +25325,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 13,
       "total": 98
     },
+    "growth": {
+      "total": [
+        4.53,
+        5.25
+      ],
+      "hp": [
+        8.94,
+        10.38
+      ],
+      "atk": [
+        1.57,
+        1.83
+      ],
+      "def": [
+        2.26,
+        2.52
+      ],
+      "agi": [
+        0.7,
+        0.9
+      ]
+    },
+    "lv1": {
+      "hp": [
+        28,
+        35
+      ],
+      "atk": [
+        4,
+        6
+      ],
+      "def": [
+        6,
+        8
+      ],
+      "agi": [
+        1,
+        3
+      ]
+    },
     "elements": {
       "earth": 60,
       "water": 0,
       "fire": 0,
       "wind": 40
     },
-    "tier": "常规",
-    "role": "血牛肉盾",
-    "origin": "",
-    "lore": ""
+    "obtainType": "融合二代",
+    "role": "血防肉盾"
   },
   {
     "id": "sa_374",
@@ -10830,6 +25384,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 37,
     "raceName": "飞机头系",
     "imgId": 101473,
+    "initnum": 17,
     "stats": {
       "vit": 26,
       "str": 24,
@@ -10837,16 +25392,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 13,
       "total": 98
     },
+    "growth": {
+      "total": [
+        4.44,
+        5.16
+      ],
+      "hp": [
+        9.24,
+        10.69
+      ],
+      "atk": [
+        1.62,
+        1.87
+      ],
+      "def": [
+        2.13,
+        2.38
+      ],
+      "agi": [
+        0.7,
+        0.9
+      ]
+    },
+    "lv1": {
+      "hp": [
+        29,
+        36
+      ],
+      "atk": [
+        4,
+        6
+      ],
+      "def": [
+        6,
+        8
+      ],
+      "agi": [
+        1,
+        3
+      ]
+    },
     "elements": {
       "earth": 40,
       "water": 60,
       "fire": 0,
       "wind": 0
     },
-    "tier": "常规",
-    "role": "血牛肉盾",
-    "origin": "",
-    "lore": ""
+    "obtainType": "融合二代",
+    "role": "血防肉盾"
   },
   {
     "id": "sa_375",
@@ -10858,6 +25451,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 37,
     "raceName": "飞机头系",
     "imgId": 101474,
+    "initnum": 17,
     "stats": {
       "vit": 24,
       "str": 26,
@@ -10865,16 +25459,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 13,
       "total": 98
     },
+    "growth": {
+      "total": [
+        4.53,
+        5.25
+      ],
+      "hp": [
+        8.94,
+        10.38
+      ],
+      "atk": [
+        1.71,
+        1.97
+      ],
+      "def": [
+        2.13,
+        2.38
+      ],
+      "agi": [
+        0.7,
+        0.9
+      ]
+    },
+    "lv1": {
+      "hp": [
+        28,
+        35
+      ],
+      "atk": [
+        5,
+        6
+      ],
+      "def": [
+        6,
+        8
+      ],
+      "agi": [
+        1,
+        3
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 40,
       "fire": 60,
       "wind": 0
     },
-    "tier": "常规",
-    "role": "血牛肉盾",
-    "origin": "",
-    "lore": ""
+    "obtainType": "融合二代",
+    "role": "血防肉盾"
   },
   {
     "id": "sa_376",
@@ -10886,6 +25518,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 37,
     "raceName": "飞机头系",
     "imgId": 101475,
+    "initnum": 17,
     "stats": {
       "vit": 22,
       "str": 23,
@@ -10893,16 +25526,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 18,
       "total": 98
     },
+    "growth": {
+      "total": [
+        4.62,
+        5.34
+      ],
+      "hp": [
+        8.63,
+        10.07
+      ],
+      "atk": [
+        1.56,
+        1.81
+      ],
+      "def": [
+        2.11,
+        2.37
+      ],
+      "agi": [
+        0.95,
+        1.16
+      ]
+    },
+    "lv1": {
+      "hp": [
+        27,
+        34
+      ],
+      "atk": [
+        4,
+        6
+      ],
+      "def": [
+        6,
+        8
+      ],
+      "agi": [
+        2,
+        4
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 0,
       "fire": 40,
       "wind": 60
     },
-    "tier": "常规",
-    "role": "血牛肉盾",
-    "origin": "",
-    "lore": ""
+    "obtainType": "融合二代",
+    "role": "血防肉盾"
   },
   {
     "id": "sa_377",
@@ -10914,6 +25585,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 38,
     "raceName": "飞马系",
     "imgId": 101476,
+    "initnum": 23,
     "stats": {
       "vit": 23,
       "str": 25,
@@ -10921,16 +25593,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 39,
       "total": 108
     },
+    "growth": {
+      "total": [
+        4.94,
+        5.64
+      ],
+      "hp": [
+        8.93,
+        10.32
+      ],
+      "atk": [
+        1.58,
+        1.83
+      ],
+      "def": [
+        1.4,
+        1.65
+      ],
+      "agi": [
+        1.96,
+        2.15
+      ]
+    },
+    "lv1": {
+      "hp": [
+        39,
+        49
+      ],
+      "atk": [
+        6,
+        8
+      ],
+      "def": [
+        5,
+        8
+      ],
+      "agi": [
+        8,
+        10
+      ]
+    },
     "elements": {
       "earth": 70,
       "water": 0,
       "fire": 0,
       "wind": 30
     },
-    "tier": "精良",
-    "role": "高速先手",
-    "origin": "",
-    "lore": ""
+    "obtainType": "融合二代",
+    "role": "高敏先手"
   },
   {
     "id": "sa_378",
@@ -10942,6 +25652,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 38,
     "raceName": "飞马系",
     "imgId": 101477,
+    "initnum": 23,
     "stats": {
       "vit": 27,
       "str": 25,
@@ -10949,16 +25660,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 39,
       "total": 108
     },
+    "growth": {
+      "total": [
+        4.76,
+        5.46
+      ],
+      "hp": [
+        9.53,
+        10.91
+      ],
+      "atk": [
+        1.58,
+        1.83
+      ],
+      "def": [
+        1.23,
+        1.47
+      ],
+      "agi": [
+        1.96,
+        2.15
+      ]
+    },
+    "lv1": {
+      "hp": [
+        42,
+        52
+      ],
+      "atk": [
+        6,
+        8
+      ],
+      "def": [
+        4,
+        7
+      ],
+      "agi": [
+        8,
+        10
+      ]
+    },
     "elements": {
       "earth": 10,
       "water": 90,
       "fire": 0,
       "wind": 0
     },
-    "tier": "精良",
-    "role": "高速先手",
-    "origin": "",
-    "lore": ""
+    "obtainType": "融合二代",
+    "role": "高敏先手"
   },
   {
     "id": "sa_379",
@@ -10970,6 +25719,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 38,
     "raceName": "飞马系",
     "imgId": 101478,
+    "initnum": 23,
     "stats": {
       "vit": 23,
       "str": 29,
@@ -10977,16 +25727,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 40,
       "total": 108
     },
+    "growth": {
+      "total": [
+        4.94,
+        5.64
+      ],
+      "hp": [
+        8.93,
+        10.32
+      ],
+      "atk": [
+        1.76,
+        2.01
+      ],
+      "def": [
+        1.18,
+        1.43
+      ],
+      "agi": [
+        2,
+        2.2
+      ]
+    },
+    "lv1": {
+      "hp": [
+        39,
+        49
+      ],
+      "atk": [
+        7,
+        9
+      ],
+      "def": [
+        4,
+        7
+      ],
+      "agi": [
+        8,
+        10
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 0,
       "fire": 60,
       "wind": 40
     },
-    "tier": "精良",
-    "role": "高速先手",
-    "origin": "",
-    "lore": ""
+    "obtainType": "融合二代",
+    "role": "高敏先手"
   },
   {
     "id": "sa_380",
@@ -10998,6 +25786,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 38,
     "raceName": "飞马系",
     "imgId": 101479,
+    "initnum": 23,
     "stats": {
       "vit": 23,
       "str": 25,
@@ -11005,16 +25794,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 44,
       "total": 108
     },
+    "growth": {
+      "total": [
+        4.94,
+        5.64
+      ],
+      "hp": [
+        8.93,
+        10.32
+      ],
+      "atk": [
+        1.57,
+        1.82
+      ],
+      "def": [
+        1.17,
+        1.42
+      ],
+      "agi": [
+        2.2,
+        2.4
+      ]
+    },
+    "lv1": {
+      "hp": [
+        39,
+        49
+      ],
+      "atk": [
+        6,
+        8
+      ],
+      "def": [
+        4,
+        7
+      ],
+      "agi": [
+        9,
+        11
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 0,
       "fire": 0,
       "wind": 100
     },
-    "tier": "精良",
-    "role": "高速先手",
-    "origin": "",
-    "lore": ""
+    "obtainType": "融合二代",
+    "role": "高敏先手"
   },
   {
     "id": "sa_381",
@@ -11026,6 +25853,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 38,
     "raceName": "飞马系",
     "imgId": 101480,
+    "initnum": 23,
     "stats": {
       "vit": 28,
       "str": 23,
@@ -11033,16 +25861,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 38,
       "total": 108
     },
+    "growth": {
+      "total": [
+        4.72,
+        5.41
+      ],
+      "hp": [
+        9.68,
+        11.06
+      ],
+      "atk": [
+        1.5,
+        1.74
+      ],
+      "def": [
+        1.32,
+        1.57
+      ],
+      "agi": [
+        1.91,
+        2.1
+      ]
+    },
+    "lv1": {
+      "hp": [
+        43,
+        53
+      ],
+      "atk": [
+        6,
+        8
+      ],
+      "def": [
+        5,
+        7
+      ],
+      "agi": [
+        8,
+        10
+      ]
+    },
     "elements": {
       "earth": 20,
       "water": 80,
       "fire": 0,
       "wind": 0
     },
-    "tier": "精良",
-    "role": "血敏先手",
-    "origin": "",
-    "lore": ""
+    "obtainType": "融合二代",
+    "role": "高敏先手"
   },
   {
     "id": "sa_382",
@@ -11054,6 +25920,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 39,
     "raceName": "刺球系",
     "imgId": 101481,
+    "initnum": 24,
     "stats": {
       "vit": 31,
       "str": 30,
@@ -11061,16 +25928,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 23,
       "total": 104
     },
+    "growth": {
+      "total": [
+        4.37,
+        5.06
+      ],
+      "hp": [
+        9.92,
+        11.31
+      ],
+      "atk": [
+        1.83,
+        2.07
+      ],
+      "def": [
+        1.38,
+        1.63
+      ],
+      "agi": [
+        1.16,
+        1.36
+      ]
+    },
+    "lv1": {
+      "hp": [
+        46,
+        56
+      ],
+      "atk": [
+        8,
+        10
+      ],
+      "def": [
+        5,
+        8
+      ],
+      "agi": [
+        5,
+        7
+      ]
+    },
     "elements": {
       "earth": 80,
       "water": 20,
       "fire": 0,
       "wind": 0
     },
-    "tier": "精良",
-    "role": "均衡发展",
-    "origin": "",
-    "lore": ""
+    "obtainType": "融合二代",
+    "role": "血防肉盾"
   },
   {
     "id": "sa_383",
@@ -11082,6 +25987,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 39,
     "raceName": "刺球系",
     "imgId": 101482,
+    "initnum": 24,
     "stats": {
       "vit": 34,
       "str": 31,
@@ -11089,16 +25995,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 23,
       "total": 104
     },
+    "growth": {
+      "total": [
+        4.23,
+        4.93
+      ],
+      "hp": [
+        10.37,
+        11.76
+      ],
+      "atk": [
+        1.87,
+        2.12
+      ],
+      "def": [
+        1.2,
+        1.45
+      ],
+      "agi": [
+        1.16,
+        1.36
+      ]
+    },
+    "lv1": {
+      "hp": [
+        48,
+        58
+      ],
+      "atk": [
+        8,
+        10
+      ],
+      "def": [
+        5,
+        7
+      ],
+      "agi": [
+        5,
+        7
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 100,
       "fire": 0,
       "wind": 0
     },
-    "tier": "精良",
-    "role": "均衡发展",
-    "origin": "",
-    "lore": ""
+    "obtainType": "融合二代",
+    "role": "血防肉盾"
   },
   {
     "id": "sa_384",
@@ -11110,6 +26054,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 39,
     "raceName": "刺球系",
     "imgId": 101483,
+    "initnum": 24,
     "stats": {
       "vit": 31,
       "str": 35,
@@ -11117,16 +26062,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 23,
       "total": 104
     },
+    "growth": {
+      "total": [
+        4.37,
+        5.06
+      ],
+      "hp": [
+        9.92,
+        11.31
+      ],
+      "atk": [
+        2.05,
+        2.3
+      ],
+      "def": [
+        1.16,
+        1.4
+      ],
+      "agi": [
+        1.16,
+        1.36
+      ]
+    },
+    "lv1": {
+      "hp": [
+        46,
+        56
+      ],
+      "atk": [
+        9,
+        11
+      ],
+      "def": [
+        4,
+        7
+      ],
+      "agi": [
+        5,
+        7
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 20,
       "fire": 80,
       "wind": 0
     },
-    "tier": "精良",
-    "role": "强力输出",
-    "origin": "",
-    "lore": ""
+    "obtainType": "融合二代",
+    "role": "高攻战宠"
   },
   {
     "id": "sa_385",
@@ -11138,6 +26121,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 39,
     "raceName": "刺球系",
     "imgId": 101484,
+    "initnum": 24,
     "stats": {
       "vit": 31,
       "str": 31,
@@ -11145,16 +26129,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 27,
       "total": 104
     },
+    "growth": {
+      "total": [
+        4.37,
+        5.06
+      ],
+      "hp": [
+        9.92,
+        11.31
+      ],
+      "atk": [
+        1.86,
+        2.11
+      ],
+      "def": [
+        1.15,
+        1.39
+      ],
+      "agi": [
+        1.36,
+        1.56
+      ]
+    },
+    "lv1": {
+      "hp": [
+        46,
+        56
+      ],
+      "atk": [
+        8,
+        10
+      ],
+      "def": [
+        4,
+        7
+      ],
+      "agi": [
+        6,
+        8
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 0,
       "fire": 20,
       "wind": 80
     },
-    "tier": "精良",
-    "role": "强力输出",
-    "origin": "",
-    "lore": ""
+    "obtainType": "融合二代",
+    "role": "血防肉盾"
   },
   {
     "id": "sa_386",
@@ -11166,6 +26188,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 40,
     "raceName": "剑龙系",
     "imgId": 101485,
+    "initnum": 27,
     "stats": {
       "vit": 28,
       "str": 30,
@@ -11173,16 +26196,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 28,
       "total": 112
     },
+    "growth": {
+      "total": [
+        4.94,
+        5.63
+      ],
+      "hp": [
+        9.88,
+        11.26
+      ],
+      "atk": [
+        1.85,
+        2.1
+      ],
+      "def": [
+        1.67,
+        1.92
+      ],
+      "agi": [
+        1.41,
+        1.61
+      ]
+    },
+    "lv1": {
+      "hp": [
+        51,
+        63
+      ],
+      "atk": [
+        9,
+        11
+      ],
+      "def": [
+        8,
+        10
+      ],
+      "agi": [
+        7,
+        9
+      ]
+    },
     "elements": {
       "earth": 70,
       "water": 0,
       "fire": 0,
       "wind": 30
     },
-    "tier": "精良",
-    "role": "敏攻爆发",
-    "origin": "",
-    "lore": ""
+    "obtainType": "融合二代",
+    "role": "血防肉盾"
   },
   {
     "id": "sa_387",
@@ -11194,6 +26255,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 40,
     "raceName": "剑龙系",
     "imgId": 101486,
+    "initnum": 27,
     "stats": {
       "vit": 30,
       "str": 31,
@@ -11201,16 +26263,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 27,
       "total": 111
     },
+    "growth": {
+      "total": [
+        4.79,
+        5.49
+      ],
+      "hp": [
+        10.12,
+        11.51
+      ],
+      "atk": [
+        1.89,
+        2.14
+      ],
+      "def": [
+        1.54,
+        1.79
+      ],
+      "agi": [
+        1.36,
+        1.56
+      ]
+    },
+    "lv1": {
+      "hp": [
+        53,
+        64
+      ],
+      "atk": [
+        9,
+        12
+      ],
+      "def": [
+        7,
+        10
+      ],
+      "agi": [
+        6,
+        9
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 70,
       "fire": 30,
       "wind": 0
     },
-    "tier": "精良",
-    "role": "强力输出",
-    "origin": "",
-    "lore": ""
+    "obtainType": "融合二代",
+    "role": "血防肉盾"
   },
   {
     "id": "sa_388",
@@ -11222,6 +26322,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 40,
     "raceName": "剑龙系",
     "imgId": 101487,
+    "initnum": 27,
     "stats": {
       "vit": 27,
       "str": 34,
@@ -11229,16 +26330,54 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 28,
       "total": 111
     },
+    "growth": {
+      "total": [
+        4.93,
+        5.62
+      ],
+      "hp": [
+        9.68,
+        11.06
+      ],
+      "atk": [
+        2.03,
+        2.27
+      ],
+      "def": [
+        1.49,
+        1.74
+      ],
+      "agi": [
+        1.41,
+        1.61
+      ]
+    },
+    "lv1": {
+      "hp": [
+        50,
+        62
+      ],
+      "atk": [
+        10,
+        12
+      ],
+      "def": [
+        7,
+        9
+      ],
+      "agi": [
+        7,
+        9
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 0,
       "fire": 80,
       "wind": 20
     },
-    "tier": "精良",
-    "role": "敏攻爆发",
-    "origin": "",
-    "lore": ""
+    "obtainType": "融合二代",
+    "role": "高攻战宠"
   },
   {
     "id": "sa_389",
@@ -11250,6 +26389,7 @@ window.UNICORN_DATA.stoneAgePets = [
     "raceId": 40,
     "raceName": "剑龙系",
     "imgId": 101488,
+    "initnum": 27,
     "stats": {
       "vit": 26,
       "str": 35,
@@ -11257,15 +26397,53 @@ window.UNICORN_DATA.stoneAgePets = [
       "agi": 28,
       "total": 111
     },
+    "growth": {
+      "total": [
+        4.97,
+        5.67
+      ],
+      "hp": [
+        9.53,
+        10.91
+      ],
+      "atk": [
+        2.07,
+        2.32
+      ],
+      "def": [
+        1.49,
+        1.74
+      ],
+      "agi": [
+        1.41,
+        1.61
+      ]
+    },
+    "lv1": {
+      "hp": [
+        49,
+        61
+      ],
+      "atk": [
+        10,
+        13
+      ],
+      "def": [
+        7,
+        9
+      ],
+      "agi": [
+        7,
+        9
+      ]
+    },
     "elements": {
       "earth": 0,
       "water": 0,
       "fire": 50,
       "wind": 50
     },
-    "tier": "精良",
-    "role": "敏攻爆发",
-    "origin": "",
-    "lore": ""
+    "obtainType": "融合二代",
+    "role": "高攻战宠"
   }
 ];

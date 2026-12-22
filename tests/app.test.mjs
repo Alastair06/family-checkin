@@ -1,3 +1,5 @@
+import fs from "node:fs";
+import vm from "node:vm";
 import test from "node:test";
 import assert from "node:assert/strict";
 
@@ -71,6 +73,8 @@ import {
   mergeStoneAgeProgress,
   getVersionUnlockStatus,
   formatElementsText,
+  calcStoneAgeStats,
+  formatRange,
   getNextStoneAgeOffer,
   claimStoneAgePet
 } from "../js/stone-age.js";
@@ -680,7 +684,7 @@ test("stone-age: staged version unlocks, 3-pick offer, milestone guarantee, dail
     version: ver,
     raceId: i % 5,
     raceName: `系${i % 5}`,
-    tier: i === count - 1 ? "传奇" : "常规",
+    obtainType: i === count - 1 ? "商业珍宠" : (i === count - 2 ? "任务名宠" : "野外捕捉"),
     elements: { earth: 50, water: 50, fire: 0, wind: 0 }
   }));
   const pets = [...makePets("v25", 16), ...makePets("v30", 16), ...makePets("v40", 9), ...makePets("v50", 5)];
@@ -709,11 +713,11 @@ test("stone-age: staged version unlocks, 3-pick offer, milestone guarantee, dail
   assert.equal(c2.reason, "ALREADY_CLAIMED_TODAY");
   assert.equal(getNextStoneAgeOffer(prog, pets, versions, today).mode, "unlocked");
 
-  // 10th catch guarantees a high-tier pet when available
+  // 10th catch guarantees a 商业珍宠 or 任务名宠 when available
   const mileProg = createEmptyStoneAgeProgress();
   mileProg.unlockedIds = makePets("v25", 9).map(p => p.id);
   const mileOffer = getNextStoneAgeOffer(mileProg, pets, versions, today, () => 0.5);
-  assert.ok(mileOffer.offerIds.some(id => pets.find(p => p.id === id).tier === "传奇"));
+  assert.ok(mileOffer.offerIds.some(id => ["商业珍宠", "任务名宠"].includes(pets.find(p => p.id === id).obtainType)));
 
   // Format elements
   assert.equal(formatElementsText({ earth: 0, water: 100, fire: 0, wind: 0 }), "纯水 100");
@@ -727,4 +731,62 @@ test("stone-age: staged version unlocks, 3-pick offer, milestone guarantee, dail
   );
   assert.deepEqual(merged.unlockedIds.sort(), ["v25_1", "v25_2", "v25_3"]);
   assert.equal(merged.activeVersion, "v30");
+});
+
+test("stone-age: authentic gmsv formula and stone_age_pets.js integrity (SPEC-011)", () => {
+  // Exact benchmark checks
+  const redDragon = calcStoneAgeStats(24, 38, 16, 20, 26);
+  assert.deepEqual(redDragon.growth.total, [4.53, 5.25]);
+  assert.deepEqual(redDragon.lv1.hp, [43, 54]);
+  assert.deepEqual(redDragon.lv1.atk, [10, 13]);
+
+  const mechaRex = calcStoneAgeStats(23, 35, 25, 21, 28);
+  assert.deepEqual(mechaRex.growth.total, [4.72, 5.42]);
+  assert.deepEqual(mechaRex.lv1.hp, [47, 59]);
+
+  const whiteTiger = calcStoneAgeStats(27, 43, 19, 28, 30);
+  assert.deepEqual(whiteTiger.growth.total, [5.25, 5.95]);
+  assert.deepEqual(whiteTiger.lv1.hp, [58, 71]);
+
+  assert.equal(formatRange([4.53, 5.25], 2), "4.53 ~ 5.25");
+  assert.equal(formatRange([43, 54], 0), "43 ~ 54");
+
+  // Full dataset audit
+  const dataPath = new URL("../data/stone_age_pets.js", import.meta.url);
+  const ctx = { window: {} };
+  vm.createContext(ctx);
+  vm.runInContext(fs.readFileSync(dataPath, "utf8"), ctx);
+  const races = ctx.window.UNICORN_DATA.stoneAgeRaces;
+  const allPets = ctx.window.UNICORN_DATA.stoneAgePets;
+
+  assert.equal(allPets.length, 389);
+  for (const r of Object.values(races)) {
+    assert.equal(r.skills, undefined, `race ${r.name} should not contain fabricated skills`);
+  }
+
+  const allowedObtain = new Set(["野外捕捉", "任务名宠", "融合二代", "商业珍宠"]);
+  for (const p of allPets) {
+    assert.equal(p.tier, undefined, `${p.id} should not retain legacy tier field`);
+    assert.ok(allowedObtain.has(p.obtainType), `${p.id} invalid obtainType: ${p.obtainType}`);
+    assert.ok(typeof p.initnum === "number" && p.initnum > 0, `${p.id} missing valid initnum`);
+    for (const k of ["total", "hp", "atk", "def", "agi"]) {
+      assert.ok(Array.isArray(p.growth[k]) && p.growth[k][0] <= p.growth[k][1], `${p.id} invalid growth.${k}`);
+    }
+    for (const k of ["hp", "atk", "def", "agi"]) {
+      assert.ok(Array.isArray(p.lv1[k]) && p.lv1[k][0] <= p.lv1[k][1], `${p.id} invalid lv1.${k}`);
+    }
+  }
+
+  // Verified alias fixes
+  const byId = new Map(allPets.map(p => [p.id, p]));
+  assert.equal(byId.get("sa_157").alias, "绿人龙");
+  assert.equal(byId.get("sa_158").alias, "蓝人龙");
+  assert.equal(byId.get("sa_198").alias, "水暴龙");
+  assert.equal(byId.get("sa_270").alias, "地年兽");
+  assert.equal(byId.get("sa_271").alias, "水年兽");
+  assert.equal(byId.get("sa_272").alias, "火年兽");
+  assert.equal(byId.get("sa_273").alias, "风年兽");
+  assert.equal(byId.get("sa_194").exclusiveSkill.name, "一击必杀改（T 字技）");
+  assert.equal(byId.get("sa_160").exclusiveSkill, undefined);
+  assert.equal(byId.get("sa_160").obtainType, "野外捕捉");
 });
