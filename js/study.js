@@ -1320,17 +1320,6 @@ export function createStudyController(hooks) {
     ).join("")}</div>`;
   }
 
-  function buildSaObtainChipHtml(obtainType) {
-    const map = {
-      "商业珍宠": "sa-tag-premium",
-      "任务名宠": "sa-tag-quest",
-      "融合二代": "sa-tag-fusion",
-      "野外捕捉": "sa-tag-wild"
-    };
-    const cls = map[obtainType] || "sa-tag-wild";
-    return `<span class="sgs-chip-meta ${cls}">${escapeHtml(obtainType || "野外捕捉")}</span>`;
-  }
-
   function buildSaSpriteSlotHtml(pet, sizeClass) {
     const firstChar = escapeHtml((pet.name || "宠").slice(0, 1));
     const isZoomable = sizeClass === "sa-sprite-lg" || sizeClass === "sa-sprite-sm";
@@ -1409,7 +1398,6 @@ export function createStudyController(hooks) {
           <div class="sgs-revealed-main">
             <div class="sgs-revealed-top">
               <div class="sgs-revealed-title-wrap">
-                ${buildSaObtainChipHtml(unlockedToday.obtainType)}
                 <span class="sgs-revealed-name">${escapeHtml(titleName)}</span>
                 <span class="sgs-chip-meta">${escapeHtml(race.name)}</span>
               </div>
@@ -1417,6 +1405,7 @@ export function createStudyController(hooks) {
             </div>
             ${buildSaElementBarHtml(unlockedToday.elements)}
             <div class="sgs-revealed-skills" style="margin-top:6px;">三围成长：<strong>${escapeHtml(formatRange(g.total))}</strong> · 1 级初血：<strong>${escapeHtml(formatRange(lv1.hp, 0))}</strong></div>
+            ${unlockedToday.source ? `<div class="sgs-revealed-skills" style="margin-top:4px;">来源：${escapeHtml(unlockedToday.source)}</div>` : ""}
             ${unlockedToday.exclusiveSkill ? `<div class="sgs-revealed-skills" style="margin-top:4px;">专属技：<strong>${escapeHtml(unlockedToday.exclusiveSkill.name)}</strong></div>` : ""}
             ${unlockedToday.lore ? `<div class="sgs-revealed-quote">${escapeHtml(unlockedToday.lore)}</div>` : ""}
           </div>
@@ -1484,12 +1473,12 @@ export function createStudyController(hooks) {
       return `
         <button type="button" class="sgs-blind-card" data-sa-claim="${escapeHtml(p.id)}">
           <div class="sgs-card-top" style="width:100%;">
-            ${buildSaObtainChipHtml(p.obtainType)}
-            <span class="sgs-order-tag">${escapeHtml(p.raceName)}</span>
+            <span class="sgs-chip-meta">${escapeHtml(p.raceName)}</span>
+            <span class="sgs-order-tag">遇敌签 ${idx + 1}</span>
           </div>
           <div class="sgs-blind-title">${escapeHtml(formatElementsText(p.elements))}</div>
           ${buildSaElementBarHtml(p.elements)}
-          <div class="sgs-blind-cta">遇敌签 ${idx + 1} · 点击捕捉</div>
+          <div class="sgs-blind-cta">点击捕捉</div>
         </button>`;
     }).join("");
 
@@ -1589,9 +1578,9 @@ export function createStudyController(hooks) {
               </div>
               <div class="sgs-detail-info-col">
                 <div class="sgs-reward-kicker-row">
-                  ${buildSaObtainChipHtml(pet.obtainType)}
                   <span class="sgs-chip-meta">${escapeHtml(race.name)}</span>
                   <span class="sgs-chip-meta">${escapeHtml(pet.role)}</span>
+                  <span class="sgs-chip-meta">${escapeHtml(ver ? ver.shortName : pet.version)}</span>
                 </div>
                 <div class="sgs-detail-title-row">
                   <h3 class="sgs-detail-name">${escapeHtml(pet.name)}</h3>
@@ -1627,15 +1616,12 @@ export function createStudyController(hooks) {
                   <div class="sgs-skill-name">原版专属技 · ${escapeHtml(pet.exclusiveSkill.name)}</div>
                   <div class="sgs-skill-desc">${escapeHtml(pet.exclusiveSkill.desc)}</div>
                 </div>` : ""}
-                ${pet.origin || pet.lore ? `
-                <div class="sgs-quote-box">
-                  ${pet.origin ? `<div><strong>经典出处：</strong>${escapeHtml(pet.origin)}</div>` : ""}
-                  ${pet.lore ? `<div>${escapeHtml(pet.lore)}</div>` : ""}
-                </div>` : (race.trait ? `
-                <div class="sgs-skill-item">
-                  <div class="sgs-skill-name">族群特点</div>
-                  <div class="sgs-skill-desc">${escapeHtml(race.trait)}</div>
-                </div>` : "")}
+                ${pet.source ? `
+                <div class="sa-source-box">
+                  <div class="sgs-skill-name">获取来源</div>
+                  <div class="sa-source-text">${escapeHtml(pet.source)}</div>
+                  ${pet.lore ? `<div class="sa-source-lore">${escapeHtml(pet.lore)}</div>` : (race.trait ? `<div class="sa-source-lore">${escapeHtml(race.trait)}</div>` : "")}
+                </div>` : ""}
               </div>
             </div>
           </div>`;
@@ -1710,11 +1696,11 @@ export function createStudyController(hooks) {
             ${buildSaSpriteSlotHtml(p, "sa-sprite-xs")}
             <div class="sgs-card-body">
               <div class="sgs-card-top">
-                ${buildSaObtainChipHtml(p.obtainType)}
                 <span class="sgs-order-tag">${orderTag}</span>
+                <span class="sgs-order-tag">${escapeHtml(p.raceName)}</span>
               </div>
               <div class="sgs-card-name">${escapeHtml(p.name)}${p.alias ? ` · ${escapeHtml(p.alias)}` : ""}</div>
-              <div class="sgs-card-sub">${escapeHtml(p.raceName)} · 成长 ${escapeHtml(formatRange(p.growth && p.growth.total, 2))}</div>
+              <div class="sgs-card-sub">成长 ${escapeHtml(formatRange(p.growth && p.growth.total, 2))}</div>
               ${buildSaElementBarHtml(p.elements)}
             </div>
           </button>`;
@@ -1722,7 +1708,6 @@ export function createStudyController(hooks) {
       return `
         <button type="button" class="sgs-general-card locked" data-sa-pet-id="${escapeHtml(p.id)}">
           <div class="sgs-card-top">
-            ${buildSaObtainChipHtml(p.obtainType)}
             <span class="sgs-order-tag">${orderTag} · 待捕捉</span>
           </div>
           <div class="sgs-card-name">${escapeHtml(p.raceName)}</div>

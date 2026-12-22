@@ -277,9 +277,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
     "role": "均衡伙伴",
-    "origin": "萨姆吉尔村外",
+    "source": "萨伊那斯（1 级捕捉）",
     "lore": "踏出村口见到的第一只 1 级小猪，也是无数玩家梦开始的地方。"
   },
   {
@@ -346,9 +345,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 60,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
     "role": "均衡伙伴",
-    "origin": "北岛平原",
+    "source": "新手岛（1 级捕捉）",
     "lore": "粉嫩可爱的人气小猪，当年新手村里随处可见牵着它散步的原始人。"
   },
   {
@@ -415,9 +413,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
     "role": "均衡伙伴",
-    "origin": "柯奥村附近",
+    "source": "萨伊那斯（1 级捕捉）",
     "lore": "纯地属性稳扎稳打，早期任务与过渡阶段非常可靠的小伙伴。"
   },
   {
@@ -484,8 +481,9 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 50
     },
-    "obtainType": "任务名宠",
-    "role": "血防肉盾"
+    "role": "血防肉盾",
+    "source": "转生任务奖励（完成转生流程获赠转生乌力斯坦）",
+    "isHighlight": true
   },
   {
     "id": "sa_005",
@@ -551,9 +549,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 70,
       "wind": 30
     },
-    "obtainType": "野外捕捉",
     "role": "高敏先手",
-    "origin": "南岛山道",
+    "source": "2.5 村外抓捕 / 早期新手活动（乌力布鲁）",
     "lore": "火风配比灵动活泼，老玩家常常顺手捉一只带在身边卖萌。"
   },
   {
@@ -620,9 +617,9 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 50
     },
-    "obtainType": "任务名宠",
     "role": "均衡伙伴",
-    "origin": "卡坦村外 / 任务宠",
+    "source": "2.5 卡坦村任务线（黑乌力事件）",
+    "isHighlight": true,
     "lore": "早期版本最难得的萌系稀有宠之一，自带神秘光环。"
   },
   {
@@ -689,9 +686,9 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 100
     },
-    "obtainType": "任务名宠",
     "role": "高敏先手",
-    "origin": "3.0 伊甸任务",
+    "source": "3.0 伊甸新大陆任务（乌力乌力失踪事件）",
+    "isHighlight": true,
     "lore": "浑身闪亮的招财小猪，纯风属性高敏，在老玩家心中人气极高。"
   },
   {
@@ -758,8 +755,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 20,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
-    "role": "血防肉盾"
+    "role": "血防肉盾",
+    "source": "3.0 伊甸新大陆任务（乌力莱德）"
   },
   {
     "id": "sa_009",
@@ -825,8 +822,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 40
     },
-    "obtainType": "野外捕捉",
-    "role": "血防肉盾"
+    "role": "血防肉盾",
+    "source": "伊甸大陆南方（65~75 级捕捉）"
   },
   {
     "id": "sa_010",
@@ -892,8 +889,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 80,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
-    "role": "攻敏双修"
+    "role": "攻敏双修",
+    "source": "6.0 海贼王遗迹版本活动 / 任务登场"
   },
   {
     "id": "sa_011",
@@ -959,8 +956,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
-    "role": "攻敏双修"
+    "role": "攻敏双修",
+    "source": "6.0 海贼王遗迹版本活动 / 任务登场"
   },
   {
     "id": "sa_012",
@@ -1026,8 +1023,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 20,
       "wind": 80
     },
-    "obtainType": "野外捕捉",
-    "role": "高攻战宠"
+    "role": "高攻战宠",
+    "source": "6.0 海贼王遗迹版本活动 / 任务登场"
   },
   {
     "id": "sa_013",
@@ -1093,8 +1090,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
-    "role": "高攻战宠"
+    "role": "高攻战宠",
+    "source": "6.0 海贼王遗迹版本活动 / 任务登场"
   },
   {
     "id": "sa_014",
@@ -1160,8 +1157,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 20,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
-    "role": "高攻战宠"
+    "role": "高攻战宠",
+    "source": "泪之海海底（1 级捕捉）"
   },
   {
     "id": "sa_015",
@@ -1227,8 +1224,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 20
     },
-    "obtainType": "野外捕捉",
-    "role": "高攻战宠"
+    "role": "高攻战宠",
+    "source": "泪之海海底（1 级捕捉）"
   },
   {
     "id": "sa_016",
@@ -1294,9 +1291,9 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 0
     },
-    "obtainType": "商业珍宠",
     "role": "攻敏双修",
-    "origin": "8.0 失落的世界",
+    "source": "8.0 失落的世界版本活动 / 冰城瑞尔亚斯终章",
+    "isHighlight": true,
     "lore": "压轴登场的乌力家族王者，圆胖身躯配霸气王冠萌翻全场。"
   },
   {
@@ -1363,9 +1360,9 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 80,
       "wind": 20
     },
-    "obtainType": "商业珍宠",
     "role": "攻敏双修",
-    "origin": "8.0 冰城版本",
+    "source": "8.0 失落的世界版本活动 / 冰城瑞尔亚斯终章",
+    "isHighlight": true,
     "lore": "乌力王的暗夜形态，高敏高攻让经典小猪家族也拥有了战斗力。"
   },
   {
@@ -1432,8 +1429,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
-    "role": "血防肉盾"
+    "role": "血防肉盾",
+    "source": "萨伊那斯（1 级捕捉）"
   },
   {
     "id": "sa_019",
@@ -1499,9 +1496,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 30,
       "wind": 70
     },
-    "obtainType": "野外捕捉",
     "role": "血防肉盾",
-    "origin": "玛丽娜丝村外",
+    "source": "猜谜任务奖励（equiz 答对题组获赠金布伊）",
     "lore": "当年新手最爱抓的吉祥物，名字和配色都像行走的石币钱袋。"
   },
   {
@@ -1568,9 +1564,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
     "role": "血防肉盾",
-    "origin": "南岛海边",
+    "source": "萨伊那斯（1 级捕捉）",
     "lore": "圆滚滚的可爱造型，陪无数玩家度过了最初的练级时光。"
   },
   {
@@ -1637,8 +1632,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 60,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
-    "role": "血防肉盾"
+    "role": "血防肉盾",
+    "source": "加鲁卡（1 级捕捉）"
   },
   {
     "id": "sa_022",
@@ -1704,8 +1699,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
-    "role": "血防肉盾"
+    "role": "血防肉盾",
+    "source": "萨伊那斯 / 卡布伊任务或交换（卡布伊）"
   },
   {
     "id": "sa_023",
@@ -1771,8 +1766,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
-    "role": "血防肉盾"
+    "role": "血防肉盾",
+    "source": "萨伊那斯（1 级捕捉）"
   },
   {
     "id": "sa_024",
@@ -1838,8 +1833,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 30,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
-    "role": "血防肉盾"
+    "role": "血防肉盾",
+    "source": "伊甸大陆南方 / 小猪森林（65~90 级捕捉），或5.0 伊甸大陆任务线获赠"
   },
   {
     "id": "sa_025",
@@ -1905,8 +1900,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 60,
       "wind": 40
     },
-    "obtainType": "野外捕捉",
-    "role": "血防肉盾"
+    "role": "血防肉盾",
+    "source": "伊甸大陆南方（65~75 级捕捉），或3.0 伊甸动物园任务获赠"
   },
   {
     "id": "sa_026",
@@ -1972,8 +1967,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 10,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
-    "role": "攻敏双修"
+    "role": "攻敏双修",
+    "source": "8.0 失落的世界（冰城瑞尔亚斯）版本登场"
   },
   {
     "id": "sa_027",
@@ -2039,8 +2034,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 70,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
-    "role": "均衡伙伴"
+    "role": "均衡伙伴",
+    "source": "深红的洞窟（1 级捕捉）"
   },
   {
     "id": "sa_028",
@@ -2106,8 +2101,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
-    "role": "均衡伙伴"
+    "role": "均衡伙伴",
+    "source": "加鲁卡（1 级捕捉）"
   },
   {
     "id": "sa_029",
@@ -2173,8 +2168,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 30
     },
-    "obtainType": "野外捕捉",
-    "role": "均衡伙伴"
+    "role": "均衡伙伴",
+    "source": "萨伊那斯（1 级捕捉），或加鲁卡大陆任务获赠"
   },
   {
     "id": "sa_030",
@@ -2240,8 +2235,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 20,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
-    "role": "均衡伙伴"
+    "role": "均衡伙伴",
+    "source": "萨伊那斯（1 级捕捉）"
   },
   {
     "id": "sa_031",
@@ -2307,8 +2302,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 20,
       "wind": 80
     },
-    "obtainType": "野外捕捉",
-    "role": "均衡伙伴"
+    "role": "均衡伙伴",
+    "source": "梦幻的洞窟（1 级捕捉）"
   },
   {
     "id": "sa_032",
@@ -2374,8 +2369,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 60
     },
-    "obtainType": "野外捕捉",
-    "role": "血防肉盾"
+    "role": "血防肉盾",
+    "source": "伊甸园区（1 级捕捉）"
   },
   {
     "id": "sa_033",
@@ -2441,8 +2436,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
-    "role": "血防肉盾"
+    "role": "血防肉盾",
+    "source": "试炼洞窟（80~89 级捕捉）"
   },
   {
     "id": "sa_034",
@@ -2508,8 +2503,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 50,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
-    "role": "血防肉盾"
+    "role": "血防肉盾",
+    "source": "3.0 伊甸新大陆版本任务 / 活动登场"
   },
   {
     "id": "sa_035",
@@ -2575,8 +2570,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
-    "role": "均衡伙伴"
+    "role": "均衡伙伴",
+    "source": "加鲁卡（1 级捕捉）"
   },
   {
     "id": "sa_036",
@@ -2642,9 +2637,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 30,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
     "role": "均衡伙伴",
-    "origin": "北岛草原",
+    "source": "新手岛（1 级捕捉）",
     "lore": "活蹦乱跳的小兔子，是很多女玩家入坑石器的第一只宠物。"
   },
   {
@@ -2711,9 +2705,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 60,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
     "role": "均衡伙伴",
-    "origin": "南岛林地",
+    "source": "加鲁卡（1 级捕捉）",
     "lore": "配色暖融融的兔子，跑动起来耳朵一晃一晃非常治愈。"
   },
   {
@@ -2780,8 +2773,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
-    "role": "均衡伙伴"
+    "role": "均衡伙伴",
+    "source": "加鲁卡（1 级捕捉）"
   },
   {
     "id": "sa_039",
@@ -2847,8 +2840,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 20,
       "wind": 80
     },
-    "obtainType": "野外捕捉",
-    "role": "均衡伙伴"
+    "role": "均衡伙伴",
+    "source": "斯洛克洞窟 / 伊甸大陆南方（61~100 级捕捉），或5.0 伊甸大陆任务线获赠"
   },
   {
     "id": "sa_040",
@@ -2914,8 +2907,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 60,
       "wind": 40
     },
-    "obtainType": "野外捕捉",
-    "role": "均衡伙伴"
+    "role": "均衡伙伴",
+    "source": "弗烈顿城区（1 级捕捉）"
   },
   {
     "id": "sa_041",
@@ -2981,8 +2974,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
-    "role": "均衡伙伴"
+    "role": "均衡伙伴",
+    "source": "3.0 伊甸新大陆版本任务 / 活动登场"
   },
   {
     "id": "sa_042",
@@ -3048,8 +3041,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 40
     },
-    "obtainType": "野外捕捉",
-    "role": "血防肉盾"
+    "role": "血防肉盾",
+    "source": "加鲁卡（1 级捕捉）"
   },
   {
     "id": "sa_043",
@@ -3115,8 +3108,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 70,
       "wind": 30
     },
-    "obtainType": "野外捕捉",
-    "role": "均衡伙伴"
+    "role": "均衡伙伴",
+    "source": "萨伊那斯（1 级捕捉）"
   },
   {
     "id": "sa_044",
@@ -3182,8 +3175,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 80
     },
-    "obtainType": "野外捕捉",
-    "role": "均衡伙伴"
+    "role": "均衡伙伴",
+    "source": "新手岛（1 级捕捉）"
   },
   {
     "id": "sa_045",
@@ -3249,8 +3242,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 50,
       "wind": 50
     },
-    "obtainType": "野外捕捉",
-    "role": "均衡伙伴"
+    "role": "均衡伙伴",
+    "source": "萨伊那斯（1 级捕捉）"
   },
   {
     "id": "sa_046",
@@ -3316,8 +3309,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 100
     },
-    "obtainType": "野外捕捉",
-    "role": "均衡伙伴"
+    "role": "均衡伙伴",
+    "source": "萨伊那斯（1 级捕捉）"
   },
   {
     "id": "sa_047",
@@ -3383,8 +3376,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
-    "role": "均衡伙伴"
+    "role": "均衡伙伴",
+    "source": "试炼洞窟（90~99 级捕捉）"
   },
   {
     "id": "sa_048",
@@ -3450,8 +3443,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
-    "role": "均衡伙伴"
+    "role": "均衡伙伴",
+    "source": "塔耳塔城区（1 级捕捉）"
   },
   {
     "id": "sa_049",
@@ -3517,8 +3510,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 80,
       "wind": 20
     },
-    "obtainType": "野外捕捉",
-    "role": "均衡伙伴"
+    "role": "均衡伙伴",
+    "source": "试炼洞窟（80~89 级捕捉）"
   },
   {
     "id": "sa_050",
@@ -3584,8 +3577,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 20
     },
-    "obtainType": "野外捕捉",
-    "role": "均衡伙伴"
+    "role": "均衡伙伴",
+    "source": "塔耳塔城区（1 级捕捉）"
   },
   {
     "id": "sa_051",
@@ -3651,9 +3644,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
     "role": "血防肉盾",
-    "origin": "加加村附近",
+    "source": "赛伊姆斯岛任务获赠",
     "lore": "蹦蹦跳跳的小恐龙模样，表情憨萌讨喜。"
   },
   {
@@ -3720,8 +3712,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
-    "role": "血防肉盾"
+    "role": "血防肉盾",
+    "source": "哥亚山洞窟（1 级捕捉），或萨伊那斯支线任务获赠"
   },
   {
     "id": "sa_053",
@@ -3787,8 +3779,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 50,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
-    "role": "血防肉盾"
+    "role": "血防肉盾",
+    "source": "萨伊那斯支线任务获赠"
   },
   {
     "id": "sa_054",
@@ -3854,8 +3846,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 70,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
-    "role": "血防肉盾"
+    "role": "血防肉盾",
+    "source": "迷幻洞窟（1 级捕捉），或加鲁卡大陆支线任务获赠"
   },
   {
     "id": "sa_055",
@@ -3921,8 +3913,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 40,
       "wind": 60
     },
-    "obtainType": "野外捕捉",
-    "role": "血防肉盾"
+    "role": "血防肉盾",
+    "source": "迷宫（1 级捕捉），或加鲁卡大陆支线任务获赠"
   },
   {
     "id": "sa_056",
@@ -3988,8 +3980,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
-    "role": "血防肉盾"
+    "role": "血防肉盾",
+    "source": "试炼洞窟（90~99 级捕捉）"
   },
   {
     "id": "sa_057",
@@ -4055,8 +4047,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 100,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
-    "role": "血防肉盾"
+    "role": "血防肉盾",
+    "source": "伊甸大陆北方（1 级捕捉）"
   },
   {
     "id": "sa_058",
@@ -4122,8 +4114,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 70
     },
-    "obtainType": "野外捕捉",
-    "role": "血防肉盾"
+    "role": "血防肉盾",
+    "source": "斯洛克洞窟 / 斯洛克洞窟第四层之一（96~100 级捕捉），或5.0 伊甸大陆任务线获赠"
   },
   {
     "id": "sa_059",
@@ -4189,8 +4181,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 90,
       "wind": 10
     },
-    "obtainType": "野外捕捉",
-    "role": "攻敏双修"
+    "role": "攻敏双修",
+    "source": "6.0 海贼王遗迹版本活动 / 任务登场"
   },
   {
     "id": "sa_060",
@@ -4256,8 +4248,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
-    "role": "攻敏双修"
+    "role": "攻敏双修",
+    "source": "6.0 海贼王遗迹版本活动 / 任务登场"
   },
   {
     "id": "sa_061",
@@ -4323,8 +4315,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
-    "role": "高攻战宠"
+    "role": "高攻战宠",
+    "source": "泪之海海底（1 级捕捉）"
   },
   {
     "id": "sa_062",
@@ -4390,8 +4382,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 50,
       "wind": 50
     },
-    "obtainType": "野外捕捉",
-    "role": "高攻战宠"
+    "role": "高攻战宠",
+    "source": "泪之海海底（1 级捕捉）"
   },
   {
     "id": "sa_063",
@@ -4457,9 +4449,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 60,
       "wind": 40
     },
-    "obtainType": "野外捕捉",
     "role": "均衡伙伴",
-    "origin": "加美航空",
+    "source": "拉多拉的回廊（1 级捕捉）",
     "lore": "老玩家最熟悉的免费航线代表，飞往各座村庄都离不开它的身影。"
   },
   {
@@ -4526,9 +4517,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 50
     },
-    "obtainType": "野外捕捉",
     "role": "均衡伙伴",
-    "origin": "天空岛附近",
+    "source": "拉多拉的回廊（1 级捕捉）",
     "lore": "蓝色羽翼轻盈灵动，传承了加美家族的飞行天赋。"
   },
   {
@@ -4595,8 +4585,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 100
     },
-    "obtainType": "野外捕捉",
-    "role": "均衡伙伴"
+    "role": "均衡伙伴",
+    "source": "拉多拉洞窟（1 级捕捉）"
   },
   {
     "id": "sa_066",
@@ -4662,8 +4652,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 30,
       "wind": 70
     },
-    "obtainType": "野外捕捉",
-    "role": "均衡伙伴"
+    "role": "均衡伙伴",
+    "source": "拉多拉洞窟（1 级捕捉）"
   },
   {
     "id": "sa_067",
@@ -4729,8 +4719,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
-    "role": "均衡伙伴"
+    "role": "均衡伙伴",
+    "source": "伊甸大陆南方（1 级捕捉）"
   },
   {
     "id": "sa_068",
@@ -4796,8 +4786,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 80,
       "wind": 20
     },
-    "obtainType": "野外捕捉",
-    "role": "均衡伙伴"
+    "role": "均衡伙伴",
+    "source": "试炼洞窟 / 北方沙漠洞穴内通道（70~89 级捕捉）"
   },
   {
     "id": "sa_069",
@@ -4863,8 +4853,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 40,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
-    "role": "均衡伙伴"
+    "role": "均衡伙伴",
+    "source": "3.0 伊甸新大陆版本任务 / 活动登场"
   },
   {
     "id": "sa_070",
@@ -4930,8 +4920,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
-    "role": "均衡伙伴"
+    "role": "均衡伙伴",
+    "source": "伊甸大陆南方（1 级捕捉）"
   },
   {
     "id": "sa_071",
@@ -4997,8 +4987,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
-    "role": "高敏先手"
+    "role": "高敏先手",
+    "source": "泪之海海底（1 级捕捉）"
   },
   {
     "id": "sa_072",
@@ -5064,8 +5054,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 80,
       "wind": 20
     },
-    "obtainType": "野外捕捉",
-    "role": "高敏先手"
+    "role": "高敏先手",
+    "source": "泪之海海底（1 级捕捉）"
   },
   {
     "id": "sa_073",
@@ -5131,8 +5121,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 70
     },
-    "obtainType": "野外捕捉",
-    "role": "高敏先手"
+    "role": "高敏先手",
+    "source": "加鲁卡（1 级捕捉）"
   },
   {
     "id": "sa_074",
@@ -5198,9 +5188,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 60,
       "wind": 40
     },
-    "obtainType": "野外捕捉",
     "role": "高敏先手",
-    "origin": "萨姆吉尔村外",
+    "source": "加鲁卡（1 级捕捉）",
     "lore": "原始村落门口的常客，忠厚可爱的样子至今让人记忆犹新。"
   },
   {
@@ -5267,8 +5256,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
-    "role": "均衡伙伴"
+    "role": "均衡伙伴",
+    "source": "加鲁卡（1 级捕捉）"
   },
   {
     "id": "sa_076",
@@ -5334,8 +5323,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 40
     },
-    "obtainType": "野外捕捉",
-    "role": "高敏先手"
+    "role": "高敏先手",
+    "source": "新手岛（1 级捕捉）"
   },
   {
     "id": "sa_077",
@@ -5401,8 +5390,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 80,
       "wind": 20
     },
-    "obtainType": "野外捕捉",
-    "role": "高敏先手"
+    "role": "高敏先手",
+    "source": "伊甸大陆北方（1 级捕捉）"
   },
   {
     "id": "sa_078",
@@ -5468,8 +5457,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 20,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
-    "role": "均衡伙伴"
+    "role": "均衡伙伴",
+    "source": "伊甸大陆南方（1 级捕捉）"
   },
   {
     "id": "sa_079",
@@ -5535,8 +5524,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 30,
       "wind": 70
     },
-    "obtainType": "野外捕捉",
-    "role": "高敏先手"
+    "role": "高敏先手",
+    "source": "伊甸大陆南方（1 级捕捉）"
   },
   {
     "id": "sa_080",
@@ -5602,8 +5591,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 10
     },
-    "obtainType": "野外捕捉",
-    "role": "高敏先手"
+    "role": "高敏先手",
+    "source": "3.0 伊甸新大陆版本任务 / 活动登场"
   },
   {
     "id": "sa_081",
@@ -5669,8 +5658,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 70
     },
-    "obtainType": "野外捕捉",
-    "role": "血防肉盾"
+    "role": "血防肉盾",
+    "source": "天空之岛火之界（1 级捕捉）"
   },
   {
     "id": "sa_082",
@@ -5736,8 +5725,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
-    "role": "血防肉盾"
+    "role": "血防肉盾",
+    "source": "转生任务奖励或早期活动（奇娜）"
   },
   {
     "id": "sa_083",
@@ -5803,8 +5792,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 30,
       "wind": 70
     },
-    "obtainType": "野外捕捉",
-    "role": "血防肉盾"
+    "role": "血防肉盾",
+    "source": "阿斯玛鲁矿山（1 级捕捉）"
   },
   {
     "id": "sa_084",
@@ -5870,8 +5859,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 80,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
-    "role": "血防肉盾"
+    "role": "血防肉盾",
+    "source": "蛙洞 / 蛙洞通道（1 级捕捉）"
   },
   {
     "id": "sa_085",
@@ -5937,8 +5926,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
-    "role": "血防肉盾"
+    "role": "血防肉盾",
+    "source": "伊甸大陆西方（65~75 级捕捉），或3.0 伊甸海妖任务线获赠"
   },
   {
     "id": "sa_086",
@@ -6004,8 +5993,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 50
     },
-    "obtainType": "野外捕捉",
-    "role": "高攻战宠"
+    "role": "高攻战宠",
+    "source": "伊甸大陆西方（1 级捕捉）"
   },
   {
     "id": "sa_087",
@@ -6071,8 +6060,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 80
     },
-    "obtainType": "野外捕捉",
-    "role": "血防肉盾"
+    "role": "血防肉盾",
+    "source": "伊甸大陆西方（1 级捕捉）"
   },
   {
     "id": "sa_088",
@@ -6138,8 +6127,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
-    "role": "血防肉盾"
+    "role": "血防肉盾",
+    "source": "天空之岛火之界（1 级捕捉）"
   },
   {
     "id": "sa_089",
@@ -6205,8 +6194,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 20,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
-    "role": "高攻战宠"
+    "role": "高攻战宠",
+    "source": "7.0 石头就业所版本活动 / 任务登场"
   },
   {
     "id": "sa_090",
@@ -6272,8 +6261,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
-    "role": "高攻战宠"
+    "role": "高攻战宠",
+    "source": "7.0 石头就业所版本活动 / 任务登场"
   },
   {
     "id": "sa_091",
@@ -6339,8 +6328,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 20,
       "wind": 80
     },
-    "obtainType": "野外捕捉",
-    "role": "均衡伙伴"
+    "role": "均衡伙伴",
+    "source": "加鲁卡大陆支线任务获赠"
   },
   {
     "id": "sa_092",
@@ -6406,8 +6395,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 80,
       "wind": 20
     },
-    "obtainType": "野外捕捉",
-    "role": "均衡伙伴"
+    "role": "均衡伙伴",
+    "source": "转生任务奖励（洛卡伦恩 / 诺加洛）"
   },
   {
     "id": "sa_093",
@@ -6473,8 +6462,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 50
     },
-    "obtainType": "野外捕捉",
-    "role": "均衡伙伴"
+    "role": "均衡伙伴",
+    "source": "漆黑的洞窟（88~90 级捕捉）"
   },
   {
     "id": "sa_094",
@@ -6540,9 +6529,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 100
     },
-    "obtainType": "野外捕捉",
     "role": "均衡伙伴",
-    "origin": "奇努伊 / 抓捕宠",
+    "source": "赛伊姆斯岛任务获赠",
     "lore": "帅气翼龙造型搭配高敏成长，是早期非常拉风的战宠。"
   },
   {
@@ -6609,8 +6597,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 20,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
-    "role": "均衡伙伴"
+    "role": "均衡伙伴",
+    "source": "萨伊洛山洞（90~95 级捕捉）"
   },
   {
     "id": "sa_096",
@@ -6676,8 +6664,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
-    "role": "攻敏双修"
+    "role": "攻敏双修",
+    "source": "萨伊洛山洞（1 级捕捉）"
   },
   {
     "id": "sa_097",
@@ -6743,8 +6731,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 20
     },
-    "obtainType": "野外捕捉",
-    "role": "血防肉盾"
+    "role": "血防肉盾",
+    "source": "萨伊洛山洞（90~95 级捕捉），或5.0 伊甸大陆任务线获赠"
   },
   {
     "id": "sa_098",
@@ -6810,8 +6798,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
-    "role": "均衡伙伴"
+    "role": "均衡伙伴",
+    "source": "伊甸大陆南方 / 萨伊洛山洞（85~95 级捕捉）"
   },
   {
     "id": "sa_099",
@@ -6877,8 +6865,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 90,
       "wind": 10
     },
-    "obtainType": "野外捕捉",
-    "role": "攻敏双修"
+    "role": "攻敏双修",
+    "source": "8.0 失落的世界（冰城瑞尔亚斯）版本登场"
   },
   {
     "id": "sa_100",
@@ -6944,8 +6932,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
-    "role": "攻敏双修"
+    "role": "攻敏双修",
+    "source": "8.0 失落的世界（冰城瑞尔亚斯）版本登场"
   },
   {
     "id": "sa_101",
@@ -7011,8 +6999,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
-    "role": "血防肉盾"
+    "role": "血防肉盾",
+    "source": "往柯尔克的道路（1 级捕捉）"
   },
   {
     "id": "sa_102",
@@ -7078,8 +7066,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
-    "role": "血防肉盾"
+    "role": "血防肉盾",
+    "source": "往柯尔克的道路（1 级捕捉）"
   },
   {
     "id": "sa_103",
@@ -7145,8 +7133,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
-    "role": "血防肉盾"
+    "role": "血防肉盾",
+    "source": "阿鲁姆山的洞窟（1 级捕捉）"
   },
   {
     "id": "sa_104",
@@ -7212,8 +7200,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 70,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
-    "role": "血防肉盾"
+    "role": "血防肉盾",
+    "source": "迷幻洞窟（1 级捕捉）"
   },
   {
     "id": "sa_105",
@@ -7279,8 +7267,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 40,
       "wind": 60
     },
-    "obtainType": "野外捕捉",
-    "role": "血防肉盾"
+    "role": "血防肉盾",
+    "source": "蒙达村地下通路（1 级捕捉）"
   },
   {
     "id": "sa_106",
@@ -7346,8 +7334,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
-    "role": "血防肉盾"
+    "role": "血防肉盾",
+    "source": "水龙洞窟 / 水龙洞窟之一（70~85 级捕捉）"
   },
   {
     "id": "sa_107",
@@ -7413,8 +7401,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 30
     },
-    "obtainType": "野外捕捉",
-    "role": "血防肉盾"
+    "role": "血防肉盾",
+    "source": "库沙达洞窟（85~90 级捕捉）"
   },
   {
     "id": "sa_108",
@@ -7480,8 +7468,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 50,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
-    "role": "血防肉盾"
+    "role": "血防肉盾",
+    "source": "3.0 伊甸新大陆版本任务 / 活动登场"
   },
   {
     "id": "sa_109",
@@ -7547,8 +7535,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 70
     },
-    "obtainType": "野外捕捉",
-    "role": "血防肉盾"
+    "role": "血防肉盾",
+    "source": "萨伊那斯（1 级捕捉）"
   },
   {
     "id": "sa_110",
@@ -7614,9 +7602,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 40
     },
-    "obtainType": "野外捕捉",
     "role": "血防肉盾",
-    "origin": "北岛海边",
+    "source": "萨伊那斯（1 级捕捉）",
     "lore": "朴实耐打的防御型好手，是新手学会忠犬战术的经典教材。"
   },
   {
@@ -7683,9 +7670,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 80,
       "wind": 20
     },
-    "obtainType": "野外捕捉",
     "role": "血防肉盾",
-    "origin": "卡鲁它那村附近",
+    "source": "柯奥山的小洞窟（1 级捕捉）",
     "lore": "龟族中少见的火系战将，外表憨厚内心滚烫。"
   },
   {
@@ -7752,9 +7738,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 10
     },
-    "obtainType": "野外捕捉",
     "role": "血防肉盾",
-    "origin": "阿鲁姆山",
+    "source": "柯奥山的小洞窟（1 级捕捉）",
     "lore": "早年龟壳盾牌般的存在，血厚防高，站前排令人无比安心。"
   },
   {
@@ -7821,8 +7806,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
-    "role": "血防肉盾"
+    "role": "血防肉盾",
+    "source": "水龙洞窟（1 级捕捉）"
   },
   {
     "id": "sa_114",
@@ -7888,8 +7873,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 30
     },
-    "obtainType": "野外捕捉",
-    "role": "血防肉盾"
+    "role": "血防肉盾",
+    "source": "3.0 伊甸新大陆版本任务 / 活动登场"
   },
   {
     "id": "sa_115",
@@ -7955,8 +7940,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 40,
       "wind": 60
     },
-    "obtainType": "野外捕捉",
-    "role": "血防肉盾"
+    "role": "血防肉盾",
+    "source": "蒙达村地下通路（1 级捕捉）"
   },
   {
     "id": "sa_116",
@@ -8022,8 +8007,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
-    "role": "血防肉盾"
+    "role": "血防肉盾",
+    "source": "3.0 伊甸新大陆版本任务 / 活动登场"
   },
   {
     "id": "sa_117",
@@ -8089,9 +8074,9 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 0
     },
-    "obtainType": "商业珍宠",
     "role": "高攻战宠",
-    "origin": "7.0 四圣兽之一",
+    "source": "7.0 四圣兽活动 / 来吉卡（玄武美拉）",
+    "isHighlight": true,
     "lore": "纯地属性四圣兽之一，龟甲巍峨如山，拥有令人安心的血防成长。"
   },
   {
@@ -8158,8 +8143,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
-    "role": "均衡伙伴"
+    "role": "均衡伙伴",
+    "source": "加鲁卡（1 级捕捉）"
   },
   {
     "id": "sa_119",
@@ -8225,8 +8210,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 50,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
-    "role": "均衡伙伴"
+    "role": "均衡伙伴",
+    "source": "海底通路（1 级捕捉）"
   },
   {
     "id": "sa_120",
@@ -8292,8 +8277,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
-    "role": "均衡伙伴"
+    "role": "均衡伙伴",
+    "source": "海底通路（1 级捕捉）"
   },
   {
     "id": "sa_121",
@@ -8359,8 +8344,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
-    "role": "均衡伙伴"
+    "role": "均衡伙伴",
+    "source": "加鲁卡（1 级捕捉）"
   },
   {
     "id": "sa_122",
@@ -8426,8 +8411,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 20,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
-    "role": "血防肉盾"
+    "role": "血防肉盾",
+    "source": "5.0 伊甸大陆任务线获赠"
   },
   {
     "id": "sa_123",
@@ -8493,8 +8478,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 80,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
-    "role": "高攻战宠"
+    "role": "高攻战宠",
+    "source": "蒙达山海底通道（1 级捕捉）"
   },
   {
     "id": "sa_124",
@@ -8560,8 +8545,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
-    "role": "血防肉盾"
+    "role": "血防肉盾",
+    "source": "伊甸园（1 级捕捉）"
   },
   {
     "id": "sa_125",
@@ -8627,8 +8612,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 20,
       "wind": 80
     },
-    "obtainType": "野外捕捉",
-    "role": "高攻战宠"
+    "role": "高攻战宠",
+    "source": "3.0 伊甸新大陆版本任务 / 活动登场"
   },
   {
     "id": "sa_126",
@@ -8694,8 +8679,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 10,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
-    "role": "高攻战宠"
+    "role": "高攻战宠",
+    "source": "7.0 石头就业所版本活动 / 任务登场"
   },
   {
     "id": "sa_127",
@@ -8761,8 +8746,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 100
     },
-    "obtainType": "野外捕捉",
-    "role": "攻敏双修"
+    "role": "攻敏双修",
+    "source": "7.0 石头就业所版本活动 / 任务登场"
   },
   {
     "id": "sa_128",
@@ -8828,8 +8813,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 20,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
-    "role": "血防肉盾"
+    "role": "血防肉盾",
+    "source": "水苍的洞窟（1 级捕捉）"
   },
   {
     "id": "sa_129",
@@ -8895,8 +8880,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
-    "role": "血防肉盾"
+    "role": "血防肉盾",
+    "source": "奇努伊的海底通路（1 级捕捉）"
   },
   {
     "id": "sa_130",
@@ -8962,9 +8947,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
     "role": "血防肉盾",
-    "origin": "海底通道",
+    "source": "加鲁卡（1 级捕捉），或加鲁卡大陆支线任务获赠",
     "lore": "早期海底地图的标志性宠物，圆润可爱又带有神秘海洋气息。"
   },
   {
@@ -9031,8 +9015,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 50,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
-    "role": "血防肉盾"
+    "role": "血防肉盾",
+    "source": "转生任务奖励（多鲁宝）"
   },
   {
     "id": "sa_132",
@@ -9098,8 +9082,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 20
     },
-    "obtainType": "野外捕捉",
-    "role": "血防肉盾"
+    "role": "血防肉盾",
+    "source": "地下水路（80~90 级捕捉），或5.0 伊甸大陆任务线获赠"
   },
   {
     "id": "sa_133",
@@ -9165,8 +9149,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 30,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
-    "role": "血防肉盾"
+    "role": "血防肉盾",
+    "source": "亚伊欧城区 / 尼克斯城区（85~95 级捕捉）"
   },
   {
     "id": "sa_134",
@@ -9232,8 +9216,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
-    "role": "血防肉盾"
+    "role": "血防肉盾",
+    "source": "尼克斯城区（1 级捕捉）"
   },
   {
     "id": "sa_135",
@@ -9299,8 +9283,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 60,
       "wind": 40
     },
-    "obtainType": "野外捕捉",
-    "role": "血防肉盾"
+    "role": "血防肉盾",
+    "source": "3.0 伊甸新大陆版本任务 / 活动登场"
   },
   {
     "id": "sa_136",
@@ -9366,8 +9350,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
-    "role": "血防肉盾"
+    "role": "血防肉盾",
+    "source": "碧青的洞窟 / 水苍的洞窟（10~105 级捕捉），或加鲁卡大陆支线任务获赠"
   },
   {
     "id": "sa_137",
@@ -9433,8 +9417,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
-    "role": "血防肉盾"
+    "role": "血防肉盾",
+    "source": "五十年前的波拉岛 / 波拉岛（10~105 级捕捉）"
   },
   {
     "id": "sa_138",
@@ -9500,8 +9484,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
-    "role": "血防肉盾"
+    "role": "血防肉盾",
+    "source": "巴那姆的洞窟（55~58 级捕捉），或加鲁卡大陆支线任务获赠"
   },
   {
     "id": "sa_139",
@@ -9567,8 +9551,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 50,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
-    "role": "血防肉盾"
+    "role": "血防肉盾",
+    "source": "萨伊那斯任务线获赠（达伊诺洛斯）"
   },
   {
     "id": "sa_140",
@@ -9634,8 +9618,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 30,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
-    "role": "血防肉盾"
+    "role": "血防肉盾",
+    "source": "漆黑的洞窟（1 级捕捉）"
   },
   {
     "id": "sa_141",
@@ -9701,8 +9685,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 40
     },
-    "obtainType": "野外捕捉",
-    "role": "血防肉盾"
+    "role": "血防肉盾",
+    "source": "尼克斯城区（1 级捕捉）"
   },
   {
     "id": "sa_142",
@@ -9768,8 +9752,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
-    "role": "血防肉盾"
+    "role": "血防肉盾",
+    "source": "亚伊欧城区（1 级捕捉）"
   },
   {
     "id": "sa_143",
@@ -9835,8 +9819,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
-    "role": "高攻战宠"
+    "role": "高攻战宠",
+    "source": "五十年前的波拉岛（1 级捕捉）"
   },
   {
     "id": "sa_144",
@@ -9902,8 +9886,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 100,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
-    "role": "均衡伙伴"
+    "role": "均衡伙伴",
+    "source": "吉鲁岛（1 级捕捉）"
   },
   {
     "id": "sa_145",
@@ -9969,9 +9953,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 60,
       "wind": 40
     },
-    "obtainType": "野外捕捉",
     "role": "均衡伙伴",
-    "origin": "库鲁村附近",
+    "source": "萨伊那斯（1 级捕捉），或加鲁卡大陆任务获赠",
     "lore": "圆鼓鼓的火系小胖子，动作诙谐幽默，是老石器里的快乐源泉。"
   },
   {
@@ -10038,8 +10021,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 40
     },
-    "obtainType": "野外捕捉",
-    "role": "均衡伙伴"
+    "role": "均衡伙伴",
+    "source": "吉鲁岛（1 级捕捉），或萨伊那斯支线任务获赠"
   },
   {
     "id": "sa_147",
@@ -10105,8 +10088,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
-    "role": "血防肉盾"
+    "role": "血防肉盾",
+    "source": "萨伊那斯（1 级捕捉）"
   },
   {
     "id": "sa_148",
@@ -10172,8 +10155,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 20,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
-    "role": "血防肉盾"
+    "role": "血防肉盾",
+    "source": "西方沙漠洞穴內通道 / 西方沙漠洞穴外通道（70~79 级捕捉）"
   },
   {
     "id": "sa_149",
@@ -10239,8 +10222,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 30,
       "wind": 70
     },
-    "obtainType": "野外捕捉",
-    "role": "均衡伙伴"
+    "role": "均衡伙伴",
+    "source": "伊甸园区（1 级捕捉）"
   },
   {
     "id": "sa_150",
@@ -10306,8 +10289,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
-    "role": "血防肉盾"
+    "role": "血防肉盾",
+    "source": "塔耳塔城区（1 级捕捉）"
   },
   {
     "id": "sa_151",
@@ -10373,8 +10356,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 70
     },
-    "obtainType": "野外捕捉",
-    "role": "血防肉盾"
+    "role": "血防肉盾",
+    "source": "伊甸园区 / 塔耳塔城区（45~55 级捕捉）"
   },
   {
     "id": "sa_152",
@@ -10440,8 +10423,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 80,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
-    "role": "攻敏双修"
+    "role": "攻敏双修",
+    "source": "6.0 海贼王遗迹版本活动 / 任务登场"
   },
   {
     "id": "sa_153",
@@ -10507,8 +10490,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 20
     },
-    "obtainType": "野外捕捉",
-    "role": "攻敏双修"
+    "role": "攻敏双修",
+    "source": "6.0 海贼王遗迹版本活动 / 任务登场"
   },
   {
     "id": "sa_154",
@@ -10574,8 +10557,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 90,
       "wind": 10
     },
-    "obtainType": "野外捕捉",
-    "role": "攻敏双修"
+    "role": "攻敏双修",
+    "source": "7.0 石头就业所版本活动 / 任务登场"
   },
   {
     "id": "sa_155",
@@ -10641,8 +10624,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 20,
       "wind": 80
     },
-    "obtainType": "野外捕捉",
-    "role": "高敏先手"
+    "role": "高敏先手",
+    "source": "史东尔换气道（1 级捕捉）"
   },
   {
     "id": "sa_156",
@@ -10708,8 +10691,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
-    "role": "血防肉盾"
+    "role": "血防肉盾",
+    "source": "沙己夫换气道（1 级捕捉）"
   },
   {
     "id": "sa_157",
@@ -10775,9 +10758,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
     "role": "高攻战宠",
-    "origin": "玄黄洞窟",
+    "source": "琉璃洞窟 13 楼（1 级捕捉）或吉鲁岛五兄弟之谜任务",
     "lore": "纯地属性的绿人龙，攻防扎实的经典主力，早期陪伴无数玩家稳步闯关。"
   },
   {
@@ -10844,9 +10826,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 70,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
     "role": "高攻战宠",
-    "origin": "奇努伊海域 / 野外抓捕",
+    "source": "吉鲁岛 / 漆黑洞窟（1 级捕捉）或吉鲁岛五兄弟之谜任务",
     "lore": "五色人龙里的经典蓝人龙，皮实耐打兼顾高攻，也是当年人手一只的人气战宠。"
   },
   {
@@ -10913,9 +10894,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 50,
       "wind": 50
     },
-    "obtainType": "野外捕捉",
     "role": "高攻战宠",
-    "origin": "漆黑洞窟",
+    "source": "吉鲁岛 / 漆黑洞窟（1 级捕捉）或吉鲁岛五兄弟之谜任务",
     "lore": "耐打又稳重的灰系人龙，五色人龙集齐那一刻成就感爆棚。"
   },
   {
@@ -10982,9 +10962,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 100,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
     "role": "高攻战宠",
-    "origin": "达那 / 英雄岛",
+    "source": "吉鲁岛（1 级捕捉）或吉鲁岛五兄弟之谜任务",
     "lore": "人龙家族的暴力之王，超高攻击成长让无数老玩家练级抓宠第一选择就是它。"
   },
   {
@@ -11051,9 +11030,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 20,
       "wind": 80
     },
-    "obtainType": "野外捕捉",
     "role": "高攻战宠",
-    "origin": "琉璃洞窟",
+    "source": "吉鲁岛 / 漆黑洞窟（1 级捕捉）或吉鲁岛五兄弟之谜任务",
     "lore": "高敏先手的黄色人龙，早期 PK 场上经常抢到关键先机。"
   },
   {
@@ -11120,9 +11098,9 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 80,
       "wind": 20
     },
-    "obtainType": "商业珍宠",
     "role": "高攻战宠",
-    "origin": "3.0 伊甸新大陆",
+    "source": "3.0 伊甸大陆抓捕 / 活动（狂人龙）",
+    "isHighlight": true,
     "lore": "3.0 登场的凶猛火风系人龙，气场和爆发都极具压迫感。"
   },
   {
@@ -11189,9 +11167,9 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 80,
       "wind": 20
     },
-    "obtainType": "商业珍宠",
     "role": "攻敏双修",
-    "origin": "深红洞窟 / 3.0 珍宠",
+    "source": "火山洞窟 4 层（1 级捕捉）",
+    "isHighlight": true,
     "lore": "帅气暗黑配色的力量担当，很多老玩家心里最酷的人龙没有之一。"
   },
   {
@@ -11258,8 +11236,9 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 0
     },
-    "obtainType": "任务名宠",
-    "role": "高攻战宠"
+    "role": "高攻战宠",
+    "source": "伊甸大陆南方 / 尼克斯城区（90~95 级捕捉）",
+    "isHighlight": true
   },
   {
     "id": "sa_165",
@@ -11325,8 +11304,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 20
     },
-    "obtainType": "野外捕捉",
-    "role": "攻敏双修"
+    "role": "攻敏双修",
+    "source": "7.0 石头就业所版本活动 / 任务登场"
   },
   {
     "id": "sa_166",
@@ -11392,8 +11371,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
-    "role": "攻敏双修"
+    "role": "攻敏双修",
+    "source": "7.0 石头就业所版本活动 / 任务登场"
   },
   {
     "id": "sa_167",
@@ -11459,8 +11438,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 70,
       "wind": 30
     },
-    "obtainType": "野外捕捉",
-    "role": "攻敏双修"
+    "role": "攻敏双修",
+    "source": "7.0 石头就业所版本活动 / 任务登场"
   },
   {
     "id": "sa_168",
@@ -11526,8 +11505,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 50,
       "wind": 50
     },
-    "obtainType": "野外捕捉",
-    "role": "攻敏双修"
+    "role": "攻敏双修",
+    "source": "8.0 失落的世界（冰城瑞尔亚斯）版本登场"
   },
   {
     "id": "sa_169",
@@ -11593,8 +11572,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 20,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
-    "role": "攻敏双修"
+    "role": "攻敏双修",
+    "source": "8.0 失落的世界（冰城瑞尔亚斯）版本登场"
   },
   {
     "id": "sa_170",
@@ -11660,8 +11639,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 80,
       "wind": 20
     },
-    "obtainType": "野外捕捉",
-    "role": "攻敏双修"
+    "role": "攻敏双修",
+    "source": "8.0 失落的世界（冰城瑞尔亚斯）版本登场"
   },
   {
     "id": "sa_171",
@@ -11727,8 +11706,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 80
     },
-    "obtainType": "野外捕捉",
-    "role": "攻敏双修"
+    "role": "攻敏双修",
+    "source": "8.0 失落的世界（冰城瑞尔亚斯）版本登场"
   },
   {
     "id": "sa_172",
@@ -11794,8 +11773,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
-    "role": "攻敏双修"
+    "role": "攻敏双修",
+    "source": "8.0 失落的世界（冰城瑞尔亚斯）版本登场"
   },
   {
     "id": "sa_173",
@@ -11861,8 +11840,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 70,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
-    "role": "血防肉盾"
+    "role": "血防肉盾",
+    "source": "加鲁卡（1 级捕捉）"
   },
   {
     "id": "sa_174",
@@ -11928,8 +11907,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
-    "role": "血防肉盾"
+    "role": "血防肉盾",
+    "source": "萨伊那斯（1 级捕捉）"
   },
   {
     "id": "sa_175",
@@ -11995,8 +11974,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
-    "role": "血防肉盾"
+    "role": "血防肉盾",
+    "source": "萨伊那斯（1 级捕捉）"
   },
   {
     "id": "sa_176",
@@ -12062,8 +12041,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
-    "role": "血防肉盾"
+    "role": "血防肉盾",
+    "source": "2.5 精灵王传说经典地图 / 任务登场"
   },
   {
     "id": "sa_177",
@@ -12129,8 +12108,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 50,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
-    "role": "血防肉盾"
+    "role": "血防肉盾",
+    "source": "试炼洞窟（90~99 级捕捉），或5.0 伊甸大陆任务线获赠"
   },
   {
     "id": "sa_178",
@@ -12196,8 +12175,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 100
     },
-    "obtainType": "野外捕捉",
-    "role": "血防肉盾"
+    "role": "血防肉盾",
+    "source": "斯洛克洞窟（91~95 级捕捉）"
   },
   {
     "id": "sa_179",
@@ -12263,8 +12242,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
-    "role": "血防肉盾"
+    "role": "血防肉盾",
+    "source": "伊甸大陆南方 / 尼克斯城区（85~90 级捕捉）"
   },
   {
     "id": "sa_180",
@@ -12330,8 +12309,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 40
     },
-    "obtainType": "野外捕捉",
-    "role": "血防肉盾"
+    "role": "血防肉盾",
+    "source": "塔耳塔城区（1 级捕捉）"
   },
   {
     "id": "sa_181",
@@ -12397,9 +12376,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
     "role": "血防肉盾",
-    "origin": "卡鲁它那 / 野外抓捕",
+    "source": "波拉山谷（1 级捕捉）",
     "lore": "地属性厚血雷龙，稳重敦实的经典肉盾型巨兽。"
   },
   {
@@ -12466,9 +12444,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
     "role": "血防肉盾",
-    "origin": "萨伊那斯",
+    "source": "漆黑的洞窟（1 级捕捉）",
     "lore": "水地配比的蓝色雷龙，血量充沛，是早年非常可靠的护卫与骑宠。"
   },
   {
@@ -12535,9 +12512,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 80,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
     "role": "高攻战宠",
-    "origin": "高阶练级区",
+    "source": "沙姆岛（1 级捕捉）",
     "lore": "火水配比的红色雷龙，往阵地前一放气场十足。"
   },
   {
@@ -12604,9 +12580,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
     "role": "血防肉盾",
-    "origin": "卡鲁它那村附近",
+    "source": "波拉岛任务线获赠或卡鲁它那海域捕捉",
     "lore": "水地均衡的血牛代表，也是早期医生玩家最爱骑乘的安心搭档。"
   },
   {
@@ -12673,8 +12648,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 20,
       "wind": 80
     },
-    "obtainType": "野外捕捉",
-    "role": "血防肉盾"
+    "role": "血防肉盾",
+    "source": "五十年前的波拉岛（1 级捕捉）"
   },
   {
     "id": "sa_186",
@@ -12740,8 +12715,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
-    "role": "高攻战宠"
+    "role": "高攻战宠",
+    "source": "库塔伊洞窟（1 级捕捉）"
   },
   {
     "id": "sa_187",
@@ -12807,8 +12782,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 20
     },
-    "obtainType": "野外捕捉",
-    "role": "血防肉盾"
+    "role": "血防肉盾",
+    "source": "3.0 伊甸新大陆版本任务 / 活动登场"
   },
   {
     "id": "sa_188",
@@ -12874,8 +12849,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 50
     },
-    "obtainType": "野外捕捉",
-    "role": "血防肉盾"
+    "role": "血防肉盾",
+    "source": "凯菈村（1 级捕捉）"
   },
   {
     "id": "sa_189",
@@ -12941,8 +12916,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 20
     },
-    "obtainType": "野外捕捉",
-    "role": "血防肉盾"
+    "role": "血防肉盾",
+    "source": "泪之海海底（1 级捕捉）"
   },
   {
     "id": "sa_190",
@@ -13008,8 +12983,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
-    "role": "高攻战宠"
+    "role": "高攻战宠",
+    "source": "泪之海海底（1 级捕捉）"
   },
   {
     "id": "sa_191",
@@ -13075,9 +13050,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
     "role": "血防肉盾",
-    "origin": "卡鲁它那 / 野外抓捕",
+    "source": "卡鲁它那线 / 早期暴龙系交换与活动（绿暴）",
     "lore": "暴龙系中的经典常驻代表，绿皮霸王龙造型是多少人的童年梦想。"
   },
   {
@@ -13144,9 +13118,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 20,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
     "role": "均衡伙伴",
-    "origin": "北岛高阶洞窟 / 野外抓捕",
+    "source": "北岛高阶洞窟 / 经典转生与兑换线（蓝暴）",
     "lore": "冷冽蓝光配暴龙体魄，水属性克制让它实战极具价值。"
   },
   {
@@ -13213,9 +13186,9 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 80,
       "wind": 0
     },
-    "obtainType": "任务名宠",
     "role": "高攻战宠",
-    "origin": "英雄岛转生任务",
+    "source": "英雄岛任务（100 级完成漆黑与英雄岛任务兑换红暴）",
+    "isHighlight": true,
     "lore": "当年冲上 100 级去英雄岛换红暴，是无数石器玩家最热血的记忆。"
   },
   {
@@ -13282,13 +13255,13 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 50,
       "wind": 50
     },
-    "obtainType": "任务名宠",
     "role": "高攻战宠",
+    "source": "五转任务奖励（完成精灵王传说并五转后获赠机暴）",
+    "isHighlight": true,
     "exclusiveSkill": {
       "name": "一击必杀改（T 字技）",
       "desc": "机暴专属招牌技，牺牲部分防御打出极高爆发，命中时呈标志性 T 字特效。"
     },
-    "origin": "五转 / 机械文明任务",
     "lore": "石器时代版本之巅，带上机暴放一记 T 字一击，站村口就是全场焦点。"
   },
   {
@@ -13355,8 +13328,9 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 40,
       "wind": 60
     },
-    "obtainType": "商业珍宠",
-    "role": "高攻战宠"
+    "role": "高攻战宠",
+    "source": "弗烈顿城区 / 伊甸大陆北方（90~95 级捕捉）",
+    "isHighlight": true
   },
   {
     "id": "sa_196",
@@ -13422,8 +13396,9 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 10,
       "wind": 90
     },
-    "obtainType": "商业珍宠",
-    "role": "攻敏双修"
+    "role": "攻敏双修",
+    "source": "帕拉火之眼（1 级捕捉）",
+    "isHighlight": true
   },
   {
     "id": "sa_197",
@@ -13489,8 +13464,9 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 60
     },
-    "obtainType": "任务名宠",
-    "role": "高攻战宠"
+    "role": "高攻战宠",
+    "source": "5.0 伊甸大陆任务（阿米朵）",
+    "isHighlight": true
   },
   {
     "id": "sa_198",
@@ -13556,9 +13532,9 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 0
     },
-    "obtainType": "商业珍宠",
     "role": "高攻战宠",
-    "origin": "3.0 伊甸新大陆",
+    "source": "3.0 伊甸新大陆活动 / 兑换（水暴龙）",
+    "isHighlight": true,
     "lore": "纯水 100 的高阶暴龙，防御与血量俱佳，是 3.0 时代极受追捧的水系重战宠。"
   },
   {
@@ -13625,8 +13601,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
-    "role": "均衡伙伴"
+    "role": "均衡伙伴",
+    "source": "萨伊那斯（1 级捕捉）"
   },
   {
     "id": "sa_200",
@@ -13692,8 +13668,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 30,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
-    "role": "均衡伙伴"
+    "role": "均衡伙伴",
+    "source": "盗贼的洞窟（1 级捕捉）"
   },
   {
     "id": "sa_201",
@@ -13759,8 +13735,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
-    "role": "均衡伙伴"
+    "role": "均衡伙伴",
+    "source": "哥亚山洞窟（1 级捕捉），或加鲁卡大陆支线任务获赠"
   },
   {
     "id": "sa_202",
@@ -13826,8 +13802,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 90,
       "wind": 10
     },
-    "obtainType": "野外捕捉",
-    "role": "均衡伙伴"
+    "role": "均衡伙伴",
+    "source": "深红的洞窟 / 五十年前的波拉岛（56~95 级捕捉），或加鲁卡大陆支线任务获赠"
   },
   {
     "id": "sa_203",
@@ -13893,8 +13869,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 50
     },
-    "obtainType": "野外捕捉",
-    "role": "血防肉盾"
+    "role": "血防肉盾",
+    "source": "亚伊欧城区（1 级捕捉）"
   },
   {
     "id": "sa_204",
@@ -13960,8 +13936,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 50,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
-    "role": "均衡伙伴"
+    "role": "均衡伙伴",
+    "source": "3.0 伊甸新大陆版本任务 / 活动登场"
   },
   {
     "id": "sa_205",
@@ -14027,8 +14003,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 30,
       "wind": 70
     },
-    "obtainType": "野外捕捉",
-    "role": "均衡伙伴"
+    "role": "均衡伙伴",
+    "source": "亚伊欧城区 / 伊甸大陆东方（65~79 级捕捉），或5.0 伊甸大陆任务线获赠"
   },
   {
     "id": "sa_206",
@@ -14094,8 +14070,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
-    "role": "血防肉盾"
+    "role": "血防肉盾",
+    "source": "蒙达山（1 级捕捉）"
   },
   {
     "id": "sa_207",
@@ -14161,9 +14137,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
     "role": "血防肉盾",
-    "origin": "南岛山谷",
+    "source": "吉鲁岛（1 级捕捉）",
     "lore": "纯地属性的猩猩兄弟，出手干脆利落，拳拳到肉。"
   },
   {
@@ -14230,8 +14205,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
-    "role": "均衡伙伴"
+    "role": "均衡伙伴",
+    "source": "没落的矿坑（1 级捕捉），或萨伊那斯支线任务获赠"
   },
   {
     "id": "sa_209",
@@ -14297,8 +14272,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 70,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
-    "role": "均衡伙伴"
+    "role": "均衡伙伴",
+    "source": "吉鲁岛（1 级捕捉）"
   },
   {
     "id": "sa_210",
@@ -14364,9 +14339,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 90,
       "wind": 10
     },
-    "obtainType": "野外捕捉",
     "role": "均衡伙伴",
-    "origin": "深林地带",
+    "source": "没落的矿坑（1 级捕捉），或加鲁卡大陆支线任务获赠",
     "lore": "火风配比的草原战士，攻击与敏捷都十分亮眼。"
   },
   {
@@ -14433,8 +14407,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
-    "role": "血防肉盾"
+    "role": "血防肉盾",
+    "source": "蒙达山（1 级捕捉）"
   },
   {
     "id": "sa_212",
@@ -14500,8 +14474,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 20,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
-    "role": "高攻战宠"
+    "role": "高攻战宠",
+    "source": "没落的矿坑（1 级捕捉）"
   },
   {
     "id": "sa_213",
@@ -14567,8 +14541,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
-    "role": "血防肉盾"
+    "role": "血防肉盾",
+    "source": "伊甸大陆西方（90~95 级捕捉）"
   },
   {
     "id": "sa_214",
@@ -14634,8 +14608,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 20,
       "wind": 80
     },
-    "obtainType": "野外捕捉",
-    "role": "攻敏双修"
+    "role": "攻敏双修",
+    "source": "3.0 伊甸新大陆版本任务 / 活动登场"
   },
   {
     "id": "sa_215",
@@ -14701,8 +14675,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
-    "role": "均衡伙伴"
+    "role": "均衡伙伴",
+    "source": "加鲁卡（1 级捕捉）"
   },
   {
     "id": "sa_216",
@@ -14768,9 +14742,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 40,
       "wind": 60
     },
-    "obtainType": "野外捕捉",
     "role": "均衡伙伴",
-    "origin": "经典趣味宠",
+    "source": "加鲁卡（1 级捕捉）",
     "lore": "圆润俏皮的小家伙，充满早期石器时代的轻松幽默感。"
   },
   {
@@ -14837,8 +14810,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 80
     },
-    "obtainType": "野外捕捉",
-    "role": "均衡伙伴"
+    "role": "均衡伙伴",
+    "source": "森林洞窟（1 级捕捉）"
   },
   {
     "id": "sa_218",
@@ -14904,8 +14877,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 30
     },
-    "obtainType": "野外捕捉",
-    "role": "均衡伙伴"
+    "role": "均衡伙伴",
+    "source": "森林洞窟（1 级捕捉）"
   },
   {
     "id": "sa_219",
@@ -14971,8 +14944,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 60,
       "wind": 40
     },
-    "obtainType": "野外捕捉",
-    "role": "均衡伙伴"
+    "role": "均衡伙伴",
+    "source": "弗烈顿城区（1 级捕捉）"
   },
   {
     "id": "sa_220",
@@ -15038,8 +15011,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
-    "role": "均衡伙伴"
+    "role": "均衡伙伴",
+    "source": "伊甸大陆西方（1 级捕捉）"
   },
   {
     "id": "sa_221",
@@ -15105,8 +15078,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 100,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
-    "role": "均衡伙伴"
+    "role": "均衡伙伴",
+    "source": "弗烈顿城区（1 级捕捉）"
   },
   {
     "id": "sa_222",
@@ -15172,8 +15145,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
-    "role": "血防肉盾"
+    "role": "血防肉盾",
+    "source": "伊甸大陆西方（1 级捕捉）"
   },
   {
     "id": "sa_223",
@@ -15239,9 +15212,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
     "role": "均衡伙伴",
-    "origin": "北岛 / 萨姆吉尔",
+    "source": "加鲁卡大陆（1 级捕捉）",
     "lore": "人人必骑的经典国民坐骑，骑上绿虎跑图的速度至今难忘。"
   },
   {
@@ -15308,9 +15280,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 30,
       "wind": 70
     },
-    "obtainType": "野外捕捉",
     "role": "均衡伙伴",
-    "origin": "卡坦村外",
+    "source": "加鲁卡大陆 / 玄黄洞窟（1 级捕捉）",
     "lore": "疾风般的高敏剑齿虎，是弓手和敏攻人早期最信赖的搭档。"
   },
   {
@@ -15377,9 +15348,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 80,
       "wind": 20
     },
-    "obtainType": "野外捕捉",
     "role": "均衡伙伴",
-    "origin": "卡鲁它那 / 骑宠",
+    "source": "吉鲁岛 / 深红洞窟（1 级捕捉）",
     "lore": "火红烈焰般的凶猛战虎，颜值与爆发同样出众。"
   },
   {
@@ -15446,9 +15416,9 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 70
     },
-    "obtainType": "任务名宠",
     "role": "均衡伙伴",
-    "origin": "经典金虎任务",
+    "source": "波拉岛四圣石任务（玛丽娜丝线完成获赠金虎）",
+    "isHighlight": true,
     "lore": "高贵金色皮毛配上顶尖敏捷，曾是无数玩家梦寐以求的拉风坐骑。"
   },
   {
@@ -15515,9 +15485,9 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 0
     },
-    "obtainType": "任务名宠",
     "role": "攻敏双修",
-    "origin": "3.0 伊甸新大陆",
+    "source": "碧青洞窟 / 水苍洞窟（1 级捕捉）",
+    "isHighlight": true,
     "lore": "清冷优雅的冰蓝虎王，在伊甸版本里深受骑宠玩家喜爱。"
   },
   {
@@ -15584,8 +15554,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 50,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
-    "role": "高攻战宠"
+    "role": "高攻战宠",
+    "source": "3.0 伊甸大陆卡罗任务线获赠"
   },
   {
     "id": "sa_229",
@@ -15651,8 +15621,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 50,
       "wind": 50
     },
-    "obtainType": "野外捕捉",
-    "role": "高攻战宠"
+    "role": "高攻战宠",
+    "source": "凯菈村（1 级捕捉）"
   },
   {
     "id": "sa_230",
@@ -15718,9 +15688,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
     "role": "血防肉盾",
-    "origin": "长毛象快递",
+    "source": "吉鲁采石场（1 级捕捉）",
     "lore": "憨态可掬的长毛象，也是当年帮你运送道具的贴心快递员。"
   },
   {
@@ -15787,8 +15756,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 80,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
-    "role": "血防肉盾"
+    "role": "血防肉盾",
+    "source": "吉鲁采石场（1 级捕捉）"
   },
   {
     "id": "sa_232",
@@ -15854,9 +15823,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
     "role": "血防肉盾",
-    "origin": "南岛海岸",
+    "source": "吉鲁岛（1 级捕捉）",
     "lore": "皮厚血多的蓝色巨象，站在前排稳如泰山。"
   },
   {
@@ -15923,9 +15891,9 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 50,
       "wind": 0
     },
-    "obtainType": "任务名宠",
     "role": "血防肉盾",
-    "origin": "高阶练级区",
+    "source": "吉鲁岛（1 级捕捉）",
+    "isHighlight": true,
     "lore": "气势恢宏的红色长毛象，压迫感十足。"
   },
   {
@@ -15992,8 +15960,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 20
     },
-    "obtainType": "野外捕捉",
-    "role": "血防肉盾"
+    "role": "血防肉盾",
+    "source": "3.0 伊甸新大陆版本任务 / 活动登场"
   },
   {
     "id": "sa_235",
@@ -16059,8 +16027,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
-    "role": "血防肉盾"
+    "role": "血防肉盾",
+    "source": "3.0 伊甸新大陆版本任务 / 活动登场"
   },
   {
     "id": "sa_236",
@@ -16126,8 +16094,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
-    "role": "血防肉盾"
+    "role": "血防肉盾",
+    "source": "3.0 伊甸新大陆版本任务 / 活动登场"
   },
   {
     "id": "sa_237",
@@ -16193,8 +16161,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
-    "role": "血防肉盾"
+    "role": "血防肉盾",
+    "source": "3.0 伊甸新大陆版本任务 / 活动登场"
   },
   {
     "id": "sa_238",
@@ -16260,9 +16228,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 30,
       "wind": 70
     },
-    "obtainType": "野外捕捉",
     "role": "高敏先手",
-    "origin": "新手村外",
+    "source": "萨伊那斯（1 级捕捉）",
     "lore": "热闹喜庆的红色小鸡，是不少老玩家第一次战斗遇到的对手。"
   },
   {
@@ -16329,9 +16296,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 100
     },
-    "obtainType": "野外捕捉",
     "role": "高敏先手",
-    "origin": "北岛高地",
+    "source": "加鲁卡（1 级捕捉）",
     "lore": "纯风属性的高敏奇兵，当年凭出手速度让对手防不胜防。"
   },
   {
@@ -16398,8 +16364,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 70
     },
-    "obtainType": "野外捕捉",
-    "role": "高敏先手"
+    "role": "高敏先手",
+    "source": "加鲁卡（1 级捕捉）"
   },
   {
     "id": "sa_241",
@@ -16465,9 +16431,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 80,
       "wind": 20
     },
-    "obtainType": "野外捕捉",
     "role": "高敏先手",
-    "origin": "达那村附近",
+    "source": "萨伊那斯（1 级捕捉）",
     "lore": "以高敏捷闻名，火风配比灵动犀利，配合骑乘与战术常能打对手一个措手不及。"
   },
   {
@@ -16534,9 +16499,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 30
     },
-    "obtainType": "野外捕捉",
     "role": "高敏先手",
-    "origin": "3.0 伊甸新大陆",
+    "source": "伊甸大陆东方（1 级捕捉）",
     "lore": "冷静利落的高敏奇兵，深受战术型玩家青睐。"
   },
   {
@@ -16603,8 +16567,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
-    "role": "高敏先手"
+    "role": "高敏先手",
+    "source": "伊甸大陆东方（85~95 级捕捉），或5.0 伊甸大陆任务线获赠"
   },
   {
     "id": "sa_244",
@@ -16670,8 +16634,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 40
     },
-    "obtainType": "野外捕捉",
-    "role": "高敏先手"
+    "role": "高敏先手",
+    "source": "斯洛克洞窟（1 级捕捉）"
   },
   {
     "id": "sa_245",
@@ -16737,8 +16701,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 50,
       "wind": 50
     },
-    "obtainType": "野外捕捉",
-    "role": "高敏先手"
+    "role": "高敏先手",
+    "source": "伊甸园区（1 级捕捉）"
   },
   {
     "id": "sa_246",
@@ -16804,8 +16768,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
-    "role": "攻敏双修"
+    "role": "攻敏双修",
+    "source": "7.0 石头就业所版本活动 / 任务登场"
   },
   {
     "id": "sa_247",
@@ -16871,8 +16835,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 70,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
-    "role": "高攻战宠"
+    "role": "高攻战宠",
+    "source": "8.0 失落的世界（冰城瑞尔亚斯）版本登场"
   },
   {
     "id": "sa_248",
@@ -16938,8 +16902,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 30
     },
-    "obtainType": "野外捕捉",
-    "role": "高攻战宠"
+    "role": "高攻战宠",
+    "source": "8.0 失落的世界（冰城瑞尔亚斯）版本登场"
   },
   {
     "id": "sa_249",
@@ -17005,8 +16969,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 80
     },
-    "obtainType": "野外捕捉",
-    "role": "均衡伙伴"
+    "role": "均衡伙伴",
+    "source": "2.5 村外 / 活动交换（布伊德）"
   },
   {
     "id": "sa_250",
@@ -17072,8 +17036,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 100
     },
-    "obtainType": "野外捕捉",
-    "role": "均衡伙伴"
+    "role": "均衡伙伴",
+    "source": "精灵王传说任务线获赠（摩娜西普）"
   },
   {
     "id": "sa_251",
@@ -17139,8 +17103,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 80,
       "wind": 20
     },
-    "obtainType": "野外捕捉",
-    "role": "均衡伙伴"
+    "role": "均衡伙伴",
+    "source": "波拉山谷 / 龙穴门口（95~105 级捕捉）"
   },
   {
     "id": "sa_252",
@@ -17206,8 +17170,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
-    "role": "均衡伙伴"
+    "role": "均衡伙伴",
+    "source": "波拉山谷 / 龙穴门口（95~105 级捕捉）"
   },
   {
     "id": "sa_253",
@@ -17273,8 +17237,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 50,
       "wind": 50
     },
-    "obtainType": "野外捕捉",
-    "role": "均衡伙伴"
+    "role": "均衡伙伴",
+    "source": "精灵王传说任务线获赠（邦达霍恩）"
   },
   {
     "id": "sa_254",
@@ -17340,8 +17304,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
-    "role": "高敏先手"
+    "role": "高敏先手",
+    "source": "波拉岛（1 级捕捉）"
   },
   {
     "id": "sa_255",
@@ -17407,8 +17371,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 30,
       "wind": 70
     },
-    "obtainType": "野外捕捉",
-    "role": "高敏先手"
+    "role": "高敏先手",
+    "source": "凯菈村（106~110 级捕捉）"
   },
   {
     "id": "sa_256",
@@ -17474,8 +17438,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 30
     },
-    "obtainType": "野外捕捉",
-    "role": "血防肉盾"
+    "role": "血防肉盾",
+    "source": "波拉岛（1 级捕捉）"
   },
   {
     "id": "sa_257",
@@ -17541,9 +17505,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
     "role": "血防肉盾",
-    "origin": "经典穿山甲区",
+    "source": "东柯尔克的坑道（1 级捕捉）",
     "lore": "厚甲如盾的防御好手，早年对抗物理强攻非常管用。"
   },
   {
@@ -17610,8 +17573,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
-    "role": "血防肉盾"
+    "role": "血防肉盾",
+    "source": "东柯尔克的坑道（1 级捕捉）"
   },
   {
     "id": "sa_259",
@@ -17677,9 +17640,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 60,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
     "role": "血防肉盾",
-    "origin": "火山洞窟",
+    "source": "盗贼的洞窟（1 级捕捉）",
     "lore": "硬核甲壳配火系爆发，反击打起来相当过瘾。"
   },
   {
@@ -17746,8 +17708,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 20
     },
-    "obtainType": "野外捕捉",
-    "role": "血防肉盾"
+    "role": "血防肉盾",
+    "source": "琉璃的洞窟（1 级捕捉）"
   },
   {
     "id": "sa_261",
@@ -17813,8 +17775,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 50
     },
-    "obtainType": "野外捕捉",
-    "role": "血防肉盾"
+    "role": "血防肉盾",
+    "source": "天空之岛水之界（1 级捕捉）"
   },
   {
     "id": "sa_262",
@@ -17880,8 +17842,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
-    "role": "血防肉盾"
+    "role": "血防肉盾",
+    "source": "漆黑的洞窟（1 级捕捉）"
   },
   {
     "id": "sa_263",
@@ -17947,8 +17909,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 40,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
-    "role": "血防肉盾"
+    "role": "血防肉盾",
+    "source": "漆黑的洞窟（1 级捕捉）"
   },
   {
     "id": "sa_264",
@@ -18014,8 +17976,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 80
     },
-    "obtainType": "野外捕捉",
-    "role": "血防肉盾"
+    "role": "血防肉盾",
+    "source": "漆黑的洞窟（1 级捕捉）"
   },
   {
     "id": "sa_265",
@@ -18081,8 +18043,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 90,
       "wind": 10
     },
-    "obtainType": "野外捕捉",
-    "role": "高攻战宠"
+    "role": "高攻战宠",
+    "source": "8.0 失落的世界（冰城瑞尔亚斯）版本登场"
   },
   {
     "id": "sa_266",
@@ -18148,8 +18110,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 90
     },
-    "obtainType": "野外捕捉",
-    "role": "攻敏双修"
+    "role": "攻敏双修",
+    "source": "8.0 失落的世界（冰城瑞尔亚斯）版本登场"
   },
   {
     "id": "sa_267",
@@ -18215,8 +18177,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
-    "role": "高攻战宠"
+    "role": "高攻战宠",
+    "source": "8.0 失落的世界（冰城瑞尔亚斯）版本登场"
   },
   {
     "id": "sa_268",
@@ -18282,8 +18244,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 30,
       "wind": 0
     },
-    "obtainType": "野外捕捉",
-    "role": "高攻战宠"
+    "role": "高攻战宠",
+    "source": "8.0 失落的世界（冰城瑞尔亚斯）版本登场"
   },
   {
     "id": "sa_269",
@@ -18349,9 +18311,9 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 0
     },
-    "obtainType": "商业珍宠",
     "role": "高攻战宠",
-    "origin": "3.0 活动珍宠",
+    "source": "3.0 伊甸官方活动 / 来吉卡（白虎佩露夏）",
+    "isHighlight": true,
     "lore": "石器时代永远的颜值天花板，纯水高成长白虎至今仍是传奇符号。"
   },
   {
@@ -18418,9 +18380,9 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 20
     },
-    "obtainType": "商业珍宠",
     "role": "高攻战宠",
-    "origin": "4.0 春节四大年兽",
+    "source": "4.0 春节四大年兽活动（地年兽）",
+    "isHighlight": true,
     "lore": "稳重如山的大地年兽，地风配比扎实耐打，当年拥有一只就是全服焦点。"
   },
   {
@@ -18487,9 +18449,9 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 20,
       "wind": 0
     },
-    "obtainType": "商业珍宠",
     "role": "高攻战宠",
-    "origin": "4.0 春节四大年兽",
+    "source": "4.0 春节四大年兽活动（水年兽）",
+    "isHighlight": true,
     "lore": "冰蓝晶莹的水年兽，兼具极高观赏度与均衡实战能力。"
   },
   {
@@ -18556,9 +18518,9 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 80,
       "wind": 20
     },
-    "obtainType": "商业珍宠",
     "role": "高攻战宠",
-    "origin": "4.0 春节四大年兽",
+    "source": "4.0 春节四大年兽活动（火年兽）",
+    "isHighlight": true,
     "lore": "炽烈如焰的火年兽，高攻爆发配拉风外形，春节年宠里的狠角色。"
   },
   {
@@ -18625,9 +18587,9 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 20,
       "wind": 80
     },
-    "obtainType": "商业珍宠",
     "role": "攻敏双修",
-    "origin": "4.0 春节四大年兽",
+    "source": "4.0 春节四大年兽活动（风年兽）",
+    "isHighlight": true,
     "lore": "迅捷如风的风年兽，先手压制节奏一流，四大年兽齐聚可谓巅峰收藏。"
   },
   {
@@ -18694,9 +18656,9 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 80,
       "wind": 20
     },
-    "obtainType": "商业珍宠",
     "role": "血防肉盾",
-    "origin": "4.0 端午节活动宠",
+    "source": "4.0 端午节活动（火端午）",
+    "isHighlight": true,
     "lore": "端午限定登场的经典活动宠，火风配比活泼犀利，是老玩家的珍贵纪念。"
   },
   {
@@ -18763,9 +18725,9 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 80
     },
-    "obtainType": "商业珍宠",
     "role": "高敏先手",
-    "origin": "4.0 端午节活动宠",
+    "source": "4.0 端午节活动（风端午）",
+    "isHighlight": true,
     "lore": "端午限定风系活动宠，敏捷出众，造型辨识度极高。"
   },
   {
@@ -18832,9 +18794,9 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 100
     },
-    "obtainType": "商业珍宠",
     "role": "攻敏双修",
-    "origin": "4.0 四圣兽之一",
+    "source": "4.0 四圣兽活动 / 来吉卡（青龙凯恩）",
+    "isHighlight": true,
     "lore": "象征东方的纯风翡翠青龙，极高敏成长配腾云驾雾身姿，是四圣兽里最惊艳的存在。"
   },
   {
@@ -18901,8 +18863,9 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 0
     },
-    "obtainType": "商业珍宠",
-    "role": "血防肉盾"
+    "role": "血防肉盾",
+    "source": "4.0 新九大家族版本活动登场",
+    "isHighlight": true
   },
   {
     "id": "sa_278",
@@ -18968,8 +18931,9 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 30,
       "wind": 0
     },
-    "obtainType": "商业珍宠",
-    "role": "血防肉盾"
+    "role": "血防肉盾",
+    "source": "4.0 新九大家族版本活动登场",
+    "isHighlight": true
   },
   {
     "id": "sa_279",
@@ -19035,8 +18999,9 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 70,
       "wind": 30
     },
-    "obtainType": "商业珍宠",
-    "role": "高攻战宠"
+    "role": "高攻战宠",
+    "source": "4.0 新九大家族版本活动登场",
+    "isHighlight": true
   },
   {
     "id": "sa_280",
@@ -19102,8 +19067,9 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 70
     },
-    "obtainType": "商业珍宠",
-    "role": "均衡伙伴"
+    "role": "均衡伙伴",
+    "source": "4.0 新九大家族版本活动登场",
+    "isHighlight": true
   },
   {
     "id": "sa_281",
@@ -19169,13 +19135,13 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 30,
       "wind": 70
     },
-    "obtainType": "商业珍宠",
     "role": "均衡伙伴",
+    "source": "4.0 官方活动 / 来吉卡（猴子蒙奇）",
+    "isHighlight": true,
     "exclusiveSkill": {
       "name": "沉默",
       "desc": "令目标在回合内无法施放魔法与特殊技能，4.0 时代改写 PK 格局的招牌技。"
     },
-    "origin": "4.0 商业珍宠",
     "lore": "古灵精怪又强到离谱的齐天小猴，专属沉默技能一度改写 PK 格局。"
   },
   {
@@ -19242,13 +19208,13 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 0
     },
-    "obtainType": "商业珍宠",
     "role": "攻敏双修",
+    "source": "4.0 官方活动 / 来吉卡（暗月狼人）",
+    "isHighlight": true,
     "exclusiveSkill": {
       "name": "暗月变身",
       "desc": "战斗中变身为狼人形态，显著提升攻击与敏捷。"
     },
-    "origin": "4.0 商业变身珍宠",
     "lore": "自带酷炫暗月变身能力的狼人战士，是无数老玩家心底的白月光。"
   },
   {
@@ -19315,13 +19281,13 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 100,
       "wind": 0
     },
-    "obtainType": "商业珍宠",
     "role": "高攻战宠",
+    "source": "6.0 四魔兽活动 / 来吉卡（火魔兽）",
+    "isHighlight": true,
     "exclusiveSkill": {
       "name": "火属性魔法",
       "desc": "自带高阶火系魔法攻击，无视常规物理防御。"
     },
-    "origin": "6.0 四魔兽之一",
     "lore": "纯火属性魔法巨兽，自带高阶火系魔法，无视常规物理防御的暴力代表。"
   },
   {
@@ -19388,13 +19354,13 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 0
     },
-    "obtainType": "商业珍宠",
     "role": "高攻战宠",
+    "source": "6.0 四魔兽活动 / 来吉卡（地魔兽）",
+    "isHighlight": true,
     "exclusiveSkill": {
       "name": "地属性魔法",
       "desc": "自带高阶地系魔法攻击，输出沉稳扎实。"
     },
-    "origin": "6.0 四魔兽之一",
     "lore": "纯地属性魔法巨兽，自带地系魔法攻击，攻防厚重稳健。"
   },
   {
@@ -19461,8 +19427,9 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 0
     },
-    "obtainType": "商业珍宠",
-    "role": "高敏先手"
+    "role": "高敏先手",
+    "source": "6.0 海贼王遗迹版本活动 / 任务登场",
+    "isHighlight": true
   },
   {
     "id": "sa_286",
@@ -19528,8 +19495,9 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 80
     },
-    "obtainType": "商业珍宠",
-    "role": "高敏先手"
+    "role": "高敏先手",
+    "source": "6.0 海贼王遗迹版本活动 / 任务登场",
+    "isHighlight": true
   },
   {
     "id": "sa_287",
@@ -19595,8 +19563,9 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 80,
       "wind": 20
     },
-    "obtainType": "商业珍宠",
-    "role": "攻敏双修"
+    "role": "攻敏双修",
+    "source": "6.0 海贼王遗迹版本活动 / 任务登场",
+    "isHighlight": true
   },
   {
     "id": "sa_288",
@@ -19662,13 +19631,13 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 0
     },
-    "obtainType": "商业珍宠",
     "role": "高攻战宠",
+    "source": "6.0 四魔兽活动 / 来吉卡（水魔兽）",
+    "isHighlight": true,
     "exclusiveSkill": {
       "name": "滋润的精灵",
       "desc": "自带全队回血水系魔法，老石器挂机练级与持久战的核心奶宠技能。"
     },
-    "origin": "6.0 四魔兽之一",
     "lore": "纯水属性传奇魔兽，自带滋润的精灵全队回血，老玩家公认最实用的练级神宠。"
   },
   {
@@ -19735,13 +19704,13 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 100
     },
-    "obtainType": "商业珍宠",
     "role": "攻敏双修",
+    "source": "6.0 四魔兽活动 / 来吉卡（风魔兽）",
+    "isHighlight": true,
     "exclusiveSkill": {
       "name": "风属性魔法",
       "desc": "自带高阶风系魔法攻击，依靠高敏抢先压制。"
     },
-    "origin": "6.0 四魔兽之一",
     "lore": "纯风属性魔法巨兽，凭借高敏捷抢先施放风系魔法压制全场。"
   },
   {
@@ -19808,8 +19777,9 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 30
     },
-    "obtainType": "商业珍宠",
-    "role": "高攻战宠"
+    "role": "高攻战宠",
+    "source": "6.0 海贼王遗迹版本活动 / 任务登场",
+    "isHighlight": true
   },
   {
     "id": "sa_291",
@@ -19875,8 +19845,9 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 0
     },
-    "obtainType": "商业珍宠",
-    "role": "高攻战宠"
+    "role": "高攻战宠",
+    "source": "6.0 海贼王遗迹版本活动 / 任务登场",
+    "isHighlight": true
   },
   {
     "id": "sa_292",
@@ -19942,8 +19913,9 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 70,
       "wind": 0
     },
-    "obtainType": "商业珍宠",
-    "role": "攻敏双修"
+    "role": "攻敏双修",
+    "source": "6.0 海贼王遗迹版本活动 / 任务登场",
+    "isHighlight": true
   },
   {
     "id": "sa_293",
@@ -20009,8 +19981,9 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 30,
       "wind": 70
     },
-    "obtainType": "商业珍宠",
-    "role": "攻敏双修"
+    "role": "攻敏双修",
+    "source": "6.0 海贼王遗迹版本活动 / 任务登场",
+    "isHighlight": true
   },
   {
     "id": "sa_294",
@@ -20076,8 +20049,9 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 0
     },
-    "obtainType": "商业珍宠",
-    "role": "高攻战宠"
+    "role": "高攻战宠",
+    "source": "6.0 海贼王遗迹版本活动 / 任务登场",
+    "isHighlight": true
   },
   {
     "id": "sa_295",
@@ -20143,8 +20117,9 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 10,
       "wind": 0
     },
-    "obtainType": "商业珍宠",
-    "role": "高攻战宠"
+    "role": "高攻战宠",
+    "source": "6.0 海贼王遗迹版本活动 / 任务登场",
+    "isHighlight": true
   },
   {
     "id": "sa_296",
@@ -20210,8 +20185,9 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 90,
       "wind": 10
     },
-    "obtainType": "商业珍宠",
-    "role": "高攻战宠"
+    "role": "高攻战宠",
+    "source": "6.0 海贼王遗迹版本活动 / 任务登场",
+    "isHighlight": true
   },
   {
     "id": "sa_297",
@@ -20277,8 +20253,9 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 10,
       "wind": 90
     },
-    "obtainType": "商业珍宠",
-    "role": "攻敏双修"
+    "role": "攻敏双修",
+    "source": "6.0 海贼王遗迹版本活动 / 任务登场",
+    "isHighlight": true
   },
   {
     "id": "sa_298",
@@ -20344,8 +20321,9 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 20,
       "wind": 80
     },
-    "obtainType": "商业珍宠",
-    "role": "高敏先手"
+    "role": "高敏先手",
+    "source": "6.0 海贼王遗迹版本活动 / 任务登场",
+    "isHighlight": true
   },
   {
     "id": "sa_299",
@@ -20411,8 +20389,9 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 0
     },
-    "obtainType": "商业珍宠",
-    "role": "高攻战宠"
+    "role": "高攻战宠",
+    "source": "6.0 海贼王遗迹版本活动 / 任务登场",
+    "isHighlight": true
   },
   {
     "id": "sa_300",
@@ -20478,8 +20457,9 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 20,
       "wind": 0
     },
-    "obtainType": "商业珍宠",
-    "role": "高攻战宠"
+    "role": "高攻战宠",
+    "source": "6.0 海贼王遗迹版本活动 / 任务登场",
+    "isHighlight": true
   },
   {
     "id": "sa_301",
@@ -20545,8 +20525,9 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 80,
       "wind": 20
     },
-    "obtainType": "商业珍宠",
-    "role": "攻敏双修"
+    "role": "攻敏双修",
+    "source": "6.0 海贼王遗迹版本活动 / 任务登场",
+    "isHighlight": true
   },
   {
     "id": "sa_302",
@@ -20612,8 +20593,9 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 80
     },
-    "obtainType": "商业珍宠",
-    "role": "攻敏双修"
+    "role": "攻敏双修",
+    "source": "6.0 海贼王遗迹版本活动 / 任务登场",
+    "isHighlight": true
   },
   {
     "id": "sa_303",
@@ -20679,8 +20661,9 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 0
     },
-    "obtainType": "商业珍宠",
-    "role": "血防肉盾"
+    "role": "血防肉盾",
+    "source": "6.0 海贼王遗迹版本活动 / 任务登场",
+    "isHighlight": true
   },
   {
     "id": "sa_304",
@@ -20746,8 +20729,9 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 10,
       "wind": 0
     },
-    "obtainType": "商业珍宠",
-    "role": "高攻战宠"
+    "role": "高攻战宠",
+    "source": "6.0 海贼王遗迹版本活动 / 任务登场",
+    "isHighlight": true
   },
   {
     "id": "sa_305",
@@ -20813,8 +20797,9 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 90,
       "wind": 10
     },
-    "obtainType": "商业珍宠",
-    "role": "攻敏双修"
+    "role": "攻敏双修",
+    "source": "6.0 海贼王遗迹版本活动 / 任务登场",
+    "isHighlight": true
   },
   {
     "id": "sa_306",
@@ -20880,8 +20865,9 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 10,
       "wind": 90
     },
-    "obtainType": "商业珍宠",
-    "role": "高敏先手"
+    "role": "高敏先手",
+    "source": "6.0 海贼王遗迹版本活动 / 任务登场",
+    "isHighlight": true
   },
   {
     "id": "sa_307",
@@ -20947,9 +20933,9 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 100,
       "wind": 0
     },
-    "obtainType": "商业珍宠",
     "role": "攻敏双修",
-    "origin": "6.0 四圣兽之一",
+    "source": "6.0 四圣兽活动 / 来吉卡（朱雀菲奇亚）",
+    "isHighlight": true,
     "lore": "纯火属性四圣兽之一，赤焰双翼展翅如虹，兼具顶尖攻击与敏捷成长。"
   },
   {
@@ -21016,8 +21002,9 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 0
     },
-    "obtainType": "商业珍宠",
-    "role": "高攻战宠"
+    "role": "高攻战宠",
+    "source": "6.0 海贼王遗迹版本活动 / 任务登场",
+    "isHighlight": true
   },
   {
     "id": "sa_309",
@@ -21083,8 +21070,9 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 20,
       "wind": 80
     },
-    "obtainType": "商业珍宠",
-    "role": "攻敏双修"
+    "role": "攻敏双修",
+    "source": "6.0 海贼王遗迹版本活动 / 任务登场",
+    "isHighlight": true
   },
   {
     "id": "sa_310",
@@ -21150,8 +21138,9 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 50,
       "wind": 0
     },
-    "obtainType": "商业珍宠",
-    "role": "高攻战宠"
+    "role": "高攻战宠",
+    "source": "7.0 官方活动 / 来吉卡（熊猫库胖达）",
+    "isHighlight": true
   },
   {
     "id": "sa_311",
@@ -21217,8 +21206,9 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 50,
       "wind": 50
     },
-    "obtainType": "商业珍宠",
-    "role": "高攻战宠"
+    "role": "高攻战宠",
+    "source": "7.0 官方活动 / 来吉卡（熊猫欧胖达）",
+    "isHighlight": true
   },
   {
     "id": "sa_312",
@@ -21284,8 +21274,9 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 50,
       "wind": 50
     },
-    "obtainType": "商业珍宠",
-    "role": "攻敏双修"
+    "role": "攻敏双修",
+    "source": "7.0 官方活动 / 来吉卡（熊猫胖达利）",
+    "isHighlight": true
   },
   {
     "id": "sa_313",
@@ -21351,8 +21342,9 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 50,
       "wind": 0
     },
-    "obtainType": "商业珍宠",
-    "role": "高攻战宠"
+    "role": "高攻战宠",
+    "source": "7.0 官方活动 / 来吉卡（熊猫胖达多）",
+    "isHighlight": true
   },
   {
     "id": "sa_314",
@@ -21418,8 +21410,9 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 0
     },
-    "obtainType": "商业珍宠",
-    "role": "攻敏双修"
+    "role": "攻敏双修",
+    "source": "7.0 石头就业所版本活动 / 任务登场",
+    "isHighlight": true
   },
   {
     "id": "sa_315",
@@ -21485,8 +21478,9 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 20,
       "wind": 0
     },
-    "obtainType": "商业珍宠",
-    "role": "攻敏双修"
+    "role": "攻敏双修",
+    "source": "7.0 石头就业所版本活动 / 任务登场",
+    "isHighlight": true
   },
   {
     "id": "sa_316",
@@ -21552,8 +21546,9 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 80,
       "wind": 20
     },
-    "obtainType": "商业珍宠",
-    "role": "攻敏双修"
+    "role": "攻敏双修",
+    "source": "7.0 石头就业所版本活动 / 任务登场",
+    "isHighlight": true
   },
   {
     "id": "sa_317",
@@ -21619,8 +21614,9 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 80
     },
-    "obtainType": "商业珍宠",
-    "role": "攻敏双修"
+    "role": "攻敏双修",
+    "source": "7.0 石头就业所版本活动 / 任务登场",
+    "isHighlight": true
   },
   {
     "id": "sa_318",
@@ -21686,8 +21682,9 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 90,
       "wind": 10
     },
-    "obtainType": "商业珍宠",
-    "role": "攻敏双修"
+    "role": "攻敏双修",
+    "source": "梦幻的洞窟（1 级捕捉）",
+    "isHighlight": true
   },
   {
     "id": "sa_319",
@@ -21753,8 +21750,9 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 0
     },
-    "obtainType": "商业珍宠",
-    "role": "攻敏双修"
+    "role": "攻敏双修",
+    "source": "梦幻的洞窟（1 级捕捉）",
+    "isHighlight": true
   },
   {
     "id": "sa_320",
@@ -21820,8 +21818,9 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 0
     },
-    "obtainType": "商业珍宠",
-    "role": "攻敏双修"
+    "role": "攻敏双修",
+    "source": "7.0 石头就业所版本活动 / 任务登场",
+    "isHighlight": true
   },
   {
     "id": "sa_321",
@@ -21887,8 +21886,9 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 90,
       "wind": 10
     },
-    "obtainType": "商业珍宠",
-    "role": "攻敏双修"
+    "role": "攻敏双修",
+    "source": "7.0 石头就业所版本活动 / 任务登场",
+    "isHighlight": true
   },
   {
     "id": "sa_322",
@@ -21954,8 +21954,9 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 20,
       "wind": 80
     },
-    "obtainType": "商业珍宠",
-    "role": "高敏先手"
+    "role": "高敏先手",
+    "source": "7.0 石头就业所版本活动 / 任务登场",
+    "isHighlight": true
   },
   {
     "id": "sa_323",
@@ -22021,8 +22022,9 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 20,
       "wind": 80
     },
-    "obtainType": "商业珍宠",
-    "role": "高敏先手"
+    "role": "高敏先手",
+    "source": "7.0 石头就业所版本活动 / 任务登场",
+    "isHighlight": true
   },
   {
     "id": "sa_324",
@@ -22088,8 +22090,9 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 0
     },
-    "obtainType": "商业珍宠",
-    "role": "高攻战宠"
+    "role": "高攻战宠",
+    "source": "7.0 石头就业所版本活动 / 任务登场",
+    "isHighlight": true
   },
   {
     "id": "sa_325",
@@ -22155,8 +22158,9 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 20,
       "wind": 0
     },
-    "obtainType": "商业珍宠",
-    "role": "高攻战宠"
+    "role": "高攻战宠",
+    "source": "7.0 石头就业所版本活动 / 任务登场",
+    "isHighlight": true
   },
   {
     "id": "sa_326",
@@ -22222,8 +22226,9 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 80,
       "wind": 20
     },
-    "obtainType": "商业珍宠",
-    "role": "攻敏双修"
+    "role": "攻敏双修",
+    "source": "7.0 石头就业所版本活动 / 任务登场",
+    "isHighlight": true
   },
   {
     "id": "sa_327",
@@ -22289,8 +22294,9 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 80
     },
-    "obtainType": "商业珍宠",
-    "role": "攻敏双修"
+    "role": "攻敏双修",
+    "source": "7.0 石头就业所版本活动 / 任务登场",
+    "isHighlight": true
   },
   {
     "id": "sa_328",
@@ -22356,8 +22362,9 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 100
     },
-    "obtainType": "商业珍宠",
-    "role": "攻敏双修"
+    "role": "攻敏双修",
+    "source": "8.0 冰城瑞尔亚斯任务线获赠（哈利恩斯）",
+    "isHighlight": true
   },
   {
     "id": "sa_329",
@@ -22423,8 +22430,9 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 0
     },
-    "obtainType": "商业珍宠",
-    "role": "攻敏双修"
+    "role": "攻敏双修",
+    "source": "8.0 失落的世界（冰城瑞尔亚斯）版本登场",
+    "isHighlight": true
   },
   {
     "id": "sa_330",
@@ -22490,8 +22498,9 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 70,
       "wind": 30
     },
-    "obtainType": "商业珍宠",
-    "role": "攻敏双修"
+    "role": "攻敏双修",
+    "source": "8.0 失落的世界（冰城瑞尔亚斯）版本登场",
+    "isHighlight": true
   },
   {
     "id": "sa_331",
@@ -22557,8 +22566,9 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 0
     },
-    "obtainType": "商业珍宠",
-    "role": "高攻战宠"
+    "role": "高攻战宠",
+    "source": "8.0 失落的世界（冰城瑞尔亚斯）版本登场",
+    "isHighlight": true
   },
   {
     "id": "sa_332",
@@ -22624,8 +22634,9 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 30,
       "wind": 70
     },
-    "obtainType": "商业珍宠",
-    "role": "攻敏双修"
+    "role": "攻敏双修",
+    "source": "8.0 失落的世界（冰城瑞尔亚斯）版本登场",
+    "isHighlight": true
   },
   {
     "id": "sa_333",
@@ -22691,8 +22702,9 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 0
     },
-    "obtainType": "商业珍宠",
-    "role": "血防肉盾"
+    "role": "血防肉盾",
+    "source": "8.0 失落的世界（冰城瑞尔亚斯）版本登场",
+    "isHighlight": true
   },
   {
     "id": "sa_334",
@@ -22758,8 +22770,9 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 80,
       "wind": 20
     },
-    "obtainType": "商业珍宠",
-    "role": "攻敏双修"
+    "role": "攻敏双修",
+    "source": "8.0 失落的世界（冰城瑞尔亚斯）版本登场",
+    "isHighlight": true
   },
   {
     "id": "sa_335",
@@ -22825,8 +22838,9 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 0
     },
-    "obtainType": "商业珍宠",
-    "role": "攻敏双修"
+    "role": "攻敏双修",
+    "source": "8.0 失落的世界（冰城瑞尔亚斯）版本登场",
+    "isHighlight": true
   },
   {
     "id": "sa_336",
@@ -22892,8 +22906,9 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 10,
       "wind": 0
     },
-    "obtainType": "商业珍宠",
-    "role": "攻敏双修"
+    "role": "攻敏双修",
+    "source": "8.0 失落的世界（冰城瑞尔亚斯）版本登场",
+    "isHighlight": true
   },
   {
     "id": "sa_337",
@@ -22959,8 +22974,9 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 80,
       "wind": 20
     },
-    "obtainType": "商业珍宠",
-    "role": "高攻战宠"
+    "role": "高攻战宠",
+    "source": "8.0 失落的世界（冰城瑞尔亚斯）版本登场",
+    "isHighlight": true
   },
   {
     "id": "sa_338",
@@ -23026,8 +23042,9 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 0
     },
-    "obtainType": "商业珍宠",
-    "role": "高攻战宠"
+    "role": "高攻战宠",
+    "source": "8.0 失落的世界（冰城瑞尔亚斯）版本登场",
+    "isHighlight": true
   },
   {
     "id": "sa_339",
@@ -23093,8 +23110,9 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 60,
       "wind": 0
     },
-    "obtainType": "商业珍宠",
-    "role": "高攻战宠"
+    "role": "高攻战宠",
+    "source": "8.0 失落的世界（冰城瑞尔亚斯）版本登场",
+    "isHighlight": true
   },
   {
     "id": "sa_340",
@@ -23160,8 +23178,9 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 20
     },
-    "obtainType": "商业珍宠",
-    "role": "高攻战宠"
+    "role": "高攻战宠",
+    "source": "8.0 失落的世界（冰城瑞尔亚斯）版本登场",
+    "isHighlight": true
   },
   {
     "id": "sa_341",
@@ -23227,8 +23246,9 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 0
     },
-    "obtainType": "商业珍宠",
-    "role": "高攻战宠"
+    "role": "高攻战宠",
+    "source": "8.0 失落的世界（冰城瑞尔亚斯）版本登场",
+    "isHighlight": true
   },
   {
     "id": "sa_342",
@@ -23294,8 +23314,9 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 10,
       "wind": 0
     },
-    "obtainType": "商业珍宠",
-    "role": "攻敏双修"
+    "role": "攻敏双修",
+    "source": "8.0 失落的世界（冰城瑞尔亚斯）版本登场",
+    "isHighlight": true
   },
   {
     "id": "sa_343",
@@ -23361,8 +23382,9 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 80,
       "wind": 20
     },
-    "obtainType": "商业珍宠",
-    "role": "攻敏双修"
+    "role": "攻敏双修",
+    "source": "8.0 失落的世界（冰城瑞尔亚斯）版本登场",
+    "isHighlight": true
   },
   {
     "id": "sa_344",
@@ -23428,8 +23450,9 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 90
     },
-    "obtainType": "商业珍宠",
-    "role": "攻敏双修"
+    "role": "攻敏双修",
+    "source": "8.0 失落的世界（冰城瑞尔亚斯）版本登场",
+    "isHighlight": true
   },
   {
     "id": "sa_345",
@@ -23495,8 +23518,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 40
     },
-    "obtainType": "融合二代",
-    "role": "高攻战宠"
+    "role": "高攻战宠",
+    "source": "5.0 宠物融合系统合成（熊系二代宠）"
   },
   {
     "id": "sa_346",
@@ -23562,8 +23585,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 10,
       "wind": 0
     },
-    "obtainType": "融合二代",
-    "role": "血防肉盾"
+    "role": "血防肉盾",
+    "source": "5.0 宠物融合系统合成（熊系二代宠）"
   },
   {
     "id": "sa_347",
@@ -23629,8 +23652,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 50,
       "wind": 0
     },
-    "obtainType": "融合二代",
-    "role": "高攻战宠"
+    "role": "高攻战宠",
+    "source": "5.0 宠物融合系统合成（熊系二代宠）"
   },
   {
     "id": "sa_348",
@@ -23696,8 +23719,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 90
     },
-    "obtainType": "融合二代",
-    "role": "高攻战宠"
+    "role": "高攻战宠",
+    "source": "5.0 宠物融合系统合成（熊系二代宠）"
   },
   {
     "id": "sa_349",
@@ -23763,8 +23786,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 30
     },
-    "obtainType": "融合二代",
-    "role": "高攻战宠"
+    "role": "高攻战宠",
+    "source": "5.0 宠物融合系统合成（三头蛇二代宠）"
   },
   {
     "id": "sa_350",
@@ -23830,8 +23853,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 0
     },
-    "obtainType": "融合二代",
-    "role": "高攻战宠"
+    "role": "高攻战宠",
+    "source": "5.0 宠物融合系统合成（三头蛇二代宠）"
   },
   {
     "id": "sa_351",
@@ -23897,8 +23920,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 70,
       "wind": 0
     },
-    "obtainType": "融合二代",
-    "role": "高攻战宠"
+    "role": "高攻战宠",
+    "source": "5.0 宠物融合系统合成（三头蛇二代宠）"
   },
   {
     "id": "sa_352",
@@ -23964,8 +23987,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 30,
       "wind": 70
     },
-    "obtainType": "融合二代",
-    "role": "高攻战宠"
+    "role": "高攻战宠",
+    "source": "5.0 宠物融合系统合成（三头蛇二代宠）"
   },
   {
     "id": "sa_353",
@@ -24031,8 +24054,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 0
     },
-    "obtainType": "融合二代",
-    "role": "血防肉盾"
+    "role": "血防肉盾",
+    "source": "5.0 宠物融合系统合成（海龙系二代宠）"
   },
   {
     "id": "sa_354",
@@ -24098,8 +24121,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 20,
       "wind": 0
     },
-    "obtainType": "融合二代",
-    "role": "血防肉盾"
+    "role": "血防肉盾",
+    "source": "5.0 宠物融合系统合成（海龙系二代宠）"
   },
   {
     "id": "sa_355",
@@ -24165,8 +24188,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 80,
       "wind": 20
     },
-    "obtainType": "融合二代",
-    "role": "血防肉盾"
+    "role": "血防肉盾",
+    "source": "5.0 宠物融合系统合成（海龙系二代宠）"
   },
   {
     "id": "sa_356",
@@ -24232,8 +24255,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 0
     },
-    "obtainType": "融合二代",
-    "role": "血防肉盾"
+    "role": "血防肉盾",
+    "source": "5.0 宠物融合系统合成（海龙系二代宠）"
   },
   {
     "id": "sa_357",
@@ -24299,8 +24322,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 0
     },
-    "obtainType": "融合二代",
-    "role": "血防肉盾"
+    "role": "血防肉盾",
+    "source": "5.0 宠物融合系统合成（火山龟系二代宠）"
   },
   {
     "id": "sa_358",
@@ -24366,8 +24389,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 0
     },
-    "obtainType": "融合二代",
-    "role": "血防肉盾"
+    "role": "血防肉盾",
+    "source": "5.0 宠物融合系统合成（火山龟系二代宠）"
   },
   {
     "id": "sa_359",
@@ -24433,8 +24456,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 50,
       "wind": 50
     },
-    "obtainType": "融合二代",
-    "role": "血防肉盾"
+    "role": "血防肉盾",
+    "source": "5.0 宠物融合系统合成（火山龟系二代宠）"
   },
   {
     "id": "sa_360",
@@ -24500,8 +24523,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 30
     },
-    "obtainType": "融合二代",
-    "role": "血防肉盾"
+    "role": "血防肉盾",
+    "source": "5.0 宠物融合系统合成（火山龟系二代宠）"
   },
   {
     "id": "sa_361",
@@ -24567,8 +24590,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 0
     },
-    "obtainType": "融合二代",
-    "role": "血防肉盾"
+    "role": "血防肉盾",
+    "source": "5.0 宠物融合系统合成（小蜥蜴系二代宠）"
   },
   {
     "id": "sa_362",
@@ -24634,8 +24657,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 20,
       "wind": 0
     },
-    "obtainType": "融合二代",
-    "role": "血防肉盾"
+    "role": "血防肉盾",
+    "source": "5.0 宠物融合系统合成（小蜥蜴系二代宠）"
   },
   {
     "id": "sa_363",
@@ -24701,8 +24724,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 90,
       "wind": 10
     },
-    "obtainType": "融合二代",
-    "role": "血防肉盾"
+    "role": "血防肉盾",
+    "source": "5.0 宠物融合系统合成（小蜥蜴系二代宠）"
   },
   {
     "id": "sa_364",
@@ -24768,8 +24791,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 20,
       "wind": 80
     },
-    "obtainType": "融合二代",
-    "role": "均衡伙伴"
+    "role": "均衡伙伴",
+    "source": "5.0 宠物融合系统合成（小蜥蜴系二代宠）"
   },
   {
     "id": "sa_365",
@@ -24835,8 +24858,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 10
     },
-    "obtainType": "融合二代",
-    "role": "高攻战宠"
+    "role": "高攻战宠",
+    "source": "5.0 宠物融合系统合成（肥龙系二代宠）"
   },
   {
     "id": "sa_366",
@@ -24902,8 +24925,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 0
     },
-    "obtainType": "融合二代",
-    "role": "高攻战宠"
+    "role": "高攻战宠",
+    "source": "5.0 宠物融合系统合成（肥龙系二代宠）"
   },
   {
     "id": "sa_367",
@@ -24969,8 +24992,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 80,
       "wind": 20
     },
-    "obtainType": "融合二代",
-    "role": "高攻战宠"
+    "role": "高攻战宠",
+    "source": "5.0 宠物融合系统合成（肥龙系二代宠）"
   },
   {
     "id": "sa_368",
@@ -25036,8 +25059,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 40
     },
-    "obtainType": "融合二代",
-    "role": "高攻战宠"
+    "role": "高攻战宠",
+    "source": "5.0 宠物融合系统合成（肥龙系二代宠）"
   },
   {
     "id": "sa_369",
@@ -25103,8 +25126,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 0
     },
-    "obtainType": "融合二代",
-    "role": "血防肉盾"
+    "role": "血防肉盾",
+    "source": "5.0 宠物融合系统合成（青蛙系二代宠）"
   },
   {
     "id": "sa_370",
@@ -25170,8 +25193,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 0
     },
-    "obtainType": "融合二代",
-    "role": "血防肉盾"
+    "role": "血防肉盾",
+    "source": "5.0 宠物融合系统合成（青蛙系二代宠）"
   },
   {
     "id": "sa_371",
@@ -25237,8 +25260,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 80,
       "wind": 0
     },
-    "obtainType": "融合二代",
-    "role": "血防肉盾"
+    "role": "血防肉盾",
+    "source": "5.0 宠物融合系统合成（青蛙系二代宠）"
   },
   {
     "id": "sa_372",
@@ -25304,8 +25327,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 10
     },
-    "obtainType": "融合二代",
-    "role": "血防肉盾"
+    "role": "血防肉盾",
+    "source": "5.0 宠物融合系统合成（青蛙系二代宠）"
   },
   {
     "id": "sa_373",
@@ -25371,8 +25394,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 40
     },
-    "obtainType": "融合二代",
-    "role": "血防肉盾"
+    "role": "血防肉盾",
+    "source": "5.0 宠物融合系统合成（飞机头系二代宠）"
   },
   {
     "id": "sa_374",
@@ -25438,8 +25461,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 0
     },
-    "obtainType": "融合二代",
-    "role": "血防肉盾"
+    "role": "血防肉盾",
+    "source": "5.0 宠物融合系统合成（飞机头系二代宠）"
   },
   {
     "id": "sa_375",
@@ -25505,8 +25528,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 60,
       "wind": 0
     },
-    "obtainType": "融合二代",
-    "role": "血防肉盾"
+    "role": "血防肉盾",
+    "source": "5.0 宠物融合系统合成（飞机头系二代宠）"
   },
   {
     "id": "sa_376",
@@ -25572,8 +25595,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 40,
       "wind": 60
     },
-    "obtainType": "融合二代",
-    "role": "血防肉盾"
+    "role": "血防肉盾",
+    "source": "5.0 宠物融合系统合成（飞机头系二代宠）"
   },
   {
     "id": "sa_377",
@@ -25639,8 +25662,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 30
     },
-    "obtainType": "融合二代",
-    "role": "高敏先手"
+    "role": "高敏先手",
+    "source": "5.0 宠物融合系统合成（飞马系二代宠）"
   },
   {
     "id": "sa_378",
@@ -25706,8 +25729,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 0
     },
-    "obtainType": "融合二代",
-    "role": "高敏先手"
+    "role": "高敏先手",
+    "source": "5.0 宠物融合系统合成（飞马系二代宠）"
   },
   {
     "id": "sa_379",
@@ -25773,8 +25796,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 60,
       "wind": 40
     },
-    "obtainType": "融合二代",
-    "role": "高敏先手"
+    "role": "高敏先手",
+    "source": "5.0 宠物融合系统合成（飞马系二代宠）"
   },
   {
     "id": "sa_380",
@@ -25840,8 +25863,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 100
     },
-    "obtainType": "融合二代",
-    "role": "高敏先手"
+    "role": "高敏先手",
+    "source": "5.0 宠物融合系统合成（飞马系二代宠）"
   },
   {
     "id": "sa_381",
@@ -25907,8 +25930,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 0
     },
-    "obtainType": "融合二代",
-    "role": "高敏先手"
+    "role": "高敏先手",
+    "source": "5.0 宠物融合系统合成（飞马系二代宠）"
   },
   {
     "id": "sa_382",
@@ -25974,8 +25997,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 0
     },
-    "obtainType": "融合二代",
-    "role": "血防肉盾"
+    "role": "血防肉盾",
+    "source": "5.0 宠物融合系统合成（刺球系二代宠）"
   },
   {
     "id": "sa_383",
@@ -26041,8 +26064,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 0
     },
-    "obtainType": "融合二代",
-    "role": "血防肉盾"
+    "role": "血防肉盾",
+    "source": "5.0 宠物融合系统合成（刺球系二代宠）"
   },
   {
     "id": "sa_384",
@@ -26108,8 +26131,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 80,
       "wind": 0
     },
-    "obtainType": "融合二代",
-    "role": "高攻战宠"
+    "role": "高攻战宠",
+    "source": "5.0 宠物融合系统合成（刺球系二代宠）"
   },
   {
     "id": "sa_385",
@@ -26175,8 +26198,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 20,
       "wind": 80
     },
-    "obtainType": "融合二代",
-    "role": "血防肉盾"
+    "role": "血防肉盾",
+    "source": "5.0 宠物融合系统合成（刺球系二代宠）"
   },
   {
     "id": "sa_386",
@@ -26242,8 +26265,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 0,
       "wind": 30
     },
-    "obtainType": "融合二代",
-    "role": "血防肉盾"
+    "role": "血防肉盾",
+    "source": "5.0 宠物融合系统合成（剑龙系二代宠）"
   },
   {
     "id": "sa_387",
@@ -26309,8 +26332,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 30,
       "wind": 0
     },
-    "obtainType": "融合二代",
-    "role": "血防肉盾"
+    "role": "血防肉盾",
+    "source": "5.0 宠物融合系统合成（剑龙系二代宠）"
   },
   {
     "id": "sa_388",
@@ -26376,8 +26399,8 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 80,
       "wind": 20
     },
-    "obtainType": "融合二代",
-    "role": "高攻战宠"
+    "role": "高攻战宠",
+    "source": "5.0 宠物融合系统合成（剑龙系二代宠）"
   },
   {
     "id": "sa_389",
@@ -26443,7 +26466,7 @@ window.UNICORN_DATA.stoneAgePets = [
       "fire": 50,
       "wind": 50
     },
-    "obtainType": "融合二代",
-    "role": "高攻战宠"
+    "role": "高攻战宠",
+    "source": "5.0 宠物融合系统合成（剑龙系二代宠）"
   }
 ];

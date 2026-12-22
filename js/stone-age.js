@@ -306,10 +306,10 @@ export function getNextStoneAgeOffer(progress, pets, versions, todayStr = null, 
   const chosen = [];
   const usedRaces = new Set();
 
-  // 每第 10 只保底纳入 1 只商业珍宠或任务名宠
+  // 每第 10 只静默保底纳入 1 只核心经典/珍稀宠（前端不展示抽卡品级标签）
   const isMilestoneSlot = (unlockedSet.size + 1) % 10 === 0;
   if (isMilestoneSlot) {
-    const highTier = shuffled.find(p => p.obtainType === "商业珍宠") || shuffled.find(p => p.obtainType === "任务名宠");
+    const highTier = shuffled.find(p => Boolean(p.isHighlight));
     if (highTier) {
       chosen.push(highTier);
       usedRaces.add(highTier.raceId);
