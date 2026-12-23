@@ -4,7 +4,7 @@
  */
 import { getTodayLocalDate, escapeHtml } from "./utils.js";
 import { createPortraitStore, PORTRAITS_DIR } from "./portraits.js";
-import { K_RECORD_ITEMS, isKEngDone, isKWritingAllDone, isKimiAllDone, isLSportDone, isLWritingAllDone, isDadAllDone } from "./schema.js";
+import { K_RECORD_ITEMS, getKWritingProgress, isKEngDone, isKWritingAllDone, isKimiAllDone, isLSportDone, isLWritingAllDone, isDadAllDone } from "./schema.js";
 import {
   STONE_AGE_PORTRAITS_DIR,
   createEmptyStoneAgeProgress,
@@ -928,7 +928,7 @@ export function createStudyController(hooks) {
     if (progressEl) {
       progressEl.textContent = activeAtlasTab === "stoneage"
         ? `爸爸运动、英语、写日记、公众号研学全齐解锁 1 只（每天上限 1 只）· 已收集 ${saCount} / ${saTotal} 只`
-        : `Kimi 英语、数学、独角兽写作 3 项全齐解锁 1 位（每天上限 1 位）· 已收集 ${sgsCount} / ${sgsTotal} 位`;
+        : `Kimi 英语、数学、独角兽写作（写日记 + 3 选 2）全齐解锁 1 位（每天上限 1 位）· 已收集 ${sgsCount} / ${sgsTotal} 位`;
     }
   }
 
@@ -1062,9 +1062,8 @@ export function createStudyController(hooks) {
     const rec = hooks.getTodayRecord() || {};
     const engDone = isKEngDone(rec);
     const mathDone = Boolean(rec.k_math);
-    const writingSet = getTodayWritingSet();
-    const writingDoneCount = K_RECORD_ITEMS.filter(it => writingSet.has(it)).length;
-    const writingAllDone = isKWritingAllDone(rec);
+    const wp = getKWritingProgress(rec);
+    const writingAllDone = wp.isDone;
     const allThreeSubjectsDone = isKimiAllDone(rec);
 
     const today = getTodayLocalDate();
@@ -1111,6 +1110,11 @@ export function createStudyController(hooks) {
       const actionBtn = contextName === "checkin"
         ? `<button type="button" class="sgs-link-btn" data-sgs-go-study="1">去独角兽书房 ${ICON_CHEVRON_RIGHT}</button>`
         : `<button type="button" class="sgs-link-btn" data-sgs-go-checkin="1">去今日打卡 ${ICON_CHEVRON_RIGHT}</button>`;
+      const writingLabel = writingAllDone
+        ? "独角兽写作"
+        : (wp.hasDiary
+          ? `写作 进阶${wp.electiveCount}/${wp.electiveRequired}`
+          : (wp.electiveCount >= wp.electiveRequired ? "写作 差日记" : `写作 日记+进阶${wp.electiveCount}/${wp.electiveRequired}`));
       return `
         <div class="sgs-reward-head">
           <div class="sgs-reward-kicker-row">
@@ -1122,9 +1126,9 @@ export function createStudyController(hooks) {
         <div class="sgs-subj-row">
           ${pill(engDone, "每日英语")}
           ${pill(mathDone, "每日数学")}
-          ${pill(writingAllDone, `独角兽写作 ${writingDoneCount}/3`)}
+          ${pill(writingAllDone, writingLabel)}
         </div>
-        <div class="sgs-reward-desc">完成英语、数学及独角兽写作 3 项（看公众号、看心法、抄金句）后，这里会立刻展开今晚盲盒签。</div>`;
+        <div class="sgs-reward-desc">完成英语、数学及独角兽写作（写日记 + 看公众号 / 看方法 / 写金句 3 选 2）后，这里会立刻展开今晚盲盒签。</div>`;
     }
 
     const offerRes = getNextSgsOffer(appState, sgsGenerals, today);
@@ -1867,7 +1871,7 @@ export function createStudyController(hooks) {
       grid.innerHTML = `
         <div class="study-empty-box">
           <div class="study-empty-title">还没有解锁这里的武将</div>
-          <div class="study-empty-sub">每天完成英语、数学、独角兽写作 3 项，就能翻牌解锁 1 位三国名将。</div>
+          <div class="study-empty-sub">每天完成英语、数学、独角兽写作（写日记 + 3 选 2），就能翻牌解锁 1 位三国名将。</div>
         </div>`;
       return;
     }
@@ -1907,7 +1911,7 @@ export function createStudyController(hooks) {
       card.addEventListener("click", () => {
         const id = card.getAttribute("data-general-id");
         if (!unlockedSet.has(id)) {
-          hooks.showToast("完成英语、数学、独角兽写作 3 项即可翻牌解锁", "default", 2200);
+          hooks.showToast("完成英语、数学、独角兽写作（写日记 + 3 选 2）即可翻牌解锁", "default", 2200);
           return;
         }
         activeGeneralDetailId = id;
@@ -1921,11 +1925,18 @@ export function createStudyController(hooks) {
     ensureTodayPlan();
     const ds = appState.dailyStudy;
     const writingSet = getTodayWritingSet();
-    const methodDone = writingSet.has("看心法");
-    const sentencesDone = writingSet.has("抄金句");
+    const diaryDone = writingSet.has("写日记");
+    const methodDone = writingSet.has("看方法");
+    const sentencesDone = writingSet.has("写金句");
     const wechatDone = writingSet.has("看独角兽公众号");
 
-    // 步骤 1：看心法
+    const diaryBtn = document.getElementById("btnStudyDiaryDone");
+    if (diaryBtn) {
+      diaryBtn.classList.toggle("checked", diaryDone);
+      diaryBtn.innerHTML = diaryDone ? `${CHECK_SVG}<span>已写日记</span>` : "<span>标记已写日记</span>";
+    }
+
+    // 步骤 1：看方法
     const method = methods.find(m => m.id === ds.methodId) || methods[0];
     const mTitle = document.getElementById("studyTodayMethodTitle");
     const mMnem = document.getElementById("studyTodayMethodMnem");
@@ -1934,9 +1945,9 @@ export function createStudyController(hooks) {
     const mDoneBtn = document.getElementById("btnStudyMethodDone");
 
     if (method) {
-      if (mTitle) mTitle.textContent = method.name || "核心心法";
+      if (mTitle) mTitle.textContent = method.name || "核心方法";
       if (mMnem) mMnem.textContent = method.mnemonic || "";
-      if (mCat) mCat.textContent = method.category || "写作心法";
+      if (mCat) mCat.textContent = method.category || "写作方法";
       if (mBody) {
         const detailsHtml = (Array.isArray(method.details) ? method.details : []).map(d =>
           `<div><strong>${escapeHtml(d.term)}：</strong>${escapeHtml(d.text)}</div>`
@@ -1950,10 +1961,10 @@ export function createStudyController(hooks) {
     }
     if (mDoneBtn) {
       mDoneBtn.classList.toggle("checked", methodDone);
-      mDoneBtn.innerHTML = methodDone ? `${CHECK_SVG}<span>已看心法</span>` : "<span>标记已看心法</span>";
+      mDoneBtn.innerHTML = methodDone ? `${CHECK_SVG}<span>已看方法</span>` : "<span>标记已看方法</span>";
     }
 
-    // 步骤 2：抄金句（2 句）
+    // 步骤 2：写金句（2 句）
     const sentContainer = document.getElementById("studyTodaySentences");
     const sentDoneBtn = document.getElementById("btnStudyCopyDone");
     const sentIds = (ds.sentenceIds || []).slice(0, 2);
@@ -2016,11 +2027,11 @@ export function createStudyController(hooks) {
           appState.dailyStudy.sentenceDoneIds = Array.from(doneSet);
           saveLocalState();
           const allDoneNow = (appState.dailyStudy.sentenceIds || []).slice(0, 2).every(id => doneSet.has(id));
-          if (allDoneNow && !getTodayWritingSet().has("抄金句")) {
-            await hooks.setTodayWritingItem("抄金句", true);
-            hooks.showToast("2 句好句完成，已自动同步勾选「抄金句」", "success", 2400);
-          } else if (!allDoneNow && getTodayWritingSet().has("抄金句") && !willDone) {
-            await hooks.setTodayWritingItem("抄金句", false);
+          if (allDoneNow && !getTodayWritingSet().has("写金句")) {
+            await hooks.setTodayWritingItem("写金句", true);
+            hooks.showToast("2 句好句完成，已自动同步勾选「写金句」", "success", 2400);
+          } else if (!allDoneNow && getTodayWritingSet().has("写金句") && !willDone) {
+            await hooks.setTodayWritingItem("写金句", false);
           }
           renderStudyTodayView();
           renderSentencePocket();
@@ -2030,7 +2041,7 @@ export function createStudyController(hooks) {
 
     if (sentDoneBtn) {
       sentDoneBtn.classList.toggle("checked", sentencesDone);
-      sentDoneBtn.innerHTML = sentencesDone ? `${CHECK_SVG}<span>已抄金句</span>` : "<span>直接勾选抄金句</span>";
+      sentDoneBtn.innerHTML = sentencesDone ? `${CHECK_SVG}<span>已写金句</span>` : "<span>直接勾选写金句</span>";
     }
 
     // 步骤 3：看独角兽公众号 + 观察灵感
@@ -2043,11 +2054,17 @@ export function createStudyController(hooks) {
     }
 
     // 同步胶囊
-    const doneCount = [wechatDone, methodDone, sentencesDone].filter(Boolean).length;
+    const wp = getKWritingProgress(hooks.getTodayRecord() || {});
     const progressEl = document.getElementById("studyTodayProgressPill");
     if (progressEl) {
-      progressEl.textContent = `写作进度 ${doneCount} / 3 项`;
-      progressEl.classList.toggle("all-done", doneCount === 3);
+      progressEl.textContent = wp.isDone
+        ? `写作已达标（${wp.totalDone}/4）`
+        : (wp.hasDiary
+          ? `日记已写 · 进阶 ${wp.electiveCount}/${wp.electiveRequired}`
+          : (wp.electiveCount >= wp.electiveRequired
+            ? "差写日记"
+            : `差日记 · 进阶 ${wp.electiveCount}/${wp.electiveRequired}`));
+      progressEl.classList.toggle("all-done", wp.isDone);
     }
 
     renderSanguoshaSlots();
@@ -2100,9 +2117,9 @@ export function createStudyController(hooks) {
           appState.dailyStudy.reviewedMethodIds = Array.from(set);
           appState.dailyStudy.methodDone = true;
           saveLocalState();
-          await hooks.setTodayWritingItem("看心法", true);
+          await hooks.setTodayWritingItem("看方法", true);
           playGentleChime();
-          hooks.showToast("已记入温习并同步勾选「看心法」", "success", 2200);
+          hooks.showToast("已记入温习并同步勾选「看方法」", "success", 2200);
           renderMethodsList();
           renderStudyTodayView();
         });
@@ -2651,8 +2668,15 @@ export function createStudyController(hooks) {
       renderStudyTodayView();
     });
 
+    document.getElementById("btnStudyDiaryDone")?.addEventListener("click", async () => {
+      const nextVal = !getTodayWritingSet().has("写日记");
+      if (nextVal) playGentleChime();
+      await hooks.setTodayWritingItem("写日记", nextVal);
+      renderStudyTodayView();
+    });
+
     document.getElementById("btnStudyMethodDone")?.addEventListener("click", async () => {
-      const nextVal = !getTodayWritingSet().has("看心法");
+      const nextVal = !getTodayWritingSet().has("看方法");
       if (nextVal && appState.dailyStudy.methodId) {
         const set = new Set(appState.dailyStudy.reviewedMethodIds || []);
         set.add(appState.dailyStudy.methodId);
@@ -2661,7 +2685,7 @@ export function createStudyController(hooks) {
       }
       appState.dailyStudy.methodDone = nextVal;
       saveLocalState();
-      await hooks.setTodayWritingItem("看心法", nextVal);
+      await hooks.setTodayWritingItem("看方法", nextVal);
       renderStudyTodayView();
       renderMethodsList();
     });
@@ -2674,9 +2698,9 @@ export function createStudyController(hooks) {
     });
 
     document.getElementById("btnStudyCopyDone")?.addEventListener("click", async () => {
-      const nextVal = !getTodayWritingSet().has("抄金句");
+      const nextVal = !getTodayWritingSet().has("写金句");
       if (nextVal) playGentleChime();
-      await hooks.setTodayWritingItem("抄金句", nextVal);
+      await hooks.setTodayWritingItem("写金句", nextVal);
       renderStudyTodayView();
     });
 

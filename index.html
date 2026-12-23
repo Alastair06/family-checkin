@@ -302,7 +302,7 @@
               <div class="habit-head">
                 <div class="habit-title">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-                  <span>独角兽写作（3 项）</span>
+                  <span>独角兽写作（写日记 + 3 选 2）</span>
                 </div>
                 <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
                   <button type="button" class="sgs-link-btn" id="btnGoStudyFromCheckin">去书房练习</button>
@@ -310,10 +310,11 @@
                 </div>
               </div>
 
-              <div class="study-writing-flex" id="kRecordGrid">
+              <div class="exercise-grid" id="kRecordGrid">
+                <button type="button" class="exercise-btn" data-k-record="写日记">写日记</button>
                 <button type="button" class="exercise-btn" data-k-record="看独角兽公众号">看独角兽公众号</button>
-                <button type="button" class="exercise-btn" data-k-record="看心法">看心法</button>
-                <button type="button" class="exercise-btn" data-k-record="抄金句">抄金句</button>
+                <button type="button" class="exercise-btn" data-k-record="看方法">看方法</button>
+                <button type="button" class="exercise-btn" data-k-record="写金句">写金句</button>
               </div>
             </div>
 
@@ -344,7 +345,7 @@
       <div class="page-header study-page-header">
         <div class="page-title-group">
           <h1>独角兽书房</h1>
-          <p class="page-subtitle">与「今日打卡」双向同步：看心法、抄金句、看公众号；日记成长台随时留档点评</p>
+          <p class="page-subtitle">与「今日打卡」双向同步：写日记 + 看方法 / 写金句 / 看公众号（3 选 2 达标）</p>
         </div>
         <div class="study-toolbar">
           <button type="button" class="btn-secondary study-tool-btn" id="btnOpenWordQuiz">
@@ -375,28 +376,31 @@
         <div class="sgs-reward-slot sgs-slot-study" id="studySgsSlot"></div>
 
         <div class="study-today-status-bar">
-          <span class="progress-pill" id="studyTodayProgressPill">写作进度 0 / 3 项</span>
-          <span class="study-muted-note">勾选后自动同步到「今日打卡」的独角兽写作区块</span>
+          <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+            <span class="progress-pill" id="studyTodayProgressPill">差日记 · 进阶 0/2</span>
+            <span class="study-muted-note">勾选后自动同步到「今日打卡」的独角兽写作区块</span>
+          </div>
+          <button type="button" class="toggle-btn study-sync-toggle" id="btnStudyDiaryDone"><span>标记已写日记</span></button>
         </div>
 
         <div class="study-today-grid">
-          <!-- 步骤 1：看心法 -->
+          <!-- 步骤 1：看方法 -->
           <article class="card study-step-card">
             <div class="study-step-head">
               <div class="study-tag-row">
                 <span class="sgs-chip-meta sgs-chip-blue">第 1 步</span>
-                <span class="sgs-chip-meta" id="studyTodayMethodCat">写作心法</span>
+                <span class="sgs-chip-meta" id="studyTodayMethodCat">写作方法</span>
               </div>
               <button type="button" class="study-text-btn" id="btnStudySwapMethod">换一招</button>
             </div>
-            <h2 class="study-card-title" id="studyTodayMethodTitle">核心心法</h2>
+            <h2 class="study-card-title" id="studyTodayMethodTitle">核心方法</h2>
             <div class="study-mnemonic-box" id="studyTodayMethodMnem"></div>
             <details class="study-details-box">
               <summary>展开详细步骤及课堂范例</summary>
               <div class="study-method-body" id="studyTodayMethodBody"></div>
             </details>
             <div class="study-action-row">
-              <button type="button" class="toggle-btn study-sync-toggle" id="btnStudyMethodDone"><span>标记已看心法</span></button>
+              <button type="button" class="toggle-btn study-sync-toggle" id="btnStudyMethodDone"><span>标记已看方法</span></button>
             </div>
           </article>
 
@@ -419,16 +423,16 @@
           </article>
         </div>
 
-        <!-- 步骤 2：抄金句（2 句） -->
+        <!-- 步骤 2：写金句（2 句） -->
         <article class="card study-step-card" style="margin-top: 20px;">
           <div class="study-step-head">
             <div class="study-tag-row">
               <span class="sgs-chip-meta sgs-chip-blue">第 2 步</span>
-              <h2 class="study-card-title" style="font-size:18px; margin:0;">抄背 2 句好句</h2>
+              <h2 class="study-card-title" style="font-size:18px; margin:0;">写背 2 句好句</h2>
             </div>
             <div class="study-tag-row">
               <button type="button" class="filter-chip" id="btnStudyToggleMask">挖空背诵</button>
-              <button type="button" class="toggle-btn study-sync-toggle" id="btnStudyCopyDone"><span>直接勾选抄金句</span></button>
+              <button type="button" class="toggle-btn study-sync-toggle" id="btnStudyCopyDone"><span>直接勾选写金句</span></button>
             </div>
           </div>
           <div class="study-sentences-duo" id="studyTodaySentences"></div>
@@ -786,7 +790,7 @@
       <div class="modal-head">
         <div>
           <h2 id="generalsModalTitle" class="modal-title">家庭收藏图册</h2>
-          <p class="modal-subtitle" id="generalsProgressText">Kimi 英语、数学、独角兽写作 3 项全齐解锁 1 位（每天上限 1 位）</p>
+          <p class="modal-subtitle" id="generalsProgressText">Kimi 英语、数学、独角兽写作（写日记 + 3 选 2）全齐解锁 1 位（每天上限 1 位）</p>
         </div>
         <button type="button" class="btn-icon" id="btnCloseGenerals" aria-label="关闭图册">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>

@@ -18,7 +18,31 @@ export const L_EXERCISES = [
 
 export const K_SPORTS = ["打羽毛球", "打篮球", "跑步", "骑车", "仰卧触肘"];
 export const K_ENG_ITEMS = ["背单词", "做练习", "背课文"];
-export const K_RECORD_ITEMS = ["看独角兽公众号", "看心法", "抄金句"];
+export const K_WRITING_REQUIRED = "写日记";
+export const K_WRITING_ELECTIVES = ["看独角兽公众号", "看方法", "写金句"];
+export const K_WRITING_ELECTIVE_MIN = 2;
+export const K_RECORD_ITEMS = [K_WRITING_REQUIRED, ...K_WRITING_ELECTIVES];
+
+const LEGACY_K_RECORD_MAP = {
+  "看独角兽日记": "看独角兽公众号",
+  "抄写金句2个": "写金句",
+  "看心法": "看方法",
+  "抄金句": "写金句"
+};
+
+/**
+ * 归一化 Kimi 写作记录项（兼容旧命名并去重排序）。
+ * @param {unknown} rawItems
+ * @returns {string[]}
+ */
+export function normalizeKRecordItems(rawItems) {
+  const arr = Array.isArray(rawItems) ? rawItems : [];
+  const mapped = arr
+    .map(item => LEGACY_K_RECORD_MAP[item] || item)
+    .filter(item => K_RECORD_ITEMS.includes(item));
+  const set = new Set(mapped);
+  return K_RECORD_ITEMS.filter(item => set.has(item));
+}
 export const DEFAULT_ROPE_RATE = 150;
 export const DEFAULT_L_SITUP_COUNT = 46;
 export const DEFAULT_K_SITUP_COUNT = 50;
@@ -105,14 +129,7 @@ export function normalizeRecord(raw, dateStr) {
     kEngItems = matched.length > 0 ? matched : ["背单词"];
   }
 
-  const validRecordItems = new Set(K_RECORD_ITEMS);
-  const legacyRecordMap = { "看独角兽日记": "看独角兽公众号", "抄写金句2个": "抄金句" };
-  const rawRecordItems = Array.isArray(src.k_record_items) ? src.k_record_items : [];
-  const kRecordItems = Array.from(new Set(
-    rawRecordItems
-      .map(item => legacyRecordMap[item] || item)
-      .filter(item => validRecordItems.has(item))
-  ));
+  const kRecordItems = normalizeKRecordItems(src.k_record_items);
 
   const result = {
     ...base,
@@ -235,17 +252,34 @@ export function isKRecordDone(rec) {
 }
 
 /**
- * 判定 Kimi 当日独角兽写作 3 项是否全部完成（看独角兽公众号 / 看心法 / 抄金句）。
+ * 计算 Kimi 当日独角兽写作进度（必做「写日记」+ 进阶「看独角兽公众号 / 看方法 / 写金句」3 选 2）。
+ * @param {object} rec
+ * @returns {{hasDiary: boolean, electiveCount: number, electiveRequired: number, totalDone: number, isDone: boolean}}
+ */
+export function getKWritingProgress(rec) {
+  const items = normalizeKRecordItems(rec && rec.k_record_items);
+  const hasDiary = items.includes(K_WRITING_REQUIRED);
+  const electiveCount = K_WRITING_ELECTIVES.filter(item => items.includes(item)).length;
+  return {
+    hasDiary,
+    electiveCount,
+    electiveRequired: K_WRITING_ELECTIVE_MIN,
+    totalDone: items.length,
+    isDone: hasDiary && electiveCount >= K_WRITING_ELECTIVE_MIN
+  };
+}
+
+/**
+ * 判定 Kimi 当日独角兽写作是否达标（写日记 + 进阶 3 项中至少完成 2 项）。
  * @param {object} rec
  * @returns {boolean}
  */
 export function isKWritingAllDone(rec) {
-  if (!Array.isArray(rec.k_record_items)) return false;
-  return K_RECORD_ITEMS.every(item => rec.k_record_items.includes(item));
+  return getKWritingProgress(rec).isDone;
 }
 
 /**
- * 判定 Kimi 当日是否三科学习全勤（每日英语 + 每日数学 + 独角兽写作 3 项全做，不含运动）。
+ * 判定 Kimi 当日是否三科学习全勤（每日英语 + 每日数学 + 独角兽写作达标，不含运动）。
  * @param {object} rec
  * @returns {boolean}
  */

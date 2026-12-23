@@ -8,6 +8,8 @@ import {
   K_SPORTS,
   K_ENG_ITEMS,
   K_RECORD_ITEMS,
+  normalizeKRecordItems,
+  getKWritingProgress,
   DEFAULT_ROPE_RATE,
   DEFAULT_L_SITUP_COUNT,
   DEFAULT_K_SITUP_COUNT,
@@ -91,7 +93,7 @@ function loadOfflineTodayWriting(todayStr) {
     if (!raw) return null;
     const parsed = JSON.parse(raw);
     if (parsed && parsed.date === todayStr && Array.isArray(parsed.items)) {
-      return parsed.items.filter(it => K_RECORD_ITEMS.includes(it));
+      return normalizeKRecordItems(parsed.items);
     }
   } catch (_) {}
   return null;
@@ -101,7 +103,7 @@ function saveOfflineTodayWriting(todayStr, items) {
   try {
     localStorage.setItem(OFFLINE_TODAY_WRITING_KEY, JSON.stringify({
       date: todayStr,
-      items: K_RECORD_ITEMS.filter(it => (items || []).includes(it))
+      items: normalizeKRecordItems(items)
     }));
   } catch (_) {}
 }
@@ -564,15 +566,18 @@ function updateDerivedBadges() {
   const kEngDone = isKEngDone(formState);
   updateStatusBadge("kEngBadge", kEngDone);
 
-  const writingDoneCount = K_RECORD_ITEMS.filter(it => Array.isArray(formState.k_record_items) && formState.k_record_items.includes(it)).length;
-  const kWritingAllDone = isKWritingAllDone(formState);
+  const wp = getKWritingProgress(formState);
+  const kWritingAllDone = wp.isDone;
   const kRecBadge = document.getElementById("kRecordBadge");
   if (kRecBadge) {
     kRecBadge.classList.toggle("checked", kWritingAllDone);
     if (kWritingAllDone) {
       kRecBadge.innerHTML = CHECK_SVG + "<span>已打卡</span>";
-    } else if (writingDoneCount > 0) {
-      kRecBadge.innerHTML = `<span>已完成 ${writingDoneCount}/3</span>`;
+    } else if (wp.totalDone > 0) {
+      const tip = wp.hasDiary
+        ? `进阶 ${wp.electiveCount}/${wp.electiveRequired}`
+        : (wp.electiveCount >= wp.electiveRequired ? "差写日记" : `差日记 · 进阶 ${wp.electiveCount}/${wp.electiveRequired}`);
+      kRecBadge.innerHTML = `<span>${tip}</span>`;
     } else {
       kRecBadge.innerHTML = "<span>未打卡</span>";
     }
@@ -597,7 +602,7 @@ function updateDerivedBadges() {
   lPill.textContent = `已完成 ${lCount} / 3 项`;
   lPill.classList.toggle("all-done", lCount === 3);
 
-  // Kimi 顶部进度反映三科学习全勤口径（英语 / 数学 / 独角兽写作 3 项全做）
+  // Kimi 顶部进度反映三科学习全勤口径（英语 / 数学 / 独角兽写作达标）
   const kCount = (kEngDone ? 1 : 0) + (formState.k_math ? 1 : 0) + (kWritingAllDone ? 1 : 0);
   const kPill = document.getElementById("kProgressPill");
   kPill.textContent = `三科已完成 ${kCount} / 3 项`;
